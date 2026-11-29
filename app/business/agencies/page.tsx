@@ -57,7 +57,8 @@ export default async function AgenciesPage() {
         <section className="rounded-2xl bg-[#1b1916] text-white p-6 sm:p-8">
           <p className="text-[11px] font-bold uppercase tracking-wide text-violet-300">For web, SEO and marketing agencies</p>
           <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Your clients ask whether ChatGPT recommends them. Do you have an answer?
+            {/* A/B by motive (Kiryl 29.11): version A 29.11–12.12, then B «Add "recommended by ChatGPT" to your offer next week. Under your brand, without a new team.»; was «Your clients ask whether ChatGPT recommends them. Do you have an answer?» */}
+            A new monthly service your clients already ask for: AI visibility, under your brand.
           </h1>
           <p className="mt-3 text-white/80 leading-relaxed max-w-2xl">
             Customers now ask ChatGPT, Gemini and Perplexity who to choose. A business that is not named is not in the

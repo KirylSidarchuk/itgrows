@@ -60,7 +60,8 @@ const en = {
   checkMySite: "Check my site free",
 
   // Hero: <g> is the gradient part. The guarantee under it is growthGuarantee.ts.
-  h1: "Get named by <g>ChatGPT, Claude, Gemini and Perplexity.</g> Not your competitors.",
+  // A/B by motive (Kiryl 29.11 «Го, A/B», METHOD 5а п.8): version A 29.11–12.12, then B «ChatGPT is already recommending businesses like yours. See if it names you, or your competitor.»; was «Get named by <g>ChatGPT, Claude, Gemini and Perplexity.</g> Not your competitors.»
+  h1: "Your customers ask ChatGPT who to choose. Make sure it doesn't send them to <g>your competitor.</g>",
 
   // The LinkedIn/X product, one line
   founder: (from: string) =>
