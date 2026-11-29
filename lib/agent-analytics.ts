@@ -117,7 +117,7 @@ export async function aaReport(site: string, days = 7) {
 
   const byKey = async (kind: AaKind, key: string, offset: number) =>
     q(sql`SELECT coalesce(props->>${key}, '?') AS k, sum(coalesce((props->>'n')::int, 1))::int AS n
-          FROM analytics_events WHERE event = ${"aa_" + kind} AND props->>'site' = ${site} AND ${window(offset)}
+          FROM analytics_events WHERE event = ${"aa_" + kind} AND props->>'site' = ${site} AND coalesce(props->>'self', '') <> 'true' AND ${window(offset)}
           GROUP BY 1 ORDER BY 2 DESC LIMIT 30`)
 
   // itgrows: its crawler_hit rows (recorded since Oct 2026 by lib/crawler-log.ts) count as bot visits too.
@@ -171,7 +171,8 @@ export async function aaReport(site: string, days = 7) {
 
 /** Our own traffic (checks, smoke tests, coding agents, the shipper): marked so the ALG 30-day test counts only outside agents. */
 export function aaSelf(ua: string): boolean {
-  return /ItGrowsCheck|claude-code|ItGrows-AA|smoke/i.test(ua)
+  // "itgrows-selftest" (29.11): every session that tests our MCP servers puts it in clientInfo.name or the User-Agent.
+  return /ItGrowsCheck|claude-code|ItGrows-AA|smoke|itgrows-selftest/i.test(ua)
 }
 
 /** A crawler or assistant reading one of the agent doors of itgrows.ai (/mcp, /openapi.json, /feeds/*, the server card):

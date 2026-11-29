@@ -86,7 +86,7 @@ async function handle(m: Msg, req: NextRequest, modern: boolean): Promise<{ body
       const res = await runTool(name, args, clientIp(req.headers), "mcp")
       if (!res) return { body: rpcError(id, -32602, `Unknown tool: ${name}`) }
       const assistant = assistantOf(args.assistant)
-      after(() => aaRecord("itgrows.ai", "mcp", "/mcp", { tool: name, assistant, client: clientName(m).slice(0, 80), ok: !res.isError, ip: ipHash(clientIp(req.headers)), ...(aaSelf(req.headers.get("user-agent") ?? "") ? { self: true } : {}) }))
+      after(() => aaRecord("itgrows.ai", "mcp", "/mcp", { tool: name, assistant, client: clientName(m).slice(0, 80), ok: !res.isError, ip: ipHash(clientIp(req.headers)), ...(aaSelf(`${req.headers.get("user-agent") ?? ""} ${clientName(m)}`) ? { self: true } : {}) }))
       return done({ content: [{ type: "text", text: res.text }], structuredContent: res.data, isError: !!res.isError })
     }
     default:

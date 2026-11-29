@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { aaRecord, aaSite, aaClip, assistantFrom, type AaKind, aaAuthorized, aaHostSite } from "@/lib/agent-analytics"
+import { aaRecord, aaSite, aaClip, assistantFrom, type AaKind, aaAuthorized, aaHostSite, aaSelf } from "@/lib/agent-analytics"
 
 // Agent Analytics intake (lib/agent-analytics.ts).
 // 1. Browsers (/aa.js on the site): { site, kind: "referral", ref, utm_source, utm_medium, utm_campaign, path } —
@@ -49,6 +49,8 @@ export async function POST(req: NextRequest) {
       const { kind: _k, path, at, ...props } = e
       const clean: Record<string, unknown> = {}
       for (const [k, v] of Object.entries(props).slice(0, 12)) clean[aaClip(k, 40)] = typeof v === "number" || typeof v === "boolean" ? v : aaClip(v, 300)
+      // Our own tests (29.11): a server passes self: true, or its client/ua/assistant carries a self-test mark.
+      if (clean.self !== true && aaSelf(Object.values(props).filter((v) => typeof v === "string").join(" "))) clean.self = true
       await aaRecord(site, kind, aaClip(path, 300) || "/", clean, at ? new Date(String(at)) : undefined)
       stored++
     }
