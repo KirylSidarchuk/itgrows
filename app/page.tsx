@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import AuditForm from "./business/AuditForm"
 import ContactForm from "./business/ContactForm"
+import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
 import HashForward from "./_home/HashForward"
 import ScrollReveal from "./_home/ScrollReveal"
@@ -224,6 +225,12 @@ export default async function Home() {
               <p className="mt-1 text-lg sm:text-2xl font-extrabold leading-snug">{g.line}</p>
             </div>
             <AuditForm />
+            {/* The founder's calendar (Kiryl 29.11: calls with everyone), the second way in, right under the check. */}
+            <p className="mt-5 text-sm sm:text-base">
+              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="font-semibold text-violet-700 hover:underline">
+                Prefer to talk? Book {CALL_MINUTES} minutes with Kiryl, the founder →
+              </a>
+            </p>
           </div>
         </section>
 
@@ -279,6 +286,9 @@ export default async function Home() {
             <div className={`mb-8 rounded-2xl border border-violet-200 bg-white px-5 py-4 text-center ${LIFT}`}>
               <p className="font-bold">{g.line}</p>
             </div>
+            <a href={callUrl("home-apply")} target="_blank" rel="noopener" className="mb-6 block text-center rounded-xl bg-violet-600 hover:bg-violet-700 text-white px-5 py-3.5 font-bold">
+              Book a {CALL_MINUTES}-minute call with the founder
+            </a>
             <ContactForm />
           </div>
         </section>

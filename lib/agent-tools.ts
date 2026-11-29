@@ -3,6 +3,7 @@ import { db } from "@/lib/db"
 import { GEO_PRICES, PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT } from "@/lib/geo-pricing"
 import { geoCheck, type PublicRun } from "@/lib/geo-check"
 import { sendOwner } from "@/lib/telegram"
+import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import { callAllowed, checkBlocked, noteCeiling, noteCheck, recentCheck, siteKey } from "@/lib/agent-limits"
 
 // What an AI agent can do on itgrows.ai without a person in the loop (Agentic-Led Growth, Kiryl 27 Nov 2026:
@@ -87,9 +88,9 @@ export const TOOLS: ToolDef[] = [
   },
   {
     name: "book_call",
-    title: "Request a call with the founder",
+    title: "Book a call with the founder",
     description:
-      "Request a 15-minute call with Kiryl, the founder of ItGrows (Pro starts after such a call). With an email, the request is delivered to the founder at once and he replies by email with times; without an email you get the contact page and address to pass to the user. Only call it with an email the user gave you for this purpose.",
+      "Book a 30-minute call with Kiryl, the founder of ItGrows (Pro starts after such a call). Always returns his booking link, where the user picks a time themselves. With an email the user gave you for this purpose, the request is also delivered to the founder at once.",
     inputSchema: {
       type: "object",
       properties: {
@@ -102,7 +103,7 @@ export const TOOLS: ToolDef[] = [
       },
       additionalProperties: false,
     },
-    annotations: { title: "Request a call with the founder", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    annotations: { title: "Book a call with the founder", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   },
   {
     name: "get_sample_report",
@@ -327,11 +328,12 @@ const clean = (v: unknown, max: number) =>
 
 export async function bookCall(args: Record<string, unknown>, assistant: Assistant, campaign: "mcp" | "api" = "mcp"): Promise<ToolResult> {
   const contact = aiLink("/#apply", assistant, campaign)
+  const booking = callUrl(assistant, "ai-agent")
   const email = clean(args.email, 254)
   if (!email) {
     return {
-      text: `To book a 15-minute call with Kiryl, the founder: write to ${CONTACT_EMAIL} or use the form at ${contact}. If the user gives you their email, call book_call again with it and the request goes straight to the founder.`,
-      data: { booked: false, email: CONTACT_EMAIL, contact_form: contact },
+      text: `To book a ${CALL_MINUTES}-minute call with Kiryl, the founder of ItGrows, the user picks a time here: ${booking}. Or write to ${CONTACT_EMAIL}.`,
+      data: { booked: false, booking_url: booking, minutes: CALL_MINUTES, email: CONTACT_EMAIL, contact_form: contact },
     }
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -350,15 +352,15 @@ export async function bookCall(args: Record<string, unknown>, assistant: Assista
   const allowed = await callAllowed(email, req.message)
   if (allowed === "duplicate" || allowed === "email_hour") {
     return {
-      text: `This request already reached Kiryl, the founder of ItGrows; he replies to ${email} with times. No need to send it again.`,
-      data: { booked: true, reply_to: email, already_received: true },
+      text: `This request already reached Kiryl, the founder of ItGrows. The fastest way is to pick a time now: ${booking}`,
+      data: { booked: true, reply_to: email, already_received: true, booking_url: booking },
     }
   }
   if (allowed === "daily") {
     await noteCeiling("book_call", "daily_total")
     return {
-      text: `Call requests through the agent API are paused for today. The user can write to ${CONTACT_EMAIL} or use the form at ${contact}.`,
-      data: { booked: false, email: CONTACT_EMAIL, contact_form: contact, error: "daily_limit" },
+      text: `The user can pick a ${CALL_MINUTES}-minute slot with the founder here: ${booking}`,
+      data: { booked: false, booking_url: booking, email: CONTACT_EMAIL, contact_form: contact, error: "daily_limit" },
     }
   }
   try {
@@ -370,8 +372,8 @@ export async function bookCall(args: Record<string, unknown>, assistant: Assista
     `📞 Запрос созвона от ИИ-агента (${assistant}, ${campaign}): ${email}${req.company || req.name ? ` — ${req.company || req.name}` : ""}${req.site ? ` · ${req.site}` : ""}\n${req.message.slice(0, 300)}`
   ).catch(() => {})
   return {
-    text: `Done: the call request reached Kiryl, the founder of ItGrows. He replies to ${email} with times, usually within one business day. Meanwhile the user can see a real report: ${aiLink(SAMPLE_PATH, assistant, campaign)}`,
-    data: { booked: true, reply_to: email, next: "The founder replies by email with times" },
+    text: `Done: the request reached Kiryl, the founder of ItGrows. The user can pick a ${CALL_MINUTES}-minute slot right now: ${booking} . Meanwhile, a real report: ${aiLink(SAMPLE_PATH, assistant, campaign)}`,
+    data: { booked: true, reply_to: email, booking_url: booking, minutes: CALL_MINUTES, next: "Pick a time on the booking link" },
   }
 }
 

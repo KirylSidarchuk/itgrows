@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import ToolShell from "../_tools/ToolShell"
+import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import { noteCrawler } from "@/lib/crawler-log"
 import { geoPriceLabels } from "@/lib/geo-pricing"
 import { t } from "@/lib/i18n/messages"
@@ -68,6 +69,9 @@ export default async function AgenciesPage() {
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <a href={JOIN} className="inline-block text-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-bold">
               Become a partner
+            </a>
+            <a href={callUrl("agencies-hero")} target="_blank" rel="noopener" className="inline-block text-center rounded-xl border border-white/40 hover:bg-white/10 px-5 py-3 text-sm font-bold">
+              Book {CALL_MINUTES} minutes with the founder
             </a>
             <a href={ONE} className="inline-block text-center rounded-xl border border-white/30 text-white hover:bg-white/10 px-5 py-3 text-sm font-bold">
               Check one of your clients
