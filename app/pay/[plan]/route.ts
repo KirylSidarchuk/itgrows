@@ -53,6 +53,6 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
     metadata: meta,
     subscription_data: { metadata: meta, description: `AI visibility${p.pro ? " Pro" : ""}${site ? ` for ${site}` : ""}` },
   })
-  void sendOwner(`🛒 Открыта оплата GEO по ссылке /pay/${plan}${site ? ` — ${site}` : ""}${email ? ` — ${email}` : ""}${aiSource ? ` — от ИИ (${aiSource})` : ""}`)
+  void sendOwner(`🛒 Открыта оплата GEO по ссылке /pay/${plan}${site ? ` — ${site}` : ""}${email ? ` — ${email}` : ""}${aiSource ? ` — от ИИ (${aiSource})` : ` — без метки, UA: ${(req.headers.get("user-agent") ?? "нет").slice(0, 80)}${refHost ? `, с ${refHost}` : ""}`}`)
   return NextResponse.redirect(session.url!, 303)
 }

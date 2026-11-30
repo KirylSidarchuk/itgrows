@@ -39,7 +39,7 @@ export function serviceFeed() {
       billing_interval: "month",
       billing_setup_fee: money(b.setup.cents),
       billing_alternative: `${money(b.quarter.cents)} for 3 months, no setup fee`,
-      pay_url: `${BASE}/pay/998`,
+      pay_url: aiLink("/pay/998", "other", "feed"),
     },
     {
       ...common,
@@ -51,7 +51,7 @@ export function serviceFeed() {
       billing_interval: "month",
       billing_setup_fee: money(p.setup.cents),
       billing_alternative: `${money(p.quarter.cents)} for 3 months, no setup fee`,
-      pay_url: `${BASE}/pay/2000`,
+      pay_url: aiLink("/pay/2000", "other", "feed"),
     },
     {
       ...common,
