@@ -65,14 +65,21 @@ export async function GET(
     .filter(Boolean)
     .join("\n")
 
-  return new Response(body, {
-    headers: {
+  const headers = new Headers({
       "Content-Type": "text/markdown; charset=utf-8",
       // At the article's address the answer depends on Accept: no shared cache may keep it.
       "Cache-Control": negotiated ? "private, no-store" : "public, max-age=3600, s-maxage=3600",
       // The HTML article is the page to index; this is its plain-text copy.
       Link: `<https://www.itgrows.ai/blog/${slug}>; rel="canonical"`,
       ...(negotiated ? { Vary: "Accept" } : {}),
-    },
   })
+  // At "<slug>.md" (not negotiated): keep the copy out of Bing's and Google's search index. On 30 Nov 2026
+  // Bing had indexed the .md copy instead of the article for 9 articles of /business/blog (rel=canonical
+  // above is only a hint), and the copies get no impressions or Copilot citations. Only these two crawlers:
+  // OpenAI's, Anthropic's and the other AI crawlers keep reading and indexing the copy.
+  if (!negotiated) {
+    headers.append("X-Robots-Tag", "bingbot: noindex")
+    headers.append("X-Robots-Tag", "googlebot: noindex")
+  }
+  return new Response(body, { headers })
 }
