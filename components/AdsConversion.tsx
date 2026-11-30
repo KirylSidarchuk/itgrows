@@ -13,6 +13,10 @@ declare global {
 // card-required Stripe checkout success (trial start = money-adjacent buyer signal).
 const TRIAL_CONVERSION = "AW-18160234884/ESZmCNuErMgcEITjvNND"
 
+// "Book call click" (30 Nov 2026): a click on any link to the founder's Calendly (lib/booking.ts CALL_URL),
+// the primary conversion of the December Google Ads test (goal: a 30-minute call).
+const BOOK_CALL_CONVERSION = "AW-18160234884/Ti35COCgrMIdEITjvNND"
+
 function setCookie(name: string, value: string, days: number) {
   const d = new Date()
   d.setTime(d.getTime() + days * 86400000)
@@ -105,7 +109,24 @@ export default function AdsConversion() {
     } catch {
       /* never break navigation on analytics */
     }
-    return () => unsubscribe?.()
+    // Clicks on the Calendly link anywhere on the site (capture phase, so it runs before the navigation).
+    const onClick = (e: MouseEvent) => {
+      try {
+        const el = (e.target as Element | null)?.closest?.('a[href*="calendly.com/kiryl-sidarchuk"]')
+        if (!el || typeof window.gtag !== "function") return
+        const key = "itg_book_call_fired"
+        if (alreadyFired(key)) return
+        window.gtag("event", "conversion", { send_to: BOOK_CALL_CONVERSION })
+        markFired(key)
+      } catch {
+        /* never break navigation on analytics */
+      }
+    }
+    document.addEventListener("click", onClick, true)
+    return () => {
+      unsubscribe?.()
+      document.removeEventListener("click", onClick, true)
+    }
   }, [])
 
   return null
