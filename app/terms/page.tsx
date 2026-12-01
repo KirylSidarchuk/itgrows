@@ -26,7 +26,7 @@ export const dynamic = "force-static"
 
 export const metadata: Metadata = {
   title: "Terms of Service — ItGrows.ai",
-  description: "The terms for using ItGrows.ai: AI visibility for businesses, and LinkedIn and X posts.",
+  description: "The terms for using ItGrows.ai: AI visibility plans, renewal and cancelling, the growth guarantee, LinkedIn and X posts, payments and refunds.",
   alternates: { canonical: "https://www.itgrows.ai/terms" },
 }
 

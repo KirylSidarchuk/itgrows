@@ -69,7 +69,7 @@ export default async function SiteFooter() {
           <div className="max-w-xs">
             <Link href={localePath(locale, "/")} className="inline-flex items-center gap-2 text-lg font-bold text-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.jpg" className="h-8 w-8 rounded-lg" alt="" />
+              <img src="/logo.jpg" className="h-8 w-8 rounded-lg" alt="ItGrows logo" />
               ItGrows.ai
             </Link>
             <p className="mt-4 text-sm leading-relaxed">{m.tagline}</p>

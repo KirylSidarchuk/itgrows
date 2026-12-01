@@ -22,9 +22,9 @@ const MAIL = "kiryl@itgrows.ai"
 const REPORT = "/business/ai-visibility-checker?utm_source=us-sample&utm_medium=site&utm_campaign=us-li"
 
 export const metadata: Metadata = {
-  title: "Sample report: Which orthodontists do AI assistants name in Austin and Denver? | ItGrows",
+  title: "Which orthodontists does AI name in Austin and Denver? | ItGrows",
   description:
-    "A sample report from 30 real AI answers about orthodontists and family dentists in Austin and Denver: method, result, how much the assistants disagree and what it means for a practice.",
+    "A sample report from 30 real AI answers about orthodontists and family dentists in Austin and Denver: method, results and how much the assistants disagree.",
   alternates: { canonical: PATH },
   openGraph: {
     title: "Which orthodontists do AI assistants name in Austin and Denver?",

@@ -29,6 +29,6 @@ export default defineMessages(en, {
   ru: {
     metaTitle: (domain) => `Настоящий отчёт о видимости в ИИ: ${domain} | ItGrows`,
     metaDescription: (domain) =>
-      `Полный подробный отчёт по ${domain}: 20 вопросов клиентов к ChatGPT, Claude, Gemini и Perplexity, по 3 раза каждый.`,
+      `Полный подробный отчёт о видимости в ИИ по ${domain}: 20 вопросов клиентов к ChatGPT, Claude, Gemini и Perplexity, по 3 раза каждый.`,
   },
 })

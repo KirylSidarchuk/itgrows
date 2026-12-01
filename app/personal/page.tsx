@@ -8,11 +8,11 @@ export const dynamic = "force-static"
 // page became the AI-visibility page.
 export const metadata: Metadata = {
   title: "AI drafts your LinkedIn & X posts | ItGrows",
-  description: "AI drafts LinkedIn and X posts in your voice. You review and publish. Start your 14-day free trial.",
+  description: "You choose the topics, AI drafts LinkedIn and X posts in your voice, and you review and publish them on schedule. Start your 14-day free trial.",
   alternates: { canonical: "https://www.itgrows.ai/personal" },
   openGraph: {
     title: "ItGrows — AI drafts your LinkedIn & X posts",
-    description: "AI drafts LinkedIn and X posts in your voice. You review and publish. Start your 14-day free trial.",
+    description: "You choose the topics, AI drafts LinkedIn and X posts in your voice, and you review and publish them on schedule. Start your 14-day free trial.",
     url: "https://www.itgrows.ai/personal",
     siteName: "ItGrows.ai",
     images: [OG_PERSONAL],
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ItGrows — AI drafts your LinkedIn & X posts",
-    description: "AI drafts LinkedIn and X posts in your voice. You review and publish. Start your 14-day free trial.",
+    description: "You choose the topics, AI drafts LinkedIn and X posts in your voice, and you review and publish them on schedule. Start your 14-day free trial.",
     images: [OG_PERSONAL.url],
   },
 }

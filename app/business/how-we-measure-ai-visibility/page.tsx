@@ -19,9 +19,9 @@ const BASE = "https://www.itgrows.ai"
 const PATH = "/business/how-we-measure-ai-visibility"
 const URL = BASE + PATH
 
-const TITLE = "How we measure AI visibility: 20 questions, 4 assistants, every two weeks | ItGrows"
+const TITLE = "How we measure AI visibility: 20 questions, 4 assistants | ItGrows"
 const DESCRIPTION =
-  "Our method: 20 buyer questions to ChatGPT, Claude, Gemini and Perplexity, asked 3 times each, counted the same way every two weeks. Why ChatGPT through its API, and the limits."
+  "Our method: 20 buyer questions to ChatGPT, Claude, Gemini and Perplexity, asked 3 times each and counted the same way every two weeks, and its limits."
 
 export const metadata: Metadata = {
   title: TITLE,

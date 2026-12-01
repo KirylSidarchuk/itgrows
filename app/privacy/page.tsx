@@ -20,7 +20,7 @@ export const dynamic = "force-static"
 
 export const metadata: Metadata = {
   title: "Privacy Policy & Cookie Policy — ItGrows.ai",
-  description: "What data ItGrows.ai processes, why, who helps us process it, and your rights.",
+  description: "What data ItGrows.ai processes and why, which cookies we use, who helps us process data, how long we keep it, and what rights you have.",
   alternates: { canonical: "https://www.itgrows.ai/privacy" },
 }
 

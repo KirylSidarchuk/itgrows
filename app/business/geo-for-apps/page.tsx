@@ -20,9 +20,9 @@ const PATH = "/business/geo-for-apps"
 const URL = BASE + PATH
 const AS_OF = "25 November 2026"
 
-const TITLE = "GEO for apps: how we get apps named by ChatGPT, Claude, Gemini and Perplexity | ItGrows"
+const TITLE = "GEO for apps: getting an app named in AI answers | ItGrows"
 const DESCRIPTION =
-  "How we get apps named in AI answers, shown on our own apps: in two weeks MagiScan went from 6 to 15 of 80, FreightSizer from 18 to 24 of 80, on the same buyer questions to four assistants."
+  "How we get apps named in AI answers, on our own apps: in two weeks MagiScan went from 6 to 15 of 80, FreightSizer from 18 to 24 of 80, on the same questions."
 
 export const metadata: Metadata = {
   title: TITLE,

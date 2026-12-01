@@ -518,7 +518,7 @@ export async function VersusArticles({ id }: { id?: string }) {
               <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 size-72 rounded-full bg-cyan-300/15 blur-3xl" />
               <h3 className="relative flex items-center gap-3 pb-5 border-b border-white/20 text-2xl sm:text-3xl font-extrabold tracking-tight">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.jpg" className="size-9 rounded-lg ring-2 ring-white/30" alt="" />
+                <img src="/logo.jpg" className="size-9 rounded-lg ring-2 ring-white/30" alt="ItGrows logo" />
                 {m.us.title}
               </h3>
               <ul className="relative mt-6 flex flex-1 flex-col gap-4">
