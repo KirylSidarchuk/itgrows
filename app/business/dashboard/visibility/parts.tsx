@@ -1854,7 +1854,7 @@ export function YourPlan({
                   <span className="text-white/60">First step we take:</span> <b className="text-white">{nextStep}</b>
                 </p>
               )}
-              <p className="text-sm sm:text-base font-bold text-white mt-3">In 90 days, AI assistants will name you more often than on launch day — or we work for free.*</p>
+              <p className="text-sm sm:text-base font-bold text-white mt-3">In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.*</p>
               <div data-attention="report-price" className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
                 {p && setupWon ? (
                   <p className="flex-1 text-sm text-white/80">

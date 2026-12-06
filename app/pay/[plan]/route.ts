@@ -48,7 +48,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
     billing_address_collection: "required",
     tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
-    success_url: "https://www.itgrows.ai/business?paid=1",
+    success_url: "https://www.itgrows.ai/?paid=1",
     cancel_url: "https://www.itgrows.ai/business",
     metadata: meta,
     subscription_data: { metadata: meta, description: `AI visibility${p.pro ? " Pro" : ""}${site ? ` for ${site}` : ""}` },

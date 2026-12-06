@@ -41,7 +41,11 @@ import { LIFT, LIFT_DARK, NUM, SHINE } from "@/components/geo/motion"
 // "pricing") says the line was on screen, once per page, with the state it was in at that moment.
 
 // A new account lands on the plan page with the choice made; the page asks for the site first.
-const startHref = (i: GeoInterval) => `/signup?from=ai-check&callbackUrl=${encodeURIComponent(`/business/dashboard/plan?interval=${i}`)}`
+// 06.12.2026 funnel review: someone ready to buy was sent to sign up and wait for a report. Monthly and 3 months go
+// straight to Stripe (/pay/998, /pay/1497: the public price; the plan is switched on by hand after the money, the
+// site and report come right after). Yearly keeps the cabinet path (no fixed /pay link for it).
+const PAY_LINK: Partial<Record<GeoInterval, string>> = { month: "/pay/998?utm_source=site-pricing", quarter: "/pay/1497?utm_source=site-pricing" }
+const startHref = (i: GeoInterval) => PAY_LINK[i] ?? `/signup?from=ai-check&callbackUrl=${encodeURIComponent(`/business/dashboard/plan?interval=${i}`)}`
 // The report: the account first, then the site; the cabinet builds the report and shows its open part.
 const REPORT_HREF = `/signup?from=ai-check&callbackUrl=${encodeURIComponent("/business/dashboard/visibility")}`
 // With a checked site: the same sign-up the check's own button opens, and the cabinet follows the site.
@@ -72,6 +76,12 @@ const track = (locale: Locale, where: string, props?: Record<string, unknown>) =
 
 function Go({ href, className, onClick, children }: { href: string; className: string; onClick: () => void; children: React.ReactNode }) {
   // 06.12.2026: the founder's calendar (an outside link) opens in a new tab, not through LocaleLink.
+  if (href.startsWith("/pay/"))
+    return (
+      <a href={href} onClick={onClick} className={className}>
+        {children}
+      </a>
+    )
   if (href.startsWith("http"))
     return (
       <a href={href} target="_blank" rel="noopener" onClick={onClick} className={className}>

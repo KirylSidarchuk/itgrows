@@ -84,7 +84,7 @@ const en = {
     { q: "What is ItGrows?", a: ENTITY_ABOUT[0] },
     {
       q: "Will ChatGPT name us?",
-      a: "That's the job, and we back it. In 90 days, AI assistants will name you more often than on launch day — or we work for free.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
+      a: "That's the job, and we back it. In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
     },
     {
       // 06.12.2026 funnel review: the owner's first doubt is "does this work for a business like mine, here?"

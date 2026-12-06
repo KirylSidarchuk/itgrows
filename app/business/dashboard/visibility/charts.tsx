@@ -525,7 +525,7 @@ export function Forecast({
         })}
       </div>
       <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        <p className="flex-1 text-sm font-bold">In 90 days, AI assistants will name you more often than on launch day — or we work for free.*</p>
+        <p className="flex-1 text-sm font-bold">In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.*</p>
         <a
           href={planHref}
           onClick={onStart}

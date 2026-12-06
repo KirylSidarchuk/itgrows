@@ -764,7 +764,7 @@ export default function PlanPage() {
             </div>
             {/* The growth guarantee (owner's decision, 30 Oct 2026): the line with its "*"; its footnote is the
                 last line of the page. */}
-            <p className="mt-5 text-base sm:text-lg font-extrabold text-white">In 90 days, AI assistants will name you more often than on launch day — or we work for free.*</p>
+            <p className="mt-5 text-base sm:text-lg font-extrabold text-white">In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.*</p>
 
             {site && <LaunchNeeds key={site.domain} domain={site.domain} />}
 

@@ -5,6 +5,7 @@ import ContactForm from "./business/ContactForm"
 import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
 import HashForward from "./_home/HashForward"
+import PaidBanner from "./_home/PaidBanner"
 import ScrollReveal from "./_home/ScrollReveal"
 import SignIn from "./_home/SignIn"
 import SiteFooter from "./_home/SiteFooter"
@@ -62,7 +63,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // The LinkedIn/X product's prices (its own pricing lives on /personal).
-const LI = { personal: "$49", duo: "$99", allIn: "$199" }
 
 const ICON = "h-6 w-6"
 // Title and line of each: home.quickChecks, in this order.
@@ -183,6 +183,7 @@ export default async function Home() {
       <div className="min-h-screen text-[#1b1916] scroll-smooth" style={{ backgroundColor: "#f3f2f1", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <HashForward />
+        <PaidBanner />
         <ScrollReveal />
 
         <nav className="border-b border-black/10 px-4 sm:px-6 py-4 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
@@ -198,7 +199,6 @@ export default async function Home() {
               <a href="#geo-pricing" className="whitespace-nowrap hover:text-[#1b1916]">{m.navPricing}</a>
               <a href="#geo-tools" className="whitespace-nowrap hover:text-[#1b1916]">{m.navTools}</a>
               <Link href="/business/blog" className="whitespace-nowrap hover:text-[#1b1916]">{m.navGuides}</Link>
-              <Link href="/personal" className="whitespace-nowrap hover:text-[#1b1916]">{m.navLinkedIn}</Link>
             </div>
             <div className="flex items-center gap-4">
               <LanguageSwitcher />
@@ -255,15 +255,6 @@ export default async function Home() {
 
         <section id="geo-pricing" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20">
           <PricingPlans checkHref="#geo-check" planHref={callUrl("home-pricing")} planLabel={m.talkFirst} included={geoIncluded(locale)} />
-          <p className="text-center text-xs text-slate-500 mt-2">
-            {rich(m.liPlans(LI.personal, LI.duo, LI.allIn), {
-              link: (c) => (
-                <Link href="/personal#pricing" className="underline">
-                  {c}
-                </Link>
-              ),
-            })}
-          </p>
           {/* The pricing page of its own (English only, 26 Nov 2026): every way to pay, what is included, questions. */}
           <p className="text-center text-sm mt-4">
             <Link href="/pricing" className="text-violet-700 font-semibold hover:underline">{m.pricingPage}</Link>
@@ -373,17 +364,6 @@ export default async function Home() {
           </section>
         )}
 
-        {/* The LinkedIn/X product, after all of the AI-visibility page: right under the check's
-            result it stood between the answers and everything that explains them. */}
-        <section className="px-4 sm:px-6 py-10">
-          <div className="max-w-4xl mx-auto rounded-2xl border border-violet-200 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
-            <p className="text-sm text-slate-700 flex-1">{rich(m.founder(LI.personal), { b: (c) => <b>{c}</b> })}</p>
-            <div className="flex gap-2 shrink-0">
-              <Link href="/personal" className="rounded-xl bg-[#1b1916] text-white px-4 py-2.5 text-sm font-semibold">{m.founderCta}</Link>
-              <Link href="/cabinet" rel="nofollow" className="rounded-xl border border-black/10 px-4 py-2.5 text-sm font-semibold">{m.openCabinet}</Link>
-            </div>
-          </div>
-        </section>
 
         <SiteFooter />
       </div>

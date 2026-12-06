@@ -45,7 +45,7 @@ import { usd, yearMonthCents, type GeoInterval, type GeoPrices } from "@/lib/geo
 // rewards already won on the website still move to accounts while `honourWon` holds.
 
 export const PROMO_WHEEL: { enabled: boolean; validDays: number; honourWon: boolean; exitIntent: boolean } = {
-  enabled: true,
+  enabled: false, // 06.12.2026 (Kiryl «делай всё на своё усмотрение»): the page says one public price for everyone; a discount wheel read as a cheap trick to lawyers and doctors (funnel review)
   validDays: 7,
   honourWon: true,
   /** The wheel on the website when a visitor moves to leave (needs `enabled` too). */
