@@ -22,12 +22,12 @@ const en = {
       },
       {
         step: "Open the doors",
-        l: "AI crawlers we test your site as",
-        d: "A site the assistants can't read can't be named. Before the first article we test every domain you own as GPTBot, ClaudeBot, PerplexityBot and the rest: certificates, redirects, your host's firewall, robots.txt, sitemaps. Every blocker we find, we fix with you.",
+        l: "AI assistants' robots we test your site as",
+        d: "A site the assistants can't read can't be named. Before the first article we check that the robots of ChatGPT, Claude, Perplexity and the rest can actually open every site you own, and fix whatever stops them with you: an expired certificate, a broken redirect, your host's firewall, a setting that shuts them out.",
       },
       {
-        step: "Get into every index",
-        l: "indexes you must be in, one per assistant",
+        step: "Be where each assistant looks",
+        l: "search engines the assistants look in, one per assistant",
         d: "ChatGPT searches Bing. Claude searches Brave. Gemini searches Google. Perplexity searches its own index. Rank on Google alone and you can be invisible to the other three, so we work all four. On blogs we host, every new page goes to Bing within half an hour, and every article keeps one address.",
       },
       {

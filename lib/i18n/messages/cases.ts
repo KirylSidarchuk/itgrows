@@ -10,7 +10,7 @@ import { defineMessages } from "../messages"
 const en = {
   h2: "Real results. Real sites.",
   lead: (after: string, before: string, pct: string) =>
-    `On the 4 sites with a full comparison window, Google showed their pages in AI answers ${after} times in the last 28 days, up from ${before} in the 28 days before: ${pct}.`,
+    `Across the 4 sites we have worked on long enough to compare, Google put them in its AI answers ${after} times in the last 28 days, up from ${before} in the 28 days before: ${pct}.`,
   client: "Client",
   own: "Our product",
   before: "before",

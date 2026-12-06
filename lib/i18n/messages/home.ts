@@ -87,6 +87,11 @@ const en = {
       a: "That's the job, and we back it. In 90 days, AI assistants will name you more often than on launch day — or we work for free.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
     },
     {
+      // 06.12.2026 funnel review: the owner's first doubt is "does this work for a business like mine, here?"
+      q: "Does this work for a local practice or contractor?",
+      a: "Yes. If you serve one area, your 20 questions name your city and country, the way your customers ask (\"best dentist in Austin, TX\"), and we track who is named in your place there. One of our clients is a local orthopaedic practice: Google showed it in its AI answers 3,928 times in 28 days, up from 181 (data to 23 November 2026). The free check shows where you stand in 30 seconds.",
+    },
+    {
       q: "What do we lose by waiting?",
       a: "The customers who are asking right now. 45% of US consumers use ChatGPT and other AI tools for local business recommendations, up from 6% a year earlier (BrightLocal, 2026). 69% of B2B software buyers chose a different vendor than they had planned because a chatbot recommended it (G2, March 2026). Each answer names a few businesses. If you're not one of them, the customer goes to whoever is.",
     },
