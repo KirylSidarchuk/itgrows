@@ -71,6 +71,13 @@ function send(locale: Locale, event: string, props: Record<string, unknown>) {
 const track = (locale: Locale, where: string, props?: Record<string, unknown>) => send(locale, "geo_pricing_click", { where, ...props })
 
 function Go({ href, className, onClick, children }: { href: string; className: string; onClick: () => void; children: React.ReactNode }) {
+  // 06.12.2026: the founder's calendar (an outside link) opens in a new tab, not through LocaleLink.
+  if (href.startsWith("http"))
+    return (
+      <a href={href} target="_blank" rel="noopener" onClick={onClick} className={className}>
+        {children}
+      </a>
+    )
   return href.startsWith("#") ? (
     <a href={href} onClick={onClick} className={className}>
       {children}

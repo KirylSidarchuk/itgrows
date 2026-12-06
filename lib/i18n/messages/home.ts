@@ -70,7 +70,7 @@ const en = {
   openCabinet: "Open your cabinet",
 
   // Pricing section
-  talkFirst: "Or talk to us first →",
+  talkFirst: "Not sure yet? Book 30 minutes with Kiryl, the founder →",
   liPlans: (personal: string, duo: string, allIn: string) =>
     `LinkedIn & X ghostwriting: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>see plans</link>`,
 
@@ -196,7 +196,7 @@ export default defineMessages(en, {
     founderCta: "LinkedIn- & X-Posts →",
     openCabinet: "Zu Ihrem Bereich",
 
-    talkFirst: "Oder sprechen Sie zuerst mit uns →",
+    talkFirst: "Noch unsicher? 30 Minuten mit Kiryl, dem Gründer →",
     liPlans: (personal, duo, allIn) =>
       `LinkedIn- & X-Ghostwriting: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>Pläne ansehen</link>`,
 
@@ -322,7 +322,7 @@ export default defineMessages(en, {
     founderCta: "Posts LinkedIn et X →",
     openCabinet: "Ouvrir votre espace",
 
-    talkFirst: "Ou parlez-nous d’abord →",
+    talkFirst: "Pas encore sûr ? 30 minutes avec Kiryl, le fondateur →",
     liPlans: (personal, duo, allIn) =>
       `Ghostwriting LinkedIn et X : Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>voir les formules</link>`,
 
@@ -448,7 +448,7 @@ export default defineMessages(en, {
     founderCta: "Publicaciones en LinkedIn y X →",
     openCabinet: "Abrir su panel",
 
-    talkFirst: "O hable antes con nosotros →",
+    talkFirst: "¿Aún no lo tiene claro? 30 minutos con Kiryl, el fundador →",
     liPlans: (personal, duo, allIn) =>
       `Ghostwriting para LinkedIn y X: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>ver planes</link>`,
 
@@ -574,7 +574,7 @@ export default defineMessages(en, {
     founderCta: "Посты для LinkedIn и X →",
     openCabinet: "Открыть кабинет",
 
-    talkFirst: "Или сначала напишите нам →",
+    talkFirst: "Ещё сомневаетесь? 30 минут с Кириллом, основателем →",
     liPlans: (personal, duo, allIn) =>
       `Гострайтинг для LinkedIn и X: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>смотреть тарифы</link>`,
 

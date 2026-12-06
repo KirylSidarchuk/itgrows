@@ -18,6 +18,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
+import { callUrl } from "@/lib/booking"
 import { SAMPLE_PATH } from "@/lib/geo-pricing"
 import { PROMO_WHEEL } from "@/lib/geo-promo"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
@@ -619,6 +620,11 @@ function Result({
                   }}
                 />
                 <GuestRewardNote where="gate" onTint className="mt-3" />
+                {/* 06.12.2026 funnel review: nobody has bought without talking first, and the result is the warmest
+                    moment, so a person is one tap away here too (Calendly, source "result"). */}
+                <a href={callUrl("result")} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
+                  {m.callPerson}
+                </a>
               </>
             )}
           </div>

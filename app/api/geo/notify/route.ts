@@ -5,6 +5,7 @@ import { sql } from "drizzle-orm"
 import { vmAuthorized, ENGINE_LABEL, ENGINE_ORDER, unsubscribeUrl, type RunSummary } from "@/lib/geo-check"
 import { clientOwnsSql } from "@/lib/geo-role"
 import { GEO_PRICES } from "@/lib/geo-pricing"
+import { callUrl } from "@/lib/booking"
 
 // Called by the VM worker when a day-0 or weekly report is ready. Emails each follower of the site
 // who followed before the report finished and has not been told about this run yet — anyone who
@@ -49,7 +50,6 @@ ${footer}
 const button = (label: string, href = REPORT) =>
   `<p style="margin:22px 0"><a href="${href}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">${label}</a></p>`
 
-const SUPPORT = `${APP}/business/dashboard/support`
 const START_TO = OWNER
 
 function readyEmail(
@@ -107,7 +107,7 @@ function leadEmail(
       return true
     })
     .slice(0, 5)
-  const call = `${SUPPORT}?site=${encodeURIComponent(domain)}&walkthrough=1`
+  const call = callUrl("report-email", "email")
   const start = `mailto:${START_TO}?subject=${encodeURIComponent(`START ${domain}`)}&body=${encodeURIComponent(
     `START ${domain}\n\nCompany name and billing address for the invoice:\n`
   )}`
@@ -127,7 +127,7 @@ ${
 }
 <p style="font-size:14px"><a href="${href}" style="color:#7c3aed;font-weight:600">See every answer in your report →</a></p>
 <p style="margin-bottom:12px">Want them to name you instead?</p>
-<div>${cta("Book 15 minutes", call, true)}${cta("Reply START", start, false)}</div>
+<div>${cta("Book 30 minutes with Kiryl", call, true)}${cta("Reply START", start, false)}</div>
 <p style="font-size:13px;color:#555">START: we send the invoice within a day and begin. ${GEO_PRICES.month.label} a month + ${GEO_PRICES.setup.label} one-time setup, the same public price for everyone.</p>
 ${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}`)
   return { subject, html }

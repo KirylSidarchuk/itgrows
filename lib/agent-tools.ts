@@ -161,7 +161,7 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
           "A booking or quote page assistants can link to",
           "A call with the founder every 3 months",
         ],
-        starts_after: "a 15-minute call",
+        starts_after: "a 30-minute call",
         pay: { first_month_with_setup: aiLink("/pay/2000", assistant, campaign), three_months_no_setup: aiLink("/pay/3000", assistant, campaign) },
       },
     ],
@@ -173,7 +173,7 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
   const text = [
     `ItGrows prices (USD):`,
     `- Business: ${b.month.label}/month + ${b.setup.label} one-time setup, or ${b.quarter.label} for 3 months with setup free (${b.year.label} a year, ${Math.round(YEAR_DISCOUNT * 100)}% off). Pay: ${data.plans[0].pay.first_month_with_setup} · 3 months: ${data.plans[0].pay.three_months_no_setup}`,
-    `- Pro: ${p.month.label}/month + ${p.setup.label} setup, or ${p.quarter.label} for 3 months with setup free. For several locations or practice areas, weekly checks, business data and a booking page assistants can use. Starts after a 15-minute call. Pay: ${data.plans[1].pay.first_month_with_setup} · 3 months: ${data.plans[1].pay.three_months_no_setup}`,
+    `- Pro: ${p.month.label}/month + ${p.setup.label} setup, or ${p.quarter.label} for 3 months with setup free. For several locations or practice areas, weekly checks, business data and a booking page assistants can use. Starts after a 30-minute call. Pay: ${data.plans[1].pay.first_month_with_setup} · 3 months: ${data.plans[1].pay.three_months_no_setup}`,
     `- Detailed report: free with an account. Example: ${data.detailed_report.example}`,
     `All prices and terms: ${data.pricing_page}`,
   ].join("\n")

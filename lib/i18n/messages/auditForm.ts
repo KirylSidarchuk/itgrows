@@ -14,7 +14,7 @@ import { formatNumber, plural } from "../format"
 const en = {
   failed: "That check did not complete. Try again.",
   invalidAddress: "That does not look like a public website address.",
-  inputLabel: "Your website address",
+  inputLabel: "Type your website. In 30 seconds see if ChatGPT recommends you, and who it names instead.",
   placeholder: "yourcompany.com",
   hintEnding: "Add the ending, like smithplumbing.com.",
   hintQuestion: "This box needs your website address, not a question.",
@@ -66,7 +66,7 @@ export default defineMessages(en, {
   de: {
     failed: "Der Check wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",
     invalidAddress: "Das sieht nicht nach der Adresse einer öffentlichen Website aus.",
-    inputLabel: "Adresse Ihrer Website",
+    inputLabel: "Ihre Website eingeben: In 30 Sekunden sehen Sie, ob ChatGPT Sie empfiehlt und wen es stattdessen nennt.",
     placeholder: "ihrefirma.de",
     hintEnding: "Ergänzen Sie die Endung, z. B. smithplumbing.com.",
     hintQuestion: "In dieses Feld gehört die Adresse Ihrer Website, keine Frage.",
@@ -117,7 +117,7 @@ export default defineMessages(en, {
   fr: {
     failed: "Le test n’a pas abouti. Réessayez.",
     invalidAddress: "Cela ne ressemble pas à l’adresse d’un site web public.",
-    inputLabel: "Adresse de votre site",
+    inputLabel: "Saisissez votre site : en 30 secondes, voyez si ChatGPT vous recommande et qui il cite à votre place.",
     placeholder: "votreentreprise.fr",
     hintEnding: "Ajoutez l’extension, par exemple smithplumbing.com.",
     hintQuestion: "Ce champ attend l’adresse de votre site, pas une question.",
@@ -169,7 +169,7 @@ export default defineMessages(en, {
   es: {
     failed: "La comprobación no se completó. Inténtelo de nuevo.",
     invalidAddress: "Eso no parece la dirección de un sitio web público.",
-    inputLabel: "Dirección de su sitio web",
+    inputLabel: "Escriba su web: en 30 segundos verá si ChatGPT le recomienda y a quién nombra en su lugar.",
     placeholder: "suempresa.es",
     hintEnding: "Añada la extensión, por ejemplo smithplumbing.com.",
     hintQuestion: "Este campo necesita la dirección de su sitio web, no una pregunta.",
@@ -221,7 +221,7 @@ export default defineMessages(en, {
   ru: {
     failed: "Проверка не завершилась. Попробуйте ещё раз.",
     invalidAddress: "Это не похоже на адрес публичного сайта.",
-    inputLabel: "Адрес вашего сайта",
+    inputLabel: "Введите адрес сайта: за 30 секунд увидите, советует ли вас ChatGPT и кого называет вместо вас.",
     placeholder: "vash-sait.ru",
     hintEnding: "Допишите окончание адреса, например smithplumbing.com.",
     hintQuestion: "Сюда нужен адрес вашего сайта, а не вопрос.",

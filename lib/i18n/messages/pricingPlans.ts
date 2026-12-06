@@ -57,7 +57,7 @@ const en = {
     ["A booking or quote page the assistants can link to", "—", "✓"],
     ["A call with Kiryl, the founder", "—", "every 3 months"],
   ],
-  proCta: "Talk to us about Pro",
+  proCta: "Book a call about Pro",
   notIncluded: "Not included: ads, building or redesigning your site, reviews or paid links, a second site (one plan, one site), a set spot in a given answer.",
 }
 
@@ -110,7 +110,7 @@ export default defineMessages(en, {
       ["Eine Termin- oder Angebotsseite, auf die die Assistenten verlinken können", "—", "✓"],
       ["Ein Gespräch mit Kiryl, dem Gründer", "—", "alle 3 Monate"],
     ],
-    proCta: "Über Pro sprechen",
+    proCta: "Gespräch zu Pro buchen",
     notIncluded: "Nicht enthalten: Werbung, Bau oder Redesign Ihrer Website, Bewertungen oder gekaufte Links, eine zweite Website (ein Plan, eine Website), ein fester Platz in einer bestimmten Antwort.",
   },
   fr: {
@@ -161,7 +161,7 @@ export default defineMessages(en, {
       ["Une page de rendez-vous ou de devis que les assistants peuvent citer", "—", "✓"],
       ["Un appel avec Kiryl, le fondateur", "—", "tous les 3 mois"],
     ],
-    proCta: "Parler de Pro",
+    proCta: "Réserver un appel sur Pro",
     notIncluded: "Non inclus : publicité, création ou refonte de votre site, avis ou liens payants, un second site (un plan, un site), une place fixe dans une réponse donnée.",
   },
   es: {
@@ -212,7 +212,7 @@ export default defineMessages(en, {
       ["Una página de cita o presupuesto que los asistentes pueden enlazar", "—", "✓"],
       ["Una llamada con Kiryl, el fundador", "—", "cada 3 meses"],
     ],
-    proCta: "Hablar de Pro",
+    proCta: "Reservar una llamada sobre Pro",
     notIncluded: "No incluye: anuncios, crear o rediseñar su web, reseñas o enlaces pagados, una segunda web (un plan, una web), un puesto fijo en una respuesta concreta.",
   },
   ru: {
@@ -263,7 +263,7 @@ export default defineMessages(en, {
       ["Страница записи или запроса сметы, на которую ассистенты могут дать ссылку", "—", "✓"],
       ["Созвон с Kiryl, основателем", "—", "раз в 3 месяца"],
     ],
-    proCta: "Обсудить Pro",
+    proCta: "Записаться на звонок о Pro",
     notIncluded: "Не входит: реклама, создание или переделка сайта, отзывы и покупные ссылки, второй сайт (один план — один сайт), конкретное место в конкретном ответе.",
   },
 })

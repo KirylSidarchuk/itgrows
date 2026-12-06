@@ -1,3 +1,4 @@
+import { callUrl } from "@/lib/booking"
 import type { Metadata } from "next"
 import Link from "next/link"
 import ToolShell from "../business/_tools/ToolShell"
@@ -193,7 +194,7 @@ export default async function PricingPage() {
       </div>
 
       <section id="plans" className="px-4 sm:px-6 py-6 scroll-mt-20">
-        <PricingPlans checkHref="/#geo-check" planHref="/#apply" planLabel={m.talkFirst} included={included} />
+        <PricingPlans checkHref="/#geo-check" planHref={callUrl("pricing-page")} planLabel={m.talkFirst} included={included} />
       </section>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">

@@ -17,6 +17,7 @@
 // stands (site.work): the article's state, the launch items behind a fix, or what we set by hand;
 // "Planned" until there is something to say. Never why, never our notes, never a forecast.
 
+import { callUrl } from "@/lib/booking"
 import { createContext, useContext, useEffect, useState } from "react"
 import { ENGINE_ICONS } from "../../engine-icons"
 import { YEAR_DISCOUNT, type GeoInterval, type GeoPrices } from "@/lib/geo-pricing"
@@ -1878,24 +1879,27 @@ export function YourPlan({
                   {sample ? "See the plan" : "Start the plan"}
                 </a>
               </div>
-              {!sample && (
-                <div className="mt-3 flex flex-col sm:flex-row gap-2.5">
-                  {/* Two ways in besides the card (task 73): an invoice, made by hand in Stripe, and a 15-minute call.
-                      Both open "Write to us" with the request written; /api/business/contact stores the topic. */}
+              <div className="mt-3 flex flex-col sm:flex-row gap-2.5">
+                {/* An invoice, made by hand in Stripe (task 73), and the founder's calendar: 30 minutes, the same call as
+                    everywhere else on the site (06.12.2026; was "Book 15 minutes" into the support form). The sample
+                    report shows the call too: it is read by people deciding. */}
+                {!sample && (
                   <a
                     href={`${SUPPORT}?site=${encodeURIComponent(site.domain)}&invoice=1`}
                     className="inline-flex justify-center rounded-xl border border-white/30 hover:bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white"
                   >
                     Get an invoice
                   </a>
-                  <a
-                    href={`${SUPPORT}?site=${encodeURIComponent(site.domain)}&walkthrough=1`}
-                    className="inline-flex justify-center rounded-xl border border-white/30 hover:bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white"
-                  >
-                    Book 15 minutes
-                  </a>
-                </div>
-              )}
+                )}
+                <a
+                  href={callUrl(sample ? "sample-report" : "report")}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex justify-center rounded-xl border border-white/30 hover:bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  Book 30 minutes with Kiryl, the founder
+                </a>
+              </div>
               {!sample && <ReportRewards site={site.domain} prices={p} planHref={planHref} />}
             </div>
           )}

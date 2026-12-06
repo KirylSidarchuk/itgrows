@@ -45,7 +45,7 @@ export function serviceFeed() {
       ...common,
       item_id: "itgrows-pro-monthly",
       title: "ItGrows Pro: AI visibility for several locations, ready for AI agents",
-      description: `Everything in Business for up to 3 locations or practice areas, answers re-checked every week, business data in Google, Bing and Apple kept accurate, services and prices machine-readable on your site, a booking or quote page assistants can link to, and a call with the founder every 3 months. ${p.month.label} a month plus a one-time ${p.setup.label} setup; or ${p.quarter.label} for 3 months with setup free. Starts after a 15-minute call.`,
+      description: `Everything in Business for up to 3 locations or practice areas, answers re-checked every week, business data in Google, Bing and Apple kept accurate, services and prices machine-readable on your site, a booking or quote page assistants can link to, and a call with the founder every 3 months. ${p.month.label} a month plus a one-time ${p.setup.label} setup; or ${p.quarter.label} for 3 months with setup free. Starts after a 30-minute call.`,
       url: aiLink("/pricing", "other", "feed"),
       price: money(p.month.cents),
       billing_interval: "month",

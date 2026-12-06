@@ -225,6 +225,12 @@ export default async function Home() {
               <p className="mt-1 text-lg sm:text-2xl font-extrabold leading-snug">{g.line}</p>
             </div>
             <AuditForm />
+            {/* The founder's calendar (Kiryl 29.11: calls with everyone), the second way in, right under the check. */}
+            <p className="mt-5 text-sm sm:text-base">
+              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="font-semibold text-violet-700 hover:underline">
+                Prefer to talk? Book {CALL_MINUTES} minutes with Kiryl, the founder →
+              </a>
+            </p>
             {/* 06.12.2026 (itgrows-sprint, Google Ads review): OpenAI opened Business Hub on 10 Nov 2026, and owners now search
                 "claim my business on chatgpt". Its own help page says a claimed profile does not change visibility in ChatGPT:
                 one line for them, English only (the ads run in English). Source linked, no other claim. */}
@@ -235,12 +241,6 @@ export default async function Home() {
                 a claimed profile doesn&apos;t change how visible you are in ChatGPT. The check shows whether it names you today.
               </p>
             )}
-            {/* The founder's calendar (Kiryl 29.11: calls with everyone), the second way in, right under the check. */}
-            <p className="mt-5 text-sm sm:text-base">
-              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="font-semibold text-violet-700 hover:underline">
-                Prefer to talk? Book {CALL_MINUTES} minutes with Kiryl, the founder →
-              </a>
-            </p>
           </div>
         </section>
 
@@ -254,7 +254,7 @@ export default async function Home() {
         <VersusArticles id="geo-versus" />
 
         <section id="geo-pricing" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20">
-          <PricingPlans checkHref="#geo-check" planHref="#apply" planLabel={m.talkFirst} included={geoIncluded(locale)} />
+          <PricingPlans checkHref="#geo-check" planHref={callUrl("home-pricing")} planLabel={m.talkFirst} included={geoIncluded(locale)} />
           <p className="text-center text-xs text-slate-500 mt-2">
             {rich(m.liPlans(LI.personal, LI.duo, LI.allIn), {
               link: (c) => (
@@ -300,6 +300,11 @@ export default async function Home() {
               Book a {CALL_MINUTES}-minute call with the founder
             </a>
             <ContactForm />
+            {/* 06.12.2026 funnel review: a plain address for people who would rather write than fill a form. */}
+            <p className="mt-5 text-center text-sm text-slate-600">
+              {locale === "en" ? "Or email Kiryl, the founder: " : ""}
+              <a href="mailto:ceo@itgrows.ai" className="font-semibold text-violet-700 hover:underline">ceo@itgrows.ai</a>
+            </p>
           </div>
         </section>
 
