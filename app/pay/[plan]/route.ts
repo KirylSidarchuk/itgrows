@@ -4,6 +4,7 @@ import { geoLineItems, normaliseDomain, stripeClient } from "@/lib/geo-business"
 import { sendOwner } from "@/lib/telegram"
 import { after } from "next/server"
 import { aaRecord, assistantFrom } from "@/lib/agent-analytics"
+import { identify } from "@/lib/crawler-log"
 
 // Fixed payment links for the AI-visibility plan, to send in reply to START or an invoice request
 // (Venture OS: itgrows START → invoice path). Same public price as everywhere (lib/geo-pricing.ts):
@@ -28,6 +29,12 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
   const { plan } = await ctx.params
   const p = PLANS[plan as keyof typeof PLANS]
   if (!p) return NextResponse.redirect(new URL("/business", req.url), 302)
+  // Robots (MJ12bot, Googlebot, assistants' fetchers…) follow these links from the pricing card and llms.txt: each
+  // GET used to create a Stripe Checkout session and ping Telegram "оплата открыта" (07.12.2026: MJ12bot opened both).
+  // A robot cannot pay, so it gets the pricing page instead, with no session and no message.
+  const ua = req.headers.get("user-agent") ?? ""
+  if (!ua || identify(ua) || /bot|crawl|spider|slurp|preview|scanner|python|curl|wget|headless|httpclient|okhttp|go-http/i.test(ua))
+    return NextResponse.redirect(new URL("/business#geo-pricing", req.url), 302)
   const q = req.nextUrl.searchParams
   const email = (q.get("email") ?? "").trim()
   const site = normaliseDomain(q.get("site")) ?? ""
@@ -53,6 +60,6 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
     metadata: meta,
     subscription_data: { metadata: meta, description: `AI visibility${p.pro ? " Pro" : ""}${site ? ` for ${site}` : ""}` },
   })
-  void sendOwner(`🛒 Открыта оплата GEO по ссылке /pay/${plan}${site ? ` — ${site}` : ""}${email ? ` — ${email}` : ""}${aiSource ? ` — от ИИ (${aiSource})` : ` — без метки, UA: ${(req.headers.get("user-agent") ?? "нет").slice(0, 80)}${refHost ? `, с ${refHost}` : ""}`}`)
+  void sendOwner(`🛒 Открыта оплата GEO по ссылке /pay/${plan}${site ? ` — ${site}` : ""}${email ? ` — ${email}` : ""}${aiSource ? ` — от ИИ (${aiSource})` : ` — ${q.get("utm_source") ? `метка ${(q.get("utm_source") ?? "").slice(0, 30)}` : "без метки"}${refHost ? `, с ${refHost}` : ", прямой заход (ссылка из письма или сообщения)"}, UA: ${ua.slice(0, 120)}`}`)
   return NextResponse.redirect(session.url!, 303)
 }
