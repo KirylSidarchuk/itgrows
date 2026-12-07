@@ -42,10 +42,17 @@ import { LIFT, LIFT_DARK, NUM, SHINE } from "@/components/geo/motion"
 
 // A new account lands on the plan page with the choice made; the page asks for the site first.
 // 06.12.2026 funnel review: someone ready to buy was sent to sign up and wait for a report. Monthly and 3 months go
-// straight to Stripe (/pay/998, /pay/1497: the public price; the plan is switched on by hand after the money, the
-// site and report come right after). Yearly keeps the cabinet path (no fixed /pay link for it).
+// straight to Stripe (/pay/998, /pay/1497: the public price). Yearly keeps the cabinet path (no fixed /pay link for it).
+// 07.12.2026 (Kiryl: «непонятно что будет после оплаты»): the links carry the page's language (Checkout and the
+// page after it speak it) and the site checked in this browser (Checkout's website field comes filled in); under
+// the buttons, one line says what happens after paying (afterPayMonth / afterPayYear). After a /pay payment
+// lib/geo-direct.ts opens the account under the email paid with and switches the plan on.
 const PAY_LINK: Partial<Record<GeoInterval, string>> = { month: "/pay/998?utm_source=site-pricing", quarter: "/pay/1497?utm_source=site-pricing" }
-const startHref = (i: GeoInterval) => PAY_LINK[i] ?? `/signup?from=ai-check&callbackUrl=${encodeURIComponent(`/business/dashboard/plan?interval=${i}`)}`
+const startHref = (i: GeoInterval, locale: Locale, site?: string) => {
+  const pay = PAY_LINK[i]
+  if (pay) return `${pay}&lang=${locale}${site ? `&site=${encodeURIComponent(site)}` : ""}`
+  return `/signup?from=ai-check&callbackUrl=${encodeURIComponent(`/business/dashboard/plan?interval=${i}`)}`
+}
 // The report: the account first, then the site; the cabinet builds the report and shows its open part.
 const REPORT_HREF = `/signup?from=ai-check&callbackUrl=${encodeURIComponent("/business/dashboard/visibility")}`
 // With a checked site: the same sign-up the check's own button opens, and the cabinet follows the site.
@@ -299,7 +306,7 @@ export default function PricingPlans({
             {start[period].map(({ i, label }, n) => (
               <Go
                 key={i}
-                href={startHref(i)}
+                href={startHref(i, locale, checked?.site)}
                 onClick={() => track(locale, "plan", { interval: i })}
                 className={`block text-center rounded-xl px-5 py-3 text-sm font-semibold ${
                   n === 0 ? "bg-white text-[#1b1916] hover:bg-violet-50" : "border border-white/25 hover:bg-white/[0.06]"
@@ -308,6 +315,7 @@ export default function PricingPlans({
                 {label}
               </Go>
             ))}
+            <p className="text-xs text-white/60 leading-relaxed pt-1">{period === "month" ? m.afterPayMonth : m.afterPayYear}</p>
             <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="block text-center text-sm font-semibold text-white/70 hover:text-white hover:underline pt-1">
               {planLabel}
             </Go>

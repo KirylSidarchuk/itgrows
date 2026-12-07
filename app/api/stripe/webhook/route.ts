@@ -8,6 +8,13 @@ import { subscriptionActivatedEmail, paymentFailedEmail, subscriptionCancelledEm
 import { GEO_PLAN, GEO_RESEARCH, geoPlanCheckoutCompleted, notifyOwner, syncGeoSubscription, unlockGeoResearch } from "@/lib/geo-business"
 import { sendOwner } from "@/lib/telegram"
 import { sendFirstLaunchMail } from "@/app/api/geo/launch/_mail"
+import { geoDirectFailed, geoDirectPaid } from "@/lib/geo-direct"
+
+// A fixed payment link's subscription (app/pay/[plan]/route.ts, metadata plan "geo_direct") until
+// lib/geo-direct.ts makes it the cabinet plan's, or when it could not: never the LinkedIn/X code. Stripe
+// sends copies of the subscription as they were, so an event may still say "geo_direct" after the account
+// already has the customer; each branch below stops it before the LinkedIn/X lookups.
+const GEO_DIRECT = "geo_direct"
 
 // An AI-visibility report bought before it became free (27 Oct 2026), for a site nobody followed yet,
 // waits for the VM to follow it.
@@ -86,11 +93,18 @@ export async function POST(req: NextRequest) {
           const plan = subscription.metadata?.plan ?? session.metadata?.plan
           const organizationId = subscription.metadata?.organizationId ?? session.metadata?.organizationId
 
-          // A fixed payment link (app/pay/[plan]/route.ts): not tied to a site account. Telegram only;
-          // the plan is switched on by hand after the money arrives.
-          if (plan === "geo_direct") {
-            const amt = ((session.amount_total ?? 0) / 100).toFixed(2)
-            void sendOwner(`💳 ОПЛАТА GEO по ссылке /pay/${session.metadata?.link ?? "?"}: $${amt}\n👤 ${session.customer_details?.email ?? ""} ${session.customer_details?.name ?? ""}\n🌐 ${session.metadata?.domain || "сайт не указан"}\nВключить план вручную: activate_client.py`)
+          // A fixed payment link (app/pay/[plan]/route.ts): lib/geo-direct.ts opens the account under the
+          // email paid with and makes the subscription the cabinet plan's, then "What we need from you to start",
+          // as below for a cabinet checkout. What it cannot do stays with Kiryl (Telegram with the reason).
+          if (plan === GEO_DIRECT) {
+            const done = await geoDirectPaid(stripe, session, subscription, event.type)
+            if (done) {
+              after(() =>
+                sendFirstLaunchMail(done.userId, done.domain).catch((e) =>
+                  console.error("[stripe/webhook] launch email", done.domain, e instanceof Error ? e.message : e),
+                ),
+              )
+            }
             break
           }
 
@@ -191,6 +205,27 @@ export async function POST(req: NextRequest) {
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session
         if (session.metadata?.plan === GEO_RESEARCH) await unlockGeoResearch(session, event.created)
+        // A fixed link paid by a method that clears later: checkout.session.completed only told Kiryl; the
+        // money is in now, so lib/geo-direct.ts runs its steps (once; a subscription already made the cabinet
+        // plan's is left to the geo_business events).
+        if (session.metadata?.plan === GEO_DIRECT && session.subscription) {
+          const sub = await stripe.subscriptions.retrieve(session.subscription as string)
+          if (sub.metadata?.plan === GEO_DIRECT) {
+            const done = await geoDirectPaid(stripe, session, sub, event.type)
+            if (done)
+              after(() =>
+                sendFirstLaunchMail(done.userId, done.domain).catch((e) =>
+                  console.error("[stripe/webhook] launch email", done.domain, e instanceof Error ? e.message : e),
+                ),
+              )
+          }
+        }
+        break
+      }
+
+      case "checkout.session.async_payment_failed": {
+        const session = event.data.object as Stripe.Checkout.Session
+        if (session.metadata?.plan === GEO_DIRECT) await geoDirectFailed(session)
         break
       }
 
@@ -214,6 +249,7 @@ export async function POST(req: NextRequest) {
             await syncGeoSubscription(sub, event.type)
             break
           }
+          if (sub.metadata?.plan === GEO_DIRECT) break // its payment reaches Kiryl from checkout.session.completed
           const plan = itgrowsSubPlan(sub.items?.data?.[0]?.price?.id, sub.metadata?.plan)
           if (!plan) break // event for another product on this Stripe account (e.g. magiscan)
           const gclid = sub.metadata?.gclid
@@ -238,6 +274,15 @@ export async function POST(req: NextRequest) {
             const endsAt = subscription.cancel_at ? new Date(subscription.cancel_at * 1000).toISOString().slice(0, 10) : "?"
             await notifyOwner(`❌ GEO-подписка отменяется: ${subscription.metadata?.domain ?? "?"}, до ${endsAt}`)
           }
+          break
+        }
+        if (subscription.metadata?.plan === GEO_DIRECT) {
+          // An old copy, or one lib/geo-direct.ts left with Kiryl: syncGeoSubscription reads Stripe's current
+          // one (a no-op until it carries userId and domain); a cancellation reaches Kiryl.
+          await syncGeoSubscription(subscription, event.type)
+          const prev = (event.data as unknown as { previous_attributes?: { cancel_at_period_end?: boolean } }).previous_attributes
+          if (subscription.cancel_at_period_end === true && prev?.cancel_at_period_end === false)
+            await notifyOwner(`❌ GEO-подписка по ссылке /pay отменяется: ${subscription.metadata?.domain || subscription.id}`)
           break
         }
 
@@ -357,6 +402,11 @@ export async function POST(req: NextRequest) {
           await notifyOwner(`GEO-подписка отменена: ${subscription.metadata?.domain ?? "?"}`)
           break
         }
+        if (subscription.metadata?.plan === GEO_DIRECT) {
+          await syncGeoSubscription(subscription, event.type)
+          await notifyOwner(`GEO-подписка по ссылке /pay отменена: ${subscription.metadata?.domain || subscription.id}`)
+          break
+        }
 
         // Handle LinkedIn Company Page subscription deletion
         if (subscription.metadata?.plan === "company_page" && subscription.metadata?.organizationId) {
@@ -435,8 +485,8 @@ export async function POST(req: NextRequest) {
               inv.parent?.subscription_details?.metadata ??
               inv.subscription_details?.metadata ??
               (await stripe.subscriptions.retrieve(failedSubId)).metadata
-            if (failedMeta?.plan === GEO_PLAN) {
-              await notifyOwner(`⚠️ GEO: платёж не прошёл — ${failedMeta.domain ?? "?"}`)
+            if (failedMeta?.plan === GEO_PLAN || failedMeta?.plan === GEO_DIRECT) {
+              await notifyOwner(`⚠️ GEO: платёж не прошёл — ${failedMeta.domain || failedSubId}`)
               break
             }
           }

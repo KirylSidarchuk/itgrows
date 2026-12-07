@@ -4,7 +4,7 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema"
 import { eq, sql } from "drizzle-orm"
-import { GEO_PLAN, stripeClient } from "@/lib/geo-business"
+import { GEO_PLAN, geoSubscriptionsOfUser, stripeClient } from "@/lib/geo-business"
 import { isGeoClient } from "@/lib/geo-role"
 
 // "Card and invoices" in the AI-visibility cabinet: a Stripe Billing Portal session on the GEO plan's
@@ -65,12 +65,25 @@ export async function POST() {
   if (!paid && !(await isGeoClient(userId))) return NextResponse.json({ error: "no_plan" }, { status: 403 })
 
   const [user] = await db.select({ customer: users.stripeCustomerId }).from(users).where(eq(users.id, userId)).limit(1)
-  if (!user?.customer) return NextResponse.json({ error: "no_billing" }, { status: 404 })
 
   try {
     const stripe = stripeClient()
+    // The account's own customer, unless its GEO plans all sit on another one (a plan bought through a
+    // payment link while the account already had a customer, lib/geo-direct.ts): then that one.
+    let customer = user?.customer ?? null
+    const elsewhere = await geoSubscriptionsOfUser(stripe, userId)
+    const custOf = (s: Stripe.Subscription) => (typeof s.customer === "string" ? s.customer : s.customer.id)
+    if (elsewhere.length && !elsewhere.some((s) => custOf(s) === customer)) {
+      const own = customer
+        ? (await stripe.subscriptions.list({ customer, limit: 100 })).data.some(
+            (s) => s.metadata?.plan === GEO_PLAN && ["active", "trialing", "past_due"].includes(s.status),
+          )
+        : false
+      if (!own) customer = custOf(elsewhere[0])
+    }
+    if (!customer) return NextResponse.json({ error: "no_billing" }, { status: 404 })
     const portal = await stripe.billingPortal.sessions.create({
-      customer: user.customer,
+      customer,
       configuration: await geoPortalConfiguration(stripe),
       return_url: RETURN_URL,
     })

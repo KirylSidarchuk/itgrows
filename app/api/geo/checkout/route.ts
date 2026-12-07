@@ -3,16 +3,7 @@ import { auth } from "@/auth"
 import { adsClickMeta } from "@/lib/ads-click"
 import { db } from "@/lib/db"
 import { sql } from "drizzle-orm"
-import {
-  GEO_PLAN,
-  geoCheckoutPlan,
-  geoPlanPaidBefore,
-  isGeoInterval,
-  liveGeoSubscriptions,
-  normaliseDomain,
-  stripeClient,
-  stripeCustomerFor,
-} from "@/lib/geo-business"
+import { GEO_PLAN, geoCheckoutPlan, geoPlanPaidBefore, geoSubscriptionsOfUser, isGeoInterval, liveGeoSubscriptions, normaliseDomain, stripeClient, stripeCustomerFor } from "@/lib/geo-business"
 import { setupFree } from "@/lib/geo-pricing"
 import { accountPrices, variantLine } from "@/lib/geo-price-test"
 import { REWARD_RU } from "@/lib/geo-promo"
@@ -82,7 +73,11 @@ export async function POST(req: NextRequest) {
   if (!customer) return NextResponse.json({ error: "unauthorized" }, { status: 401 })
   // Stripe already has a live plan for this site (the webhook not in yet, or the follow out of step):
   // a second checkout would charge twice.
-  if ((await liveGeoSubscriptions(stripe, customer, site)).length)
+  // A plan bought through a payment link may sit on another customer (lib/geo-direct.ts): found by the account.
+  if (
+    (await liveGeoSubscriptions(stripe, customer, site)).length ||
+    (await geoSubscriptionsOfUser(stripe, userId)).some((s) => s.metadata?.domain === site)
+  )
     return NextResponse.json({ error: "already_paid" }, { status: 409 })
 
   // The month-to-month plan carries the one-time setup on its first invoice; 3 months and a year do

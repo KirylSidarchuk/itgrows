@@ -1,20 +1,29 @@
 import { NextRequest, NextResponse } from "next/server"
 import { GEO_PRICES, PRO_PRICES } from "@/lib/geo-pricing"
-import { geoLineItems, normaliseDomain, stripeClient } from "@/lib/geo-business"
+import { geoLineItems, normaliseDomain, stripeClient, syncGeoProductText } from "@/lib/geo-business"
 import { sendOwner } from "@/lib/telegram"
 import { after } from "next/server"
 import { aaRecord, assistantFrom } from "@/lib/agent-analytics"
 import { identify } from "@/lib/crawler-log"
+import { directLocale } from "@/lib/geo-direct"
+import { t } from "@/lib/i18n/messages"
+import payWelcome from "@/lib/i18n/messages/payWelcome"
 
-// Fixed payment links for the AI-visibility plan, to send in reply to START or an invoice request
-// (Venture OS: itgrows START → invoice path). Same public price as everywhere (lib/geo-pricing.ts):
+// Fixed payment links for the AI-visibility plan: the pricing card of "/" (month and 3 months), llms.txt and
+// the agent tools, a reply to START or an invoice request (Venture OS: itgrows START → invoice path). Same
+// public price as everywhere (lib/geo-pricing.ts):
 //   /pay/998  — first month $499 + one-time setup $499, then $499 a month;
 //   /pay/1497 — 3 months $1,497, no setup;
 //   /pay/2000 — Pro: first month $1,000 + one-time setup $1,000, then $1,000 a month (Kiryl, 26 Nov 2026);
 //   /pay/3000 — Pro: 3 months $3,000, no setup.
-// Optional ?email= prefills Stripe, ?site= goes to metadata. Not tied to a site account: metadata
-// plan "geo_direct" keeps the webhook from treating it as a cabinet checkout; it only pings Telegram,
-// and the plan is switched on by hand (activate_client.py) after the money arrives.
+// Optional ?email= prefills Stripe, ?site= prefills the website field, ?lang= (the page's language: en, de,
+// fr, es, ru) sets Checkout's language and the words around it. Metadata plan "geo_direct": the webhook hands
+// the paid checkout to lib/geo-direct.ts, which opens the account under the email paid with and turns the
+// subscription into the cabinet plan (07.12.2026; before that it only pinged Telegram and the plan was
+// switched on by hand). Checkout asks for the website (required field "website") and says, under the pay
+// button, what happens after payment (Pro: Kiryl sets it up, lib/geo-direct.ts leaves Pro to him); Stripe then
+// sends the buyer to /business/welcome, which says it again for their own account and site
+// (lib/i18n/messages/payWelcome.ts).
 
 export const dynamic = "force-dynamic"
 
@@ -38,15 +47,29 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
   const q = req.nextUrl.searchParams
   const email = (q.get("email") ?? "").trim()
   const site = normaliseDomain(q.get("site")) ?? ""
+  const lang = directLocale(q.get("lang"))
+  const m = t(lang, payWelcome)
   const stripe = stripeClient()
+  // The text Stripe shows for the plan is the product's, written when the product was made (22.10.2026, still
+  // "weekly check… Month to month" on 07.12.2026): brought to lib/geo-business.ts PRODUCTS, once per instance.
+  after(() => syncGeoProductText(stripe))
   // A link an AI agent gave (utm_source=<assistant>, llms.txt and the MCP tools), or a click from an assistant's page:
-  // the session carries ai_source, so a payment that follows counts as the agent's (Agent Analytics).
+  // the session carries ai_source, for Agent Analytics (aaRecord below counts the checkout opened).
   let refHost = ""
   try {
     refHost = new URL(req.headers.get("referer") ?? "").hostname
   } catch {}
   const aiSource = assistantFrom(refHost, q.get("utm_source") ?? "") ?? (q.get("utm_medium") === "ai-agent" ? "other" : null)
-  const meta = { plan: "geo_direct", tier: p.pro ? "pro" : "plan", link: plan, interval: p.interval, setup: p.setup ? "1" : "0", domain: site, ...(aiSource ? { ai_source: aiSource } : {}) }
+  const meta = {
+    plan: "geo_direct",
+    tier: p.pro ? "pro" : "plan",
+    link: plan,
+    interval: p.interval,
+    setup: p.setup ? "1" : "0",
+    domain: site,
+    lang,
+    ...(aiSource ? { ai_source: aiSource } : {}),
+  }
   if (aiSource) after(() => aaRecord("itgrows.ai", "checkout", `/pay/${plan}`, { assistant: aiSource, plan, utm_campaign: (q.get("utm_campaign") ?? "").slice(0, 40) }))
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
@@ -55,8 +78,19 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
     billing_address_collection: "required",
     tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
-    success_url: "https://www.itgrows.ai/?paid=1",
-    cancel_url: "https://www.itgrows.ai/business",
+    locale: lang,
+    custom_fields: [
+      {
+        key: "website",
+        label: { type: "custom", custom: m.websiteLabel },
+        type: "text",
+        optional: false,
+        text: { minimum_length: 4, maximum_length: 200, ...(site ? { default_value: site } : {}) },
+      },
+    ],
+    custom_text: { submit: { message: p.pro ? m.checkoutNotePro : m.checkoutNote } },
+    success_url: `https://www.itgrows.ai/business/welcome?cs={CHECKOUT_SESSION_ID}&lang=${lang}`,
+    cancel_url: lang === "en" ? "https://www.itgrows.ai/#geo-pricing" : `https://www.itgrows.ai/${lang}#geo-pricing`,
     metadata: meta,
     subscription_data: { metadata: meta, description: `AI visibility${p.pro ? " Pro" : ""}${site ? ` for ${site}` : ""}` },
   })

@@ -139,6 +139,28 @@ export async function geoLineItems(stripe: Stripe, p: GeoPrices, interval: GeoIn
   return [await line(interval), ...(setup ? [await line("setup")] : [])]
 }
 
+let productTextDone = false
+/** The plan's and the setup's products as PRODUCTS has them now. Stripe Checkout shows the product's text,
+ *  and it is written only when the product is made: 07.12.2026 Checkout still said "a weekly check… Month
+ *  to month." (22.10.2026), on the 3-month plan too. Checked once per server instance (app/pay/[plan],
+ *  after the redirect); a failure is logged and tried again next time. */
+export async function syncGeoProductText(stripe: Stripe) {
+  if (productTextDone) return
+  productTextDone = true
+  try {
+    for (const kind of ["month", "setup"] as const) {
+      const want = kind === "setup" ? PRODUCTS.setup : PRODUCTS.plan
+      const id = await geoProductId(stripe, kind)
+      const have = await stripe.products.retrieve(id)
+      if (have.name !== want.name || (have.description ?? "") !== want.description)
+        await stripe.products.update(id, { name: want.name, description: want.description })
+    }
+  } catch (err) {
+    productTextDone = false
+    console.error("[geo-business] product text", err instanceof Error ? err.message : err)
+  }
+}
+
 // ── launch rewards (lib/geo-promo.ts) ───────────────────────────────────────────────────────
 
 /** The coupon of the "first month 50% off" reward: 50% off the plan's product (so not the setup line),
@@ -312,6 +334,26 @@ export async function liveGeoSubscriptions(stripe: Stripe, customer: string, dom
     if (s.metadata?.plan === GEO_PLAN && s.metadata?.domain === domain && PAID.has(s.status)) live.push(s)
   }
   return live
+}
+
+/** The account's live GEO subscriptions on ANY Stripe customer, found by the account's id in their metadata
+ *  (Stripe search; it can lag about a minute behind a change, and is not always available: then none).
+ *  A plan bought through a payment link sits on the customer its Checkout made (lib/geo-direct.ts), which
+ *  is not the account's own when the account already had one: Cancel plan, Manage subscription and
+ *  account deletion look here too. */
+export async function geoSubscriptionsOfUser(stripe: Stripe, userId: string, strict = false): Promise<Stripe.Subscription[]> {
+  const found: Stripe.Subscription[] = []
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return found
+  try {
+    for await (const s of stripe.subscriptions.search({ query: `metadata['plan']:'${GEO_PLAN}' AND metadata['userId']:'${userId}'`, limit: 100 })) {
+      if (s.metadata?.userId === userId && PAID.has(s.status)) found.push(s)
+    }
+  } catch (err) {
+    // strict (account deletion): the caller reports it, a subscription must not keep charging unseen.
+    if (strict) throw err
+    console.error("[geo-business] subscriptions of user", err instanceof Error ? err.message : err)
+  }
+  return found
 }
 
 /** SQL, true when the site has had a paid plan before, by anyone: the one-time setup is the launch

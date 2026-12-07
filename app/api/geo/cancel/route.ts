@@ -4,7 +4,7 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema"
 import { eq, sql } from "drizzle-orm"
-import { liveGeoSubscriptions, normaliseDomain, stripeClient } from "@/lib/geo-business"
+import { geoSubscriptionsOfUser, liveGeoSubscriptions, normaliseDomain, stripeClient } from "@/lib/geo-business"
 
 // Cancel the AI-visibility plan for one site, from /business/dashboard/plan: the plan runs to the end
 // of the paid period, then stops (cancel_at_period_end); { undo: true } keeps it. Only the signed-in
@@ -53,6 +53,9 @@ async function live(userId: string, raw: unknown) {
   const [user] = await db.select({ customer: users.stripeCustomerId }).from(users).where(eq(users.id, userId)).limit(1)
   const stripe = stripeClient()
   const subs = user?.customer ? await liveGeoSubscriptions(stripe, user.customer, domain) : []
+  // A plan bought through a payment link may sit on another customer (lib/geo-direct.ts).
+  for (const s of await geoSubscriptionsOfUser(stripe, userId))
+    if (s.metadata?.domain === domain && !subs.some((x) => x.id === s.id)) subs.push(s)
   if (!subs.length) return { error: NextResponse.json({ error: "no_subscription" }, { status: 404 }) }
   return { stripe, domain, subs }
 }

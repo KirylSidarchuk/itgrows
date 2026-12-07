@@ -59,6 +59,11 @@ const en = {
   ],
   proCta: "Book a call about Pro",
   notIncluded: "Not included: ads, building or redesigning your site, reviews or paid links, a second site (one plan, one site), a set spot in a given answer.",
+  // Under the buttons (07.12.2026): what happens after paying, as lib/geo-direct.ts and the cabinet do it.
+  afterPayMonth:
+    "After you pay, your account opens under the email you pay with (sign in with a code, no password), and one email tells you what we need from you, about 15 minutes. Payment goes to Magiscan Inc., the company that runs ItGrows.",
+  afterPayYear:
+    "You create your account first and pay on its plan page. Then one email tells you what we need from you, about 15 minutes. Payment goes to Magiscan Inc., the company that runs ItGrows.",
 }
 
 export default defineMessages(en, {
@@ -112,6 +117,10 @@ export default defineMessages(en, {
     ],
     proCta: "Gespräch zu Pro buchen",
     notIncluded: "Nicht enthalten: Werbung, Bau oder Redesign Ihrer Website, Bewertungen oder gekaufte Links, eine zweite Website (ein Plan, eine Website), ein fester Platz in einer bestimmten Antwort.",
+    afterPayMonth:
+      "Nach der Zahlung wird Ihr Konto unter der E-Mail-Adresse eröffnet, mit der Sie zahlen (Anmeldung per Code, ohne Passwort), und eine E-Mail sagt Ihnen, was wir von Ihnen brauchen, etwa 15 Minuten. Die Zahlung geht an Magiscan Inc., das Unternehmen hinter ItGrows.",
+    afterPayYear:
+      "Sie legen zuerst Ihr Konto an und zahlen auf dessen Plan-Seite. Danach sagt Ihnen eine E-Mail, was wir von Ihnen brauchen, etwa 15 Minuten. Die Zahlung geht an Magiscan Inc., das Unternehmen hinter ItGrows.",
   },
   fr: {
     h2: "Voyez qui vous prend vos clients. Ensuite, nous vous faisons entrer dans les réponses.",
@@ -163,6 +172,10 @@ export default defineMessages(en, {
     ],
     proCta: "Réserver un appel sur Pro",
     notIncluded: "Non inclus : publicité, création ou refonte de votre site, avis ou liens payants, un second site (un plan, un site), une place fixe dans une réponse donnée.",
+    afterPayMonth:
+      "Après le paiement, votre compte s'ouvre sous l'adresse e-mail utilisée pour payer (connexion par code, sans mot de passe), et un e-mail vous indique ce dont nous avons besoin, environ 15 minutes. Le paiement est encaissé par Magiscan Inc., la société qui exploite ItGrows.",
+    afterPayYear:
+      "Vous créez d'abord votre compte et payez sur sa page du plan. Ensuite, un e-mail vous indique ce dont nous avons besoin, environ 15 minutes. Le paiement est encaissé par Magiscan Inc., la société qui exploite ItGrows.",
   },
   es: {
     h2: "Vea quién se lleva a sus clientes. Después le metemos en las respuestas.",
@@ -214,6 +227,10 @@ export default defineMessages(en, {
     ],
     proCta: "Reservar una llamada sobre Pro",
     notIncluded: "No incluye: anuncios, crear o rediseñar su web, reseñas o enlaces pagados, una segunda web (un plan, una web), un puesto fijo en una respuesta concreta.",
+    afterPayMonth:
+      "Tras el pago, su cuenta se abre con el correo con el que paga (entra con un código, sin contraseña) y un correo le indica lo que necesitamos de usted, unos 15 minutos. El pago lo recibe Magiscan Inc., la empresa que gestiona ItGrows.",
+    afterPayYear:
+      "Primero crea su cuenta y paga en su página del plan. Después, un correo le indica lo que necesitamos de usted, unos 15 minutos. El pago lo recibe Magiscan Inc., la empresa que gestiona ItGrows.",
   },
   ru: {
     h2: "Узнайте, кто забирает ваших клиентов. А дальше мы выведем вас в ответы.",
@@ -265,5 +282,9 @@ export default defineMessages(en, {
     ],
     proCta: "Записаться на звонок о Pro",
     notIncluded: "Не входит: реклама, создание или переделка сайта, отзывы и покупные ссылки, второй сайт (один план — один сайт), конкретное место в конкретном ответе.",
+    afterPayMonth:
+      "После оплаты аккаунт откроется на почту, с которой вы платите (вход по коду, без пароля), и придёт одно письмо с тем, что нам нужно от вас, около 15 минут. Платёж получает Magiscan Inc., компания, которая управляет ItGrows.",
+    afterPayYear:
+      "Сначала вы создаёте аккаунт и платите на его странице плана. Затем придёт одно письмо с тем, что нам нужно от вас, около 15 минут. Платёж получает Magiscan Inc., компания, которая управляет ItGrows.",
   },
 })

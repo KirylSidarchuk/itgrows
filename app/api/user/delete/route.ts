@@ -5,6 +5,7 @@ import { users } from "@/lib/db/schema"
 import { eq, sql, type SQL } from "drizzle-orm"
 import Stripe from "stripe"
 import { sendOwner } from "@/lib/telegram"
+import { geoSubscriptionsOfUser } from "@/lib/geo-business"
 
 // Account deletion (the cabinet's "Delete account"; app/privacy/page.tsx, "How long we keep data",
 // lists what goes). Two steps:
@@ -195,6 +196,19 @@ export async function DELETE() {
         )
         return NextResponse.json({ error: "Could not cancel the subscription. Please try again." }, { status: 502 })
       }
+    }
+
+    // A GEO plan bought through a payment link may sit on another Stripe customer (lib/geo-direct.ts), found by
+    // the account's id in its metadata. Only those subscriptions; a failed search is reported, not a stop.
+    try {
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+      for (const s of await geoSubscriptionsOfUser(stripe, userId, true)) {
+        if (cancelled.includes(s.id)) continue
+        await stripe.subscriptions.cancel(s.id)
+        cancelled.push(s.id)
+      }
+    } catch (geoErr) {
+      void sendOwner(`⚠️ Удаление аккаунта: GEO-подписки на другом клиенте Stripe не отменились, проверить руками\n👤 ${who}\n${(geoErr instanceof Error ? geoErr.message : String(geoErr)).slice(0, 300)}`)
     }
 
     await deleteAccountData(userId, email)
