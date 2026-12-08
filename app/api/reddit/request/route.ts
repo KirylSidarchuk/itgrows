@@ -10,6 +10,19 @@ export const dynamic = "force-dynamic"
 
 const clean = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max)
 
+// Robots post this form too. 08.12.2026, 16:26 UTC: oasisrefresh@aol.com, "https://tchkwb.com", goal
+// "KwkcBLqdQHPvzFQBRxMxjcsm", posted straight to this route with no page view, in the same second as four robot opens
+// of /pay/1497. The form (app/reddit/RequestForm.tsx) now sends how long it was open (ms) and a field people never
+// see (beta_hp). Not a person: the hidden field filled, no ms (not sent from the form) or under 2 seconds. The text
+// itself is not judged: a real goal can be one odd word, and a dropped request is never seen again.
+function spamReason(body: Record<string, unknown>): string | null {
+  if (clean(body.beta_hp, 200)) return "hidden-field"
+  const ms = Number(body.ms)
+  if (!Number.isFinite(ms) || ms <= 0) return "no-form"
+  if (ms < 2000) return "too-fast"
+  return null
+}
+
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>
   try {
@@ -25,12 +38,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Email and website are required" }, { status: 400 })
   }
 
-  const request = { email, website, goal }
+  const spam = spamReason(body)
+  const request = { email, website, goal, ...(spam ? { spam } : {}) }
   await db
     .execute(sql`
       INSERT INTO analytics_events (event, path, props)
       VALUES ('reddit_beta_request', '/reddit', ${JSON.stringify(request)}::jsonb)`)
     .catch(() => {})
+  // Kept for the record, announced nowhere; the robot is told the same "ok" as a person.
+  if (spam) return NextResponse.json({ ok: true })
 
   notifyOwner(`Reddit beta request: ${email}\n${website}\nGoal: ${goal || "—"}`)
 

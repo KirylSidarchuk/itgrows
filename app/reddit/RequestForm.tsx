@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 // Closed beta, so a request rather than a signup: every project costs real searches and a
 // planning model every day, and the first plans are read by a person before anyone else sees
@@ -10,6 +10,12 @@ export default function RequestForm({ defaultEmail = "" }: { defaultEmail?: stri
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState("")
+  // For the robot check of app/api/reddit/request: when the form appeared, and a field people never see.
+  const shownAt = useRef(0)
+  const [trap, setTrap] = useState("")
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -23,7 +29,7 @@ export default function RequestForm({ defaultEmail = "" }: { defaultEmail?: stri
       const res = await fetch("/api/reddit/request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, beta_hp: trap, ms: shownAt.current ? Date.now() - shownAt.current : 0 }),
       })
       if (!res.ok) throw new Error()
       setSent(true)
@@ -80,6 +86,16 @@ export default function RequestForm({ defaultEmail = "" }: { defaultEmail?: stri
           className="border border-black/15 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-violet-500"
         />
       </label>
+      <input
+        type="text"
+        name="beta_hp"
+        value={trap}
+        onChange={(e) => setTrap(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
       {error && <p className="text-sm text-rose-700">{error}</p>}
       <button
         type="submit"
