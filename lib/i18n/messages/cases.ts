@@ -48,7 +48,7 @@ const en = {
   // 09.12.2026 rebuild (7_funnel.md part 4): one big card, two lines, the rest under “More results”.
   orthoCaption: (b: string, a: string) => `Google AI-answer impressions in 28 days: ${b} → ${a}`,
   firmaLine: (a: string, b: string) => `firma-ausland.de, company formation abroad: named in ${a} of 80 AI answers, up from ${b} →`,
-  freightLine: (n: string) => `FreightSizer, freight calculator (our product): ${n} new B2B customers in one month, both from ChatGPT →`,
+  freightLine: (n: string) => `FreightSizer, freight calculator: ${n} new B2B customers in one month, both from ChatGPT →`,
   more: "More results",
   noteShort: "Google Search Console and Bing Webmaster Tools, data to 23 November 2026. “Named in … of 80” is our own count: 20 buyer questions × 4 assistants. FreightSizer, MagiScan and AppsLift are our own products. The practice is shown without its name.",
   note:
@@ -97,7 +97,7 @@ export default defineMessages(en, {
     // 09.12.2026 rebuild (7_funnel.md part 4): one big card, two lines, the rest under “More results”.
     orthoCaption: (b: string, a: string) => `Einblendungen in Googles KI-Antworten in 28 Tagen: ${b} → ${a}`,
     firmaLine: (a: string, b: string) => `firma-ausland.de, Firmengründung im Ausland: in ${a} von 80 KI-Antworten genannt, vorher ${b} →`,
-    freightLine: (n: string) => `FreightSizer, Frachtrechner (unser Produkt): ${n} neue B2B-Kunden in einem Monat, beide über ChatGPT →`,
+    freightLine: (n: string) => `FreightSizer, Frachtrechner: ${n} neue B2B-Kunden in einem Monat, beide über ChatGPT →`,
     more: "Weitere Ergebnisse",
     noteShort: "Google Search Console und Bing Webmaster Tools, Daten bis 23. November 2026. „In … von 80 genannt“ ist unsere eigene Zählung: 20 Kundenfragen × 4 Assistenten. FreightSizer, MagiScan und AppsLift sind unsere eigenen Produkte. Die Praxis wird ohne Namen gezeigt.",
     note:
@@ -144,7 +144,7 @@ export default defineMessages(en, {
     // 09.12.2026 rebuild (7_funnel.md part 4): one big card, two lines, the rest under “More results”.
     orthoCaption: (b: string, a: string) => `Affichages dans les réponses IA de Google en 28 jours : ${b} → ${a}`,
     firmaLine: (a: string, b: string) => `firma-ausland.de, création de société à l’étranger : cité dans ${a} réponses d’IA sur 80, contre ${b} →`,
-    freightLine: (n: string) => `FreightSizer, calculateur de fret (notre produit) : ${n} nouveaux clients B2B en un mois, tous deux via ChatGPT →`,
+    freightLine: (n: string) => `FreightSizer, calculateur de fret : ${n} nouveaux clients B2B en un mois, tous deux via ChatGPT →`,
     more: "Plus de résultats",
     noteShort: "Google Search Console et Bing Webmaster Tools, données au 23 novembre 2026. « Cité dans … sur 80 » est notre propre décompte : 20 questions de clients × 4 assistants. FreightSizer, MagiScan et AppsLift sont nos propres produits. Le cabinet est présenté sans son nom.",
     note:
@@ -191,7 +191,7 @@ export default defineMessages(en, {
     // 09.12.2026 rebuild (7_funnel.md part 4): one big card, two lines, the rest under “More results”.
     orthoCaption: (b: string, a: string) => `Impresiones en las respuestas de IA de Google en 28 días: ${b} → ${a}`,
     firmaLine: (a: string, b: string) => `firma-ausland.de, constitución de empresas en el extranjero: nombrada en ${a} de 80 respuestas de IA, antes ${b} →`,
-    freightLine: (n: string) => `FreightSizer, calculadora de fletes (nuestro producto): ${n} nuevos clientes B2B en un mes, ambos desde ChatGPT →`,
+    freightLine: (n: string) => `FreightSizer, calculadora de fletes: ${n} nuevos clientes B2B en un mes, ambos desde ChatGPT →`,
     more: "Más resultados",
     noteShort: "Google Search Console y Bing Webmaster Tools, datos hasta el 23 de noviembre de 2026. «Nombrada en … de 80» es nuestro propio recuento: 20 preguntas de clientes × 4 asistentes. FreightSizer, MagiScan y AppsLift son productos propios. La consulta se muestra sin su nombre.",
     note:
@@ -238,7 +238,7 @@ export default defineMessages(en, {
     // 09.12.2026 rebuild (7_funnel.md part 4): one big card, two lines, the rest under “More results”.
     orthoCaption: (b: string, a: string) => `Показы в ИИ-ответах Google за 28 дней: ${b} → ${a}`,
     firmaLine: (a: string, b: string) => `firma-ausland.de, регистрация компаний за рубежом: названа в ${a} из 80 ответов ИИ, было ${b} →`,
-    freightLine: (n: string) => `FreightSizer, калькулятор грузов (наш продукт): ${n} новых B2B-клиента за месяц, оба из ChatGPT →`,
+    freightLine: (n: string) => `FreightSizer, калькулятор грузов: ${n} новых B2B-клиента за месяц, оба из ChatGPT →`,
     more: "Ещё результаты",
     noteShort: "Google Search Console и Bing Webmaster Tools, данные по 23 ноября 2026. «Названа в … из 80» — наш собственный подсчёт: 20 вопросов клиентов × 4 ассистента. FreightSizer, MagiScan и AppsLift — наши собственные продукты. Практика показана без названия.",
     note:
