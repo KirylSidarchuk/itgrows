@@ -13,7 +13,7 @@ const en = {
     company: "Company",
   },
   links: {
-    check: "Check your site free",
+    check: "Check your site",
     pricing: "Pricing",
     sample: "A real report",
     method: "How we measure",
@@ -41,7 +41,7 @@ export default defineMessages(en, {
       company: "Unternehmen",
     },
     links: {
-      check: "Website kostenlos prüfen",
+      check: "Website prüfen",
       pricing: "Preise",
       sample: "Ein echter Bericht",
       method: "So messen wir (Englisch)",
@@ -67,7 +67,7 @@ export default defineMessages(en, {
       company: "Entreprise",
     },
     links: {
-      check: "Vérifier votre site gratuitement",
+      check: "Vérifier votre site",
       pricing: "Tarifs",
       sample: "Un vrai rapport",
       method: "Notre méthode de mesure (en anglais)",
@@ -93,7 +93,7 @@ export default defineMessages(en, {
       company: "Empresa",
     },
     links: {
-      check: "Comprobar su sitio gratis",
+      check: "Comprobar su sitio",
       pricing: "Precios",
       sample: "Un informe real",
       method: "Cómo medimos (en inglés)",
@@ -119,7 +119,7 @@ export default defineMessages(en, {
       company: "Компания",
     },
     links: {
-      check: "Проверить сайт бесплатно",
+      check: "Проверить сайт",
       pricing: "Цены",
       sample: "Настоящий отчёт",
       method: "Как мы считаем (на английском)",

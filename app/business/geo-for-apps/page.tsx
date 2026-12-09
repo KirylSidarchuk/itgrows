@@ -183,7 +183,7 @@ export default async function GeoForAppsPage() {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <Link href="/business/ai-visibility-checker" className="inline-block text-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-bold">
-              Check your app&rsquo;s site free
+              Check your app&rsquo;s site
             </Link>
             <Link href="/pricing" className="inline-block text-center rounded-xl border border-white/30 text-white hover:bg-white/10 px-5 py-3 text-sm font-bold">
               See pricing

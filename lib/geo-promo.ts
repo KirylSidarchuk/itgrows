@@ -77,9 +77,9 @@ export const YEAR_REWARD_DISCOUNT = 0.3
 export const MONTH_REWARD_OFF = 0.5
 
 export const REWARD_TEXT: Record<WheelReward, { segment: [string, string]; title: string }> = {
-  setup_free: { segment: ["Free", "setup"], title: "Free setup on the monthly plan" },
+  setup_free: { segment: ["No setup", "fee"], title: "No setup fee on the monthly plan" },
   month_half: { segment: ["1st month", "50% off"], title: "First month 50% off on the monthly plan" },
-  quarter_plus_month: { segment: ["3 months", "+1 free"], title: "3 months + 1 month free" },
+  quarter_plus_month: { segment: ["3 months", "+1 month"], title: "3 months + 1 extra month" },
   year_30: { segment: ["A year", "30% off"], title: "A year at 30% off instead of 20%" },
 }
 
@@ -134,7 +134,7 @@ export function rewardDetail(reward: WheelReward, p: GeoPrices): string {
   const t = rewardTerms(p, reward, true)
   switch (reward) {
     case "setup_free":
-      return `The one-time ${p.setup.label} setup is free when you start monthly.`
+      return `The one-time ${p.setup.label} setup is included when you start monthly.`
     case "month_half":
       return `Your first month is ${usd(t.planCents)} instead of ${p.month.label}, plus the one-time ${p.setup.label} setup; then ${p.month.label} a month.`
     case "quarter_plus_month":

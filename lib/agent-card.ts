@@ -24,7 +24,7 @@ export const SERVER_CARD = {
   $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   name: SERVER_INFO.name,
   version: SERVER_VERSION,
-  description: "Does ChatGPT, Claude, Gemini, Perplexity recommend a business? Free check, prices, booking.",
+  description: "Does ChatGPT, Claude, Gemini, Perplexity recommend a business? 30-second check, prices, booking.",
   title: SERVER_INFO.title,
   websiteUrl: SERVER_INFO.websiteUrl,
   icons: SERVER_INFO.icons,

@@ -248,7 +248,7 @@ export async function geoCheckoutPlan(
         lineItems: await geoLineItems(stripe, p, "month", false),
         cents: t.afterCents,
         setup: false,
-        note: `Launch reward: free setup. You pay ${p.month.label} for your first month and no setup fee; then ${p.month.label} a month.`,
+        note: `Launch reward: no setup fee. You pay ${p.month.label} for your first month and no setup fee; then ${p.month.label} a month.`,
       }
     case "month_half":
       return {
@@ -267,7 +267,7 @@ export async function geoCheckoutPlan(
         trialEnd: next,
         cents: t.afterCents,
         setup: false,
-        note: `Launch reward: 3 months + 1 month free. You pay ${p.quarter.label} today for your first 4 months (Stripe shows them as a trial). Your next payment, ${p.quarter.label} for 3 months, is on ${longDate(next)}.`,
+        note: `Launch reward: 3 months + 1 extra month. You pay ${p.quarter.label} today for your first 4 months (Stripe shows them as a trial). Your next payment, ${p.quarter.label} for 3 months, is on ${longDate(next)}.`,
       }
     }
     case "year_30": {

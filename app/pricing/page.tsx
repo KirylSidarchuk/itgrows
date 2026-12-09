@@ -35,10 +35,10 @@ export const dynamic = "force-dynamic"
 const TITLE = "Pricing: the AI visibility plan, done for you | ItGrows"
 const P = geoPriceLabels("en")
 const PRO = geoPriceLabels("en", PRO_PRICES)
-const PRO_SENTENCE = `Pro, for several locations or practice areas, weekly checks and a business ready for AI agents, costs ${PRO.month} a month plus a one-time ${PRO.setup} setup, or ${PRO.quarter} for 3 months with the setup free.`
+const PRO_SENTENCE = `Pro, for several locations or practice areas, weekly checks and a business ready for AI agents, costs ${PRO.month} a month plus a one-time ${PRO.setup} setup, or ${PRO.quarter} for 3 months with the setup included.`
 const YEAR_OFF = `${Math.round(YEAR_DISCOUNT * 100)}%`
-const PRICE_SENTENCE = `The plan costs ${P.month} a month, month to month, plus a one-time ${P.setup} setup. The setup is free with ${P.quarter} for 3 months upfront or ${P.year} for a year (${P.yearPerMonth} a month, ${YEAR_OFF} off).`
-const DESCRIPTION = `The ItGrows AI visibility plan: ${P.month} a month, month to month, plus a one-time ${P.setup} setup; the setup is free with ${P.quarter} for 3 months or ${P.year} for a year (${P.yearPerMonth} a month, ${YEAR_OFF} off). Pro, for several locations and AI-agent readiness: ${PRO.month} a month. The detailed report is free.`
+const PRICE_SENTENCE = `The plan costs ${P.month} a month, month to month, plus a one-time ${P.setup} setup. The setup is included with ${P.quarter} for 3 months upfront or ${P.year} for a year (${P.yearPerMonth} a month, ${YEAR_OFF} off).`
+const DESCRIPTION = `The ItGrows AI visibility plan: ${P.month} a month, month to month, plus a one-time ${P.setup} setup; the setup is included with ${P.quarter} for 3 months or ${P.year} for a year (${P.yearPerMonth} a month, ${YEAR_OFF} off). Pro, for several locations and AI-agent readiness: ${PRO.month} a month. The detailed report comes with an account.`
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -184,7 +184,7 @@ export default async function PricingPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">Pricing</p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Done for you. Public prices, the same for everyone.</h1>
           <p className="mt-4 text-slate-700 leading-relaxed">
-            {PRICE_SENTENCE} {PRO_SENTENCE} The detailed report, our diagnosis and plan for your site, is free once you create an account.
+            {PRICE_SENTENCE} {PRO_SENTENCE} The detailed report, our diagnosis and plan for your site, is included once you create an account.
           </p>
           <div className="mt-6 rounded-2xl border-2 border-violet-300 bg-white/70 px-5 py-4">
             <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-600">{g.label}</p>
@@ -249,7 +249,7 @@ export default async function PricingPage() {
         <section className="mt-10 grid sm:grid-cols-3 gap-4">
           <Link href={SAMPLE_PATH} className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">See a real report →</span>
-            <span className="block text-sm text-slate-600 mt-1">What the free detailed report shows, on a real site.</span>
+            <span className="block text-sm text-slate-600 mt-1">What the detailed report shows, on a real site.</span>
           </Link>
           <Link href="/business/how-we-measure-ai-visibility" className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">How we measure →</span>

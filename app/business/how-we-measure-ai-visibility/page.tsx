@@ -44,7 +44,7 @@ const RULES: { k: string; v: string }[] = [
   },
   {
     k: "Asks",
-    v: "On the plan every question goes to every assistant 3 times: 240 answers per count, every two weeks. The free detailed report asks each question once: 80 answers. Our own sites are counted with one ask on scheduled counts, and compared only with other one-ask counts.",
+    v: "On the plan every question goes to every assistant 3 times: 240 answers per count, every two weeks. The detailed report asks each question once: 80 answers. Our own sites are counted with one ask on scheduled counts, and compared only with other one-ask counts.",
   },
   {
     k: "Named",
@@ -142,7 +142,7 @@ export default async function HowWeMeasurePage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">Method</p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">How we measure AI visibility</h1>
           <p className="mt-4 text-slate-700 leading-relaxed text-base sm:text-lg">
-            Every count of AI answers ItGrows reports, in the free detailed report, in the cabinet, in the growth guarantee and on our own apps, comes from one method:
+            Every count of AI answers ItGrows reports, in the detailed report, in the cabinet, in the growth guarantee and on our own apps, comes from one method:
             the questions your customers ask, put to ChatGPT, Claude, Gemini and Perplexity, counted the same way every two weeks. Here it is,
             with what it can and cannot tell you.
           </p>
@@ -247,7 +247,7 @@ export default async function HowWeMeasurePage() {
 
         <p className="text-center pt-4">
           <Link href="/business/ai-visibility-checker" className="inline-block rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-5 py-3">
-            Run the free check
+            Run the 30-second check
           </Link>
         </p>
       </main>

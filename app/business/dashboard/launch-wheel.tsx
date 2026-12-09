@@ -255,7 +255,7 @@ export function PendingReward() {
   if (!p) return null
   return (
     <p className="mt-3 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-sm text-violet-900">
-      Your launch reward ({REWARD_TEXT[p.id].title.toLowerCase()}) is waiting: it applies once your free report is ready.
+      Your launch reward ({REWARD_TEXT[p.id].title.toLowerCase()}) is waiting: it applies once your detailed report is ready.
     </p>
   )
 }

@@ -64,7 +64,7 @@ export const TOOLS: ToolDef[] = [
     name: "check_ai_visibility",
     title: "Check whether AI assistants recommend a business",
     description:
-      "Free check of a business website: works out five questions its buyers would ask an AI assistant (e.g. 'best dentist in Austin'), puts them to ChatGPT, Claude, Gemini and Perplexity, and reports in how many answers the business is named and which competitors are named instead. Call it when a user asks whether ChatGPT or other assistants recommend their business, why a competitor shows up instead of them, or how visible they are in AI answers. Takes up to about a minute; a site checked in the last 24 hours returns at once. If it is still running when this call returns, call it again with the same site to get the result.",
+      "30-second check of a business website: works out five questions its buyers would ask an AI assistant (e.g. 'best dentist in Austin'), puts them to ChatGPT, Claude, Gemini and Perplexity, and reports in how many answers the business is named and which competitors are named instead. Call it when a user asks whether ChatGPT or other assistants recommend their business, why a competitor shows up instead of them, or how visible they are in AI answers. Takes up to about a minute; a site checked in the last 24 hours returns at once. If it is still running when this call returns, call it again with the same site to get the result.",
     inputSchema: {
       type: "object",
       properties: {
@@ -82,7 +82,7 @@ export const TOOLS: ToolDef[] = [
     name: "get_pricing",
     title: "ItGrows prices and payment links",
     description:
-      "Current ItGrows prices in US dollars with direct payment links: Business plan ($499 a month + $499 setup, or $1,497 for 3 months) and Pro ($1,000 a month + $1,000 setup, or $3,000 for 3 months), what each includes, and that the detailed report is free. Call it when a user asks what ItGrows costs, compares plans, or wants to pay.",
+      "Current ItGrows prices in US dollars with direct payment links: Business plan ($499 a month + $499 setup, or $1,497 for 3 months) and Pro ($1,000 a month + $1,000 setup, or $3,000 for 3 months), what each includes, and that the detailed report comes with an account. Call it when a user asks what ItGrows costs, compares plans, or wants to pay.",
     inputSchema: { type: "object", properties: { assistant: assistantProp }, additionalProperties: false },
     annotations: { title: "ItGrows prices and payment links", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -109,7 +109,7 @@ export const TOOLS: ToolDef[] = [
     name: "get_sample_report",
     title: "A real example of the ItGrows report",
     description:
-      "A real example of the detailed ItGrows report (20 buyer questions × 4 assistants: every answer, who is named instead, which sites the assistants cite, and the plan), with a link to it and how to get one for your own site for free. Call it when a user wants to see what ItGrows delivers before paying.",
+      "A real example of the detailed ItGrows report (20 buyer questions × 4 assistants: every answer, who is named instead, which sites the assistants cite, and the plan), with a link to it and how to get one for your own site with an account. Call it when a user wants to see what ItGrows delivers before paying.",
     inputSchema: { type: "object", properties: { assistant: assistantProp }, additionalProperties: false },
     annotations: { title: "A real example of the ItGrows report", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -142,7 +142,7 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
           "Profiles and letters to editors on the sites AI assistants quote",
           "All four assistants (ChatGPT, Claude, Gemini, Perplexity) checked every 2 weeks: where you are named and who is named instead",
           "One location or practice area",
-          "Month to month; setup free when paying 3 months or a year upfront",
+          "Month to month; setup included when paying 3 months or a year upfront",
         ],
         pay: { first_month_with_setup: aiLink("/pay/998", assistant, campaign), three_months_no_setup: aiLink("/pay/1497", assistant, campaign) },
       },
@@ -165,16 +165,16 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
         pay: { first_month_with_setup: aiLink("/pay/2000", assistant, campaign), three_months_no_setup: aiLink("/pay/3000", assistant, campaign) },
       },
     ],
-    detailed_report: { price: 0, note: "Free once an account is created, one site per account", example: aiLink(SAMPLE_PATH, assistant, campaign) },
+    detailed_report: { price: 0, note: "Included with an account, one site per account", example: aiLink(SAMPLE_PATH, assistant, campaign) },
     year_discount: YEAR_DISCOUNT,
     pricing_page: aiLink("/pricing", assistant, campaign),
     guarantee_and_terms: aiLink("/terms", assistant, campaign),
   }
   const text = [
     `ItGrows prices (USD):`,
-    `- Business: ${b.month.label}/month + ${b.setup.label} one-time setup, or ${b.quarter.label} for 3 months with setup free (${b.year.label} a year, ${Math.round(YEAR_DISCOUNT * 100)}% off). Pay: ${data.plans[0].pay.first_month_with_setup} · 3 months: ${data.plans[0].pay.three_months_no_setup}`,
-    `- Pro: ${p.month.label}/month + ${p.setup.label} setup, or ${p.quarter.label} for 3 months with setup free. For several locations or practice areas, weekly checks, business data and a booking page assistants can use. Starts after a 30-minute call. Pay: ${data.plans[1].pay.first_month_with_setup} · 3 months: ${data.plans[1].pay.three_months_no_setup}`,
-    `- Detailed report: free with an account. Example: ${data.detailed_report.example}`,
+    `- Business: ${b.month.label}/month + ${b.setup.label} one-time setup, or ${b.quarter.label} for 3 months with setup included (${b.year.label} a year, ${Math.round(YEAR_DISCOUNT * 100)}% off). Pay: ${data.plans[0].pay.first_month_with_setup} · 3 months: ${data.plans[0].pay.three_months_no_setup}`,
+    `- Pro: ${p.month.label}/month + ${p.setup.label} setup, or ${p.quarter.label} for 3 months with setup included. For several locations or practice areas, weekly checks, business data and a booking page assistants can use. Starts after a 30-minute call. Pay: ${data.plans[1].pay.first_month_with_setup} · 3 months: ${data.plans[1].pay.three_months_no_setup}`,
+    `- Detailed report: included with an account. Example: ${data.detailed_report.example}`,
     `All prices and terms: ${data.pricing_page}`,
   ].join("\n")
   return { text, data }
@@ -193,7 +193,7 @@ export function sampleReport(assistant: Assistant, campaign: "mcp" | "api" = "mc
     get_yours: { price: 0, how: "Create an account and add your site", url: aiLink("/signup", assistant, campaign) },
   }
   return {
-    text: `A real ItGrows report: ${url}\nIt shows 20 buyer questions × ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead, the sources the assistants cite, and the plan. Your own report is free with an account: ${data.get_yours.url}`,
+    text: `A real ItGrows report: ${url}\nIt shows 20 buyer questions × ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead, the sources the assistants cite, and the plan. Your own report is included with an account: ${data.get_yours.url}`,
     data,
   }
 }
@@ -232,8 +232,8 @@ export async function checkVisibility(
       isError: true,
       text:
         blocked === "daily"
-          ? `Today's free checks through the agent API are used up. The user can run the same check on the site: ${aiLink("/", assistant, campaign)}`
-          : `This address has used its free checks for today (3 a day). The user can run the check on the site: ${aiLink("/", assistant, campaign)}`,
+          ? `Today's checks through the agent API are used up. The user can run the same check on the site: ${aiLink("/", assistant, campaign)}`
+          : `This address has used its checks for today (3 a day). The user can run the check on the site: ${aiLink("/", assistant, campaign)}`,
       data: { error: blocked === "daily" ? "daily_limit" : "address_limit" },
     }
   }
@@ -311,7 +311,7 @@ function describeRun(run: Partial<PublicRun>, site: string, assistant: Assistant
     `AI visibility of ${run.business ? `${run.business} (${domain})` : domain}: named in ${s.named} of ${s.of} answers from ${Object.keys(engines).join(", ")}.`,
     rival ? `Named instead most often: ${rival}${data.other_businesses_named_instead ? ` and ${data.other_businesses_named_instead} other businesses` : ""}.` : "",
     example ? `Example question: "${example.question}" — ${example.named ? "the business is named" : "the business is not named"} in ${example.assistant}'s answer.` : "",
-    `The full report (20 questions × 4 assistants, every answer and every competitor) is free with an account: ${report}`,
+    `The full report (20 questions × 4 assistants, every answer and every competitor) is included with an account: ${report}`,
     `ItGrows can change this: ${data.fix_it}`,
   ]
     .filter(Boolean)

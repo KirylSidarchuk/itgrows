@@ -778,7 +778,7 @@ export default function PlanPage() {
                   "month",
                   tm && won === "setup_free" && !setupPaid ? (
                     <>
-                      {P.month.label} a month + {struck(`${P.setup.label} setup`)} free setup
+                      {P.month.label} a month + {struck(`${P.setup.label} setup`)} setup included
                     </>
                   ) : setupPaid ? (
                     `${P.month.label} a month`
@@ -813,11 +813,11 @@ export default function PlanPage() {
                     ? [
                         firstPayment(P, "quarter"),
                         <>
-                          Launch reward: the 4th month is free, {struck(P.quarter.perMonth)} {usd(Math.round(tq.planCents / 4))} a month. Next
-                          payment: {P.quarter.label} {nextOn(4)}, then every 3 months.{setupPaid ? "" : " Setup free."}
+                          Launch reward: the 4th month is included, {struck(P.quarter.perMonth)} {usd(Math.round(tq.planCents / 4))} a month. Next
+                          payment: {P.quarter.label} {nextOn(4)}, then every 3 months.{setupPaid ? "" : " Setup included."}
                         </>,
                       ]
-                    : [firstPayment(P, "quarter"), `${P.quarter.perMonth} a month, billed every 3 months.${setupPaid ? "" : " Setup free."}`],
+                    : [firstPayment(P, "quarter"), `${P.quarter.perMonth} a month, billed every 3 months.${setupPaid ? "" : " Setup included."}`],
                   "Pay 3 months",
                 )}
                 {choice(
@@ -837,10 +837,10 @@ export default function PlanPage() {
                         </>,
                         <>
                           Launch reward: 30% off instead of {Math.round(YEAR_DISCOUNT * 100)}%, {struck(P.year.perMonth)} {usd(ty.planCents / 12)} a
-                          month. It renews at {P.year.label} a year {nextOn(12)}.{setupPaid ? "" : " Setup free."}
+                          month. It renews at {P.year.label} a year {nextOn(12)}.{setupPaid ? "" : " Setup included."}
                         </>,
                       ]
-                    : [firstPayment(P, "year"), `${P.year.perMonth} a month, ${YEAR_OFF}.${setupPaid ? "" : " Setup free."}`],
+                    : [firstPayment(P, "year"), `${P.year.perMonth} a month, ${YEAR_OFF}.${setupPaid ? "" : " Setup included."}`],
                   "Pay a year",
                 )}
               </div>

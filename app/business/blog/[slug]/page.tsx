@@ -33,7 +33,7 @@ const UI = {
     minRead: "min read",
     ctaTitle: "Does ChatGPT name your business?",
     ctaText:
-      "Enter your site: we ask ChatGPT and Perplexity five questions your buyers ask and show who they name instead of you. Free, about 30 seconds.",
+      "Enter your site: we ask ChatGPT and Perplexity five questions your buyers ask and show who they name instead of you. About 30 seconds.",
     ctaCheck: "Check my AI visibility →",
     ctaCrawlers: "Am I blocking AI crawlers?",
     keepReading: "Keep reading",

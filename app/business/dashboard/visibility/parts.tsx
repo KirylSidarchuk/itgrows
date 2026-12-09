@@ -1858,17 +1858,17 @@ export function YourPlan({
               <div data-attention="report-price" className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
                 {p && setupWon ? (
                   <p className="flex-1 text-sm text-white/80">
-                    <b className="text-white tabular-nums">{p.month.label}</b> a month. Your launch reward makes the one-time {p.setup.label} setup free. 3 months upfront
+                    <b className="text-white tabular-nums">{p.month.label}</b> a month. Your launch reward includes the one-time {p.setup.label} setup. 3 months upfront
                     (<b className="text-white tabular-nums">{p.quarter.label}</b>) or a year (<b className="text-white tabular-nums">{p.year.label}</b>, {yearOff}) come without setup too.
                   </p>
                 ) : p ? (
                   <p className="flex-1 text-sm text-white/80">
-                    <b className="text-white tabular-nums">{p.month.label}</b> a month plus a one-time {p.setup.label} setup. The setup is free with
+                    <b className="text-white tabular-nums">{p.month.label}</b> a month plus a one-time {p.setup.label} setup. The setup is included with
                     3 months upfront (<b className="text-white tabular-nums">{p.quarter.label}</b>) or a year (<b className="text-white tabular-nums">{p.year.label}</b>, {yearOff}).
                   </p>
                 ) : (
                   <p className="flex-1 text-sm text-white/80">
-                    By the month plus a one-time setup; the setup is free with 3 months upfront or a year ({yearOff}).{" "}
+                    By the month plus a one-time setup; the setup is included with 3 months upfront or a year ({yearOff}).{" "}
                     You see your price on the next page.
                   </p>
                 )}
@@ -1961,7 +1961,7 @@ export function GuaranteeFootnote() {
   return (
     <p className="text-xs text-slate-500">
       * Growth guarantee: counted on your day-0 questions, 4 assistants, 3 asks each — the average of the last two measurements before day 90
-      against day 0. If it is not higher, we keep working for free until it is. Conditions:{" "}
+      against day 0. If it is not higher, we keep working at no extra cost until it is. Conditions:{" "}
       <a href="/terms#growth-guarantee" className="underline">
         Terms
       </a>
@@ -2357,7 +2357,7 @@ export function AddSite({
     <section className={card}>
       <h2 className="font-bold text-lg">{first ? "See what AI assistants say about you" : "Add a site"}</h2>
       <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-        We put 20 questions your buyers ask to ChatGPT, Claude, Gemini and Perplexity. It takes a few minutes and it&apos;s free.
+        We put 20 questions your buyers ask to ChatGPT, Claude, Gemini and Perplexity. It takes a few minutes and comes with your account.
         {reportUsed && (
           <>
             {" "}

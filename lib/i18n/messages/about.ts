@@ -38,10 +38,10 @@ const en = {
 
   offerTitle: "What we offer",
   plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }: PlanVars) =>
-    `<link>The plan</link>: we do the work that gets you named, on your own website and on the sites the assistants quote, and re-ask all four assistants every two weeks. ${month} a month plus a one-time ${setup} setup; the setup is free when you pay ${quarter} for 3 months or ${year} for a year (${yearPerMonth} a month, ${yearOff} off).`,
-  report: "The detailed report, free for your site once you create an account: 20 buyer questions put to ChatGPT, Claude, Gemini and Perplexity, who is named instead of you, which sites they cite, and our plan to get you in. <sample>See a real report</sample>.",
+    `<link>The plan</link>: we do the work that gets you named, on your own website and on the sites the assistants quote, and re-ask all four assistants every two weeks. ${month} a month plus a one-time ${setup} setup; the setup is included when you pay ${quarter} for 3 months or ${year} for a year (${yearPerMonth} a month, ${yearOff} off).`,
+  report: "The detailed report for your site, included with an account: 20 buyer questions put to ChatGPT, Claude, Gemini and Perplexity, who is named instead of you, which sites they cite, and our plan to get you in. <sample>See a real report</sample>.",
   checks:
-    "<check>The quick check</check>: free, about 30 seconds; one answer right away, all five once you create an account. The <crawler>AI crawler check</crawler> shows which AI crawlers can read your site.",
+    "<check>The quick check</check>: about 30 seconds; one answer right away, all five once you create an account. The <crawler>AI crawler check</crawler> shows which AI crawlers can read your site.",
   guides: "<guides>Guides</guides>: how AI assistants choose which businesses to name, and what a business can do about it.",
 
   contactTitle: "Contact",
@@ -62,15 +62,15 @@ export default defineMessages(en, {
       "ItGrows ist ein Dienst für KI-Sichtbarkeit (Generative Engine Optimization, GEO), der dafür sorgt, dass Unternehmen genannt werden, wenn ihre Kunden ChatGPT, Claude, Gemini und Perplexity fragen: Er veröffentlicht Antwortseiten auf der eigenen Website des Unternehmens, macht die Website für KI-Crawler und Suchindizes lesbar und stellt die Fragen der Kunden alle zwei Wochen erneut allen vier Assistenten.",
     paragraphs: [
       "ItGrows sorgt dafür, dass ein Unternehmen genannt wird, wenn seine Kunden einen KI-Assistenten fragen. Wir stellen ChatGPT, Claude, Gemini und Perplexity die Fragen, die diese Kunden stellen, jeweils mehrmals, und sehen, wer an seiner Stelle genannt wird und welche Websites zitiert werden. Dann erledigen wir die Arbeit: Wir öffnen die Website für KI-Crawler und Suchindizes, veröffentlichen auf der eigenen Domain des Unternehmens Seiten, die diese Fragen beantworten, und bereiten seine Profile auf den Websites vor, die die Assistenten zitieren. Alle zwei Wochen fragen wir erneut und legen überall nach, wo das Unternehmen noch fehlt.",
-      "Jeder bezahlte Plan hat eine Wachstumsgarantie: In 90 Tagen nennen KI-Assistenten Sie öfter als am Starttag – oder wir arbeiten kostenlos (Bedingungen, auf Englisch: itgrows.ai/terms#growth-guarantee).",
+      "Jeder bezahlte Plan hat eine Wachstumsgarantie: In 90 Tagen nennen KI-Assistenten Sie öfter als am Starttag – oder wir arbeiten ohne Aufpreis weiter (Bedingungen, auf Englisch: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Was wir anbieten",
     plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
       `<link>Der Plan</link>: Wir erledigen die Arbeit, die Sie in die Antworten bringt, auf Ihrer eigenen Website und auf den Websites, die die Assistenten zitieren, und fragen alle zwei Wochen alle vier Assistenten erneut. ${month} pro Monat plus einmalig ${setup} für die Einrichtung; die Einrichtung entfällt, wenn Sie ${quarter} für 3 Monate oder ${year} für ein Jahr zahlen (${yearPerMonth} pro Monat, ${yearOff} Rabatt).`,
-    report: "Der ausführliche Bericht, kostenlos für Ihre Website, sobald Sie ein Konto anlegen: 20 Kundenfragen an ChatGPT, Claude, Gemini und Perplexity, wer statt Ihnen genannt wird, welche Websites zitiert werden, und unser Maßnahmenplan, mit dem wir Sie in die Antworten bringen. <sample>Einen echten Bericht ansehen</sample>.",
+    report: "Der ausführliche Bericht für Ihre Website, mit einem Konto inklusive: 20 Kundenfragen an ChatGPT, Claude, Gemini und Perplexity, wer statt Ihnen genannt wird, welche Websites zitiert werden, und unser Maßnahmenplan, mit dem wir Sie in die Antworten bringen. <sample>Einen echten Bericht ansehen</sample>.",
     checks:
-      "<check>Der Schnellcheck</check>: kostenlos, etwa 30 Sekunden; eine Antwort sofort, alle fünf, sobald Sie ein Konto anlegen. Der <crawler>KI-Crawler-Check</crawler> zeigt, welche KI-Crawler Ihre Website lesen können.",
+      "<check>Der Schnellcheck</check>: etwa 30 Sekunden; eine Antwort sofort, alle fünf, sobald Sie ein Konto anlegen. Der <crawler>KI-Crawler-Check</crawler> zeigt, welche KI-Crawler Ihre Website lesen können.",
     guides: "<guides>Ratgeber</guides>: wie KI-Assistenten entscheiden, welche Unternehmen sie nennen, und was ein Unternehmen dafür tun kann.",
 
     contactTitle: "Kontakt",
@@ -90,15 +90,15 @@ export default defineMessages(en, {
       "ItGrows est un service de visibilité dans l’IA (generative engine optimization, GEO) qui fait mentionner les entreprises quand leurs clients interrogent ChatGPT, Claude, Gemini et Perplexity : il publie des pages de réponse sur le propre site de l’entreprise, rend le site lisible pour les robots d’IA et les index de recherche, et repose les questions des clients aux quatre assistants toutes les deux semaines.",
     paragraphs: [
       "ItGrows fait mentionner une entreprise quand ses clients interrogent un assistant IA. Nous posons à ChatGPT, Claude, Gemini et Perplexity les questions que posent ces clients, plusieurs fois chacune, et voyons qui est mentionné à sa place et quels sites sont cités. Puis nous faisons le travail : nous ouvrons le site aux robots d’IA et aux index de recherche, publions sur le propre domaine de l’entreprise des pages qui répondent à ces questions, et préparons ses profils sur les sites que citent les assistants. Toutes les deux semaines, nous reposons les questions et poussons partout où l’entreprise manque encore.",
-      "Chaque abonnement payant est assorti d’une garantie de croissance : dans 90 jours, les assistants IA vous mentionneront plus souvent qu’au lancement, ou nous travaillons gratuitement (conditions, en anglais : itgrows.ai/terms#growth-guarantee).",
+      "Chaque abonnement payant est assorti d’une garantie de croissance : dans 90 jours, les assistants IA vous mentionneront plus souvent qu’au lancement, ou nous continuons sans frais supplémentaires (conditions, en anglais : itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Ce que nous proposons",
     plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
       `<link>L’abonnement</link> : nous faisons le travail qui vous fait mentionner, sur votre propre site et sur les sites que citent les assistants, et réinterrogeons les quatre assistants toutes les deux semaines. ${month} par mois plus une mise en place de ${setup}, une seule fois ; la mise en place n’est pas facturée si vous payez ${quarter} pour 3 mois ou ${year} pour un an (${yearPerMonth} par mois, ${yearOff} de remise).`,
-    report: "Le rapport détaillé, gratuit pour votre site dès que vous créez un compte : 20 questions de clients posées à ChatGPT, Claude, Gemini et Perplexity, qui est mentionné à votre place, quels sites sont cités, et notre plan d’action pour vous faire entrer dans les réponses. <sample>Voir un vrai rapport</sample>.",
+    report: "Le rapport détaillé pour votre site, inclus avec un compte : 20 questions de clients posées à ChatGPT, Claude, Gemini et Perplexity, qui est mentionné à votre place, quels sites sont cités, et notre plan d’action pour vous faire entrer dans les réponses. <sample>Voir un vrai rapport</sample>.",
     checks:
-      "<check>La vérification rapide</check> : gratuite, environ 30 secondes ; une réponse tout de suite, les cinq dès que vous créez un compte. Le <crawler>test des robots d’IA</crawler> montre quels robots d’IA peuvent lire votre site.",
+      "<check>La vérification rapide</check> : environ 30 secondes ; une réponse tout de suite, les cinq dès que vous créez un compte. Le <crawler>test des robots d’IA</crawler> montre quels robots d’IA peuvent lire votre site.",
     guides: "<guides>Guides</guides> : comment les assistants IA choisissent les entreprises qu’ils mentionnent, et ce qu’une entreprise peut faire.",
 
     contactTitle: "Contact",
@@ -118,15 +118,15 @@ export default defineMessages(en, {
       "ItGrows es un servicio de visibilidad en IA (generative engine optimization, GEO) que consigue que mencionen a las empresas cuando sus clientes preguntan a ChatGPT, Claude, Gemini y Perplexity: publica páginas de respuesta en el propio sitio web de la empresa, hace que el sitio sea legible para los rastreadores de IA y los índices de búsqueda, y vuelve a plantear las preguntas de los clientes a los cuatro asistentes cada dos semanas.",
     paragraphs: [
       "ItGrows consigue que mencionen a una empresa cuando sus clientes preguntan a un asistente de IA. Planteamos a ChatGPT, Claude, Gemini y Perplexity las preguntas que hacen esos clientes, varias veces cada una, y vemos a quién mencionan en su lugar y qué sitios citan. Después hacemos el trabajo: abrimos el sitio a los rastreadores de IA y a los índices de búsqueda, publicamos en el propio dominio de la empresa páginas que responden a esas preguntas y preparamos sus perfiles en los sitios que citan los asistentes. Cada dos semanas volvemos a preguntar y empujamos allí donde la empresa aún no aparece.",
-      "Cada plan de pago incluye una garantía de crecimiento: en 90 días, los asistentes de IA le mencionarán más veces que el día del lanzamiento, o trabajamos gratis (condiciones, en inglés: itgrows.ai/terms#growth-guarantee).",
+      "Cada plan de pago incluye una garantía de crecimiento: en 90 días, los asistentes de IA le mencionarán más veces que el día del lanzamiento, o seguimos trabajando sin coste adicional (condiciones, en inglés: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Qué ofrecemos",
     plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
       `<link>El plan</link>: hacemos el trabajo que consigue que le mencionen, en su propio sitio web y en los sitios que citan los asistentes, y volvemos a preguntar a los cuatro asistentes cada dos semanas. ${month} al mes más una configuración inicial de ${setup}, pago único; la configuración no se cobra si paga ${quarter} por 3 meses o ${year} por un año (${yearPerMonth} al mes, ${yearOff} de descuento).`,
-    report: "El informe detallado, gratuito para su sitio en cuanto cree una cuenta: 20 preguntas de clientes planteadas a ChatGPT, Claude, Gemini y Perplexity, a quién mencionan en su lugar, qué sitios citan y nuestro plan de acción para que le mencionen. <sample>Ver un informe real</sample>.",
+    report: "El informe detallado de su sitio, incluido con una cuenta: 20 preguntas de clientes planteadas a ChatGPT, Claude, Gemini y Perplexity, a quién mencionan en su lugar, qué sitios citan y nuestro plan de acción para que le mencionen. <sample>Ver un informe real</sample>.",
     checks:
-      "<check>La comprobación rápida</check>: gratis, unos 30 segundos; una respuesta al momento y las cinco en cuanto cree una cuenta. El <crawler>comprobador de rastreadores de IA</crawler> muestra qué rastreadores de IA pueden leer su sitio.",
+      "<check>La comprobación rápida</check>: unos 30 segundos; una respuesta al momento y las cinco en cuanto cree una cuenta. El <crawler>comprobador de rastreadores de IA</crawler> muestra qué rastreadores de IA pueden leer su sitio.",
     guides: "<guides>Guías</guides>: cómo eligen los asistentes de IA a qué empresas mencionar y qué puede hacer una empresa al respecto.",
 
     contactTitle: "Contacto",
@@ -146,15 +146,15 @@ export default defineMessages(en, {
       "ItGrows — сервис видимости в ИИ (generative engine optimization, GEO), который добивается, чтобы бизнес называли, когда его клиенты спрашивают ChatGPT, Claude, Gemini и Perplexity: публикует страницы-ответы на собственном сайте компании, делает сайт доступным для ИИ-краулеров и поисковых индексов и раз в две недели заново задаёт вопросы клиентов всем четырём ассистентам.",
     paragraphs: [
       "ItGrows добивается, чтобы компанию называли, когда её клиенты спрашивают ИИ-ассистента. Мы задаём ChatGPT, Claude, Gemini и Perplexity вопросы, которые задают эти клиенты, по нескольку раз каждый, и видим, кого называют вместо неё и какие сайты цитируют. Затем делаем работу: открываем сайт для ИИ-краулеров и поисковых индексов, публикуем на собственном домене компании страницы, отвечающие на эти вопросы, и готовим её профили на сайтах, которые цитируют ассистенты. Раз в две недели спрашиваем снова и дожимаем везде, где компании ещё нет.",
-      "Каждая платная подписка идёт с гарантией роста: через 90 дней ИИ-ассистенты будут называть вас чаще, чем в день запуска, — или мы работаем бесплатно (условия, на английском: itgrows.ai/terms#growth-guarantee).",
+      "Каждая платная подписка идёт с гарантией роста: через 90 дней ИИ-ассистенты будут называть вас чаще, чем в день запуска, — или продолжаем работать без доплаты (условия, на английском: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Что мы предлагаем",
     plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
       `<link>Подписка</link>: мы делаем работу, благодаря которой вас называют, — на вашем собственном сайте и на сайтах, которые цитируют ассистенты, — и раз в две недели заново опрашиваем все четыре ассистента. ${month} в месяц плюс разовая настройка за ${setup}; настройка не взимается, если вы платите ${quarter} за 3 месяца или ${year} за год (${yearPerMonth} в месяц, скидка ${yearOff}).`,
-    report: "Подробный отчёт — бесплатно для вашего сайта, достаточно создать аккаунт: 20 вопросов клиентов к ChatGPT, Claude, Gemini и Perplexity, кого называют вместо вас, какие сайты цитируют, и наш план действий, чтобы называли вас. <sample>Посмотреть настоящий отчёт</sample>.",
+    report: "Подробный отчёт по вашему сайту входит в аккаунт: 20 вопросов клиентов к ChatGPT, Claude, Gemini и Perplexity, кого называют вместо вас, какие сайты цитируют, и наш план действий, чтобы называли вас. <sample>Посмотреть настоящий отчёт</sample>.",
     checks:
-      "<check>Быстрая проверка</check>: бесплатно, около 30 секунд; один ответ сразу, все пять — после создания аккаунта. <crawler>Проверка ИИ-краулеров</crawler> показывает, какие ИИ-краулеры могут читать ваш сайт.",
+      "<check>Быстрая проверка</check>: около 30 секунд; один ответ сразу, все пять — после создания аккаунта. <crawler>Проверка ИИ-краулеров</crawler> показывает, какие ИИ-краулеры могут читать ваш сайт.",
     guides: "<guides>Руководства</guides>: как ИИ-ассистенты выбирают, какие компании назвать, и что компания может для этого сделать.",
 
     contactTitle: "Контакты",

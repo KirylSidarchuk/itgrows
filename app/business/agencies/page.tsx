@@ -127,7 +127,7 @@ export default async function AgenciesPage() {
           </ul>
           <p className="mt-4 text-sm">
             The fastest proof is a report on one of your clients:{" "}
-            <a className="underline" href={report}>free report</a>, or send us the website by{" "}
+            <a className="underline" href={report}>detailed report</a>, or send us the website by{" "}
             <a className="underline" href={ONE}>email</a>.
           </p>
         </section>

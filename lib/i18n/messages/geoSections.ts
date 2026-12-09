@@ -46,7 +46,7 @@ const en = {
       items: [
         { k: "Questions", v: "20 your customers would type, in their language, with your city and country if you serve one area. None contains your name. Fixed on day 0, the same every time." },
         { k: "Assistants", v: "ChatGPT, Claude, Gemini and Perplexity, with web search on; each assistant decides when to search." },
-        { k: "Asks", v: "On the plan, each question goes 3 times to each assistant: 240 answers per measurement, every two weeks. The free report asks once: 80 answers." },
+        { k: "Asks", v: "On the plan, each question goes 3 times to each assistant: 240 answers per measurement, every two weeks. The detailed report asks once: 80 answers." },
         { k: "Named", v: "The answer names your business or links to your site. Your score: how many of the 80 question-and-assistant pairs name you at least once." },
         { k: "Growth", v: "Only like with like: the same questions, the same number of asks. Answers vary from ask to ask, so we judge by the average of two measurements against day 0, not by one answer." },
       ],
@@ -100,7 +100,7 @@ const en = {
     costs: (cpc: string, perAd: string) =>
       `Clicks keep getting pricier: <g>Google's cost per click rose ${cpc} in 2025</g>, <m>Meta's average price per ad rose ${perAd}</m>.`,
     closing:
-      "Every week you're not in the answer, those customers go to whoever is. See who's getting yours: free, in 30 seconds.",
+      "Every week you're not in the answer, those customers go to whoever is. See who's getting yours in 30 seconds.",
     cta: "See who's taking my customers →",
     footnote:
       "Ad costs: WordStream by LocaliQ 2026, US Google and Microsoft search campaigns, April 2025 – March 2026; a lead is an inquiry, not a sale. Cost per customer: First Page Sage's own B2B client data, January 2022 – October 2026; “paid” there means mainly search ads and paid social. Each survey figure shows who was asked and when.",
@@ -136,7 +136,7 @@ const en = {
     },
   },
   included: [
-    "Setup: your site tested as 11 crawlers, blockers fixed, Bing and Google set up — one-time, free with 3 months or a year",
+    "Setup: your site tested as 11 crawlers, blockers fixed, Bing and Google set up — one-time, included with 3 months or a year",
     "Day 0: the full detailed report — 240 answers from ChatGPT, Claude, Gemini and Perplexity — included",
     "Every two weeks: your customers' questions re-asked to all four assistants against day 0, who is quoted instead of you, and the next push wherever you're missing",
     "Up to 12 researched articles a month on your own domain, 3–5 sources each",
@@ -186,7 +186,7 @@ export default defineMessages(en, {
         items: [
           { k: "Fragen", v: "20 Fragen, wie Ihre Kunden sie eintippen, in deren Sprache, mit Stadt und Land, wenn Sie eine Region bedienen. Keine enthält Ihren Namen. An Tag 0 festgelegt, jedes Mal dieselben." },
           { k: "Assistenten", v: "ChatGPT, Claude, Gemini und Perplexity mit eingeschalteter Websuche; wann gesucht wird, entscheidet jeder Assistent selbst." },
-          { k: "Durchläufe", v: "Im Plan geht jede Frage 3-mal an jeden Assistenten: 240 Antworten pro Messung, alle zwei Wochen. Der kostenlose Bericht fragt einmal: 80 Antworten." },
+          { k: "Durchläufe", v: "Im Plan geht jede Frage 3-mal an jeden Assistenten: 240 Antworten pro Messung, alle zwei Wochen. Der ausführliche Bericht fragt einmal: 80 Antworten." },
           { k: "Genannt", v: "Die Antwort nennt Ihr Unternehmen oder verlinkt Ihre Website. Ihr Wert: wie viele der 80 Paare aus Frage und Assistent Sie mindestens einmal nennen." },
           { k: "Wachstum", v: "Verglichen wird nur Gleiches mit Gleichem: dieselben Fragen, gleich viele Durchläufe. Antworten schwanken von Durchlauf zu Durchlauf, deshalb zählt der Durchschnitt zweier Messungen gegenüber Tag 0, nicht eine einzelne Antwort." },
         ],
@@ -237,7 +237,7 @@ export default defineMessages(en, {
       costs: (cpc, perAd) =>
         `Klicks werden immer teurer: <g>Googles Kosten pro Klick stiegen 2025 um ${cpc}</g>, <m>der durchschnittliche Preis pro Anzeige bei Meta um ${perAd}</m>.`,
       closing:
-        "Jede Woche, in der Sie nicht in der Antwort stehen, gehen diese Kunden zu dem, der dort steht. Sehen Sie, wer Ihre bekommt: kostenlos, in 30 Sekunden.",
+        "Jede Woche, in der Sie nicht in der Antwort stehen, gehen diese Kunden zu dem, der dort steht. Sehen Sie in 30 Sekunden, wer Ihre bekommt.",
       cta: "Wer nimmt mir die Kunden weg? →",
       footnote:
         "Werbekosten: WordStream by LocaliQ 2026, Suchkampagnen bei Google und Microsoft in den USA, April 2025 – März 2026; ein Lead ist eine Anfrage, kein Verkauf. Kosten pro Kunde: eigene B2B-Kundendaten von First Page Sage, Januar 2022 – Oktober 2026; „bezahlt“ heißt dort vor allem Suchanzeigen und bezahlte Social-Media-Werbung. Bei jeder Umfragezahl steht, wer wann befragt wurde.",
@@ -317,7 +317,7 @@ export default defineMessages(en, {
         items: [
           { k: "Questions", v: "20 questions que vos clients taperaient, dans leur langue, avec votre ville et votre pays si vous servez une zone. Aucune ne contient votre nom. Fixées au jour 0, les mêmes à chaque fois." },
           { k: "Assistants", v: "ChatGPT, Claude, Gemini et Perplexity, recherche web activée ; chaque assistant décide quand chercher." },
-          { k: "Passages", v: "Avec le plan, chaque question part 3 fois vers chaque assistant : 240 réponses par mesure, toutes les deux semaines. Le rapport gratuit pose chaque question une fois : 80 réponses." },
+          { k: "Passages", v: "Avec le plan, chaque question part 3 fois vers chaque assistant : 240 réponses par mesure, toutes les deux semaines. Le rapport détaillé pose chaque question une fois : 80 réponses." },
           { k: "Mentionné", v: "La réponse cite votre entreprise ou renvoie vers votre site. Votre score : combien des 80 paires question-assistant vous mentionnent au moins une fois." },
           { k: "Croissance", v: "Nous ne comparons que ce qui est comparable : mêmes questions, même nombre de passages. Les réponses varient d’un passage à l’autre, donc nous jugeons sur la moyenne de deux mesures face au jour 0, pas sur une seule réponse." },
         ],
@@ -370,7 +370,7 @@ export default defineMessages(en, {
       costs: (cpc, perAd) =>
         `Les clics coûtent toujours plus cher : <g>le coût par clic de Google a augmenté de ${cpc} en 2025</g>, <m>le prix moyen par publicité de Meta de ${perAd}</m>.`,
       closing:
-        "Chaque semaine où vous n’êtes pas dans la réponse, ces clients vont chez ceux qui y sont. Voyez qui récupère les vôtres : gratuitement, en 30 secondes.",
+        "Chaque semaine où vous n’êtes pas dans la réponse, ces clients vont chez ceux qui y sont. Voyez en 30 secondes qui récupère les vôtres.",
       cta: "Qui me prend mes clients ? →",
       footnote:
         "Coûts publicitaires : WordStream by LocaliQ 2026, campagnes sur le réseau de recherche Google et Microsoft aux États-Unis, avril 2025 – mars 2026 ; un lead est une demande, pas une vente. Coût par client : données B2B des propres clients de First Page Sage, janvier 2022 – octobre 2026 ; « payant » y désigne surtout les annonces sur les moteurs de recherche et les réseaux sociaux payants. Chaque chiffre d’enquête indique qui a été interrogé et quand.",
@@ -450,7 +450,7 @@ export default defineMessages(en, {
         items: [
           { k: "Preguntas", v: "20 preguntas como las escribirían sus clientes, en su idioma, con su ciudad y país si atiende una zona. Ninguna contiene su nombre. Fijadas el día 0, siempre las mismas." },
           { k: "Asistentes", v: "ChatGPT, Claude, Gemini y Perplexity, con la búsqueda web activada; cada asistente decide cuándo buscar." },
-          { k: "Repeticiones", v: "Con el plan, cada pregunta va 3 veces a cada asistente: 240 respuestas por medición, cada dos semanas. El informe gratuito pregunta una vez: 80 respuestas." },
+          { k: "Repeticiones", v: "Con el plan, cada pregunta va 3 veces a cada asistente: 240 respuestas por medición, cada dos semanas. El informe detallado pregunta una vez: 80 respuestas." },
           { k: "Mencionado", v: "La respuesta nombra su empresa o enlaza a su web. Su puntuación: cuántos de los 80 pares de pregunta y asistente le nombran al menos una vez." },
           { k: "Crecimiento", v: "Solo comparamos lo comparable: mismas preguntas, mismo número de repeticiones. Las respuestas cambian de una vez a otra, así que juzgamos por la media de dos mediciones frente al día 0, no por una sola respuesta." },
         ],
@@ -503,7 +503,7 @@ export default defineMessages(en, {
       costs: (cpc, perAd) =>
         `Los clics son cada vez más caros: <g>el coste por clic de Google subió un ${cpc} en 2025</g> y <m>el precio medio por anuncio de Meta, un ${perAd}</m>.`,
       closing:
-        "Cada semana que no está en la respuesta, esos clientes se van con quien sí está. Vea quién se queda con los suyos: gratis, en 30 segundos.",
+        "Cada semana que no está en la respuesta, esos clientes se van con quien sí está. Vea en 30 segundos quién se queda con los suyos.",
       cta: "¿Quién se lleva mis clientes? →",
       footnote:
         "Costes publicitarios: WordStream by LocaliQ 2026, campañas de búsqueda de Google y Microsoft en EE. UU., abril de 2025 – marzo de 2026; un lead es una consulta, no una venta. Coste por cliente: datos propios de First Page Sage sobre sus clientes B2B, enero de 2022 – octubre de 2026; «de pago» significa allí sobre todo anuncios de búsqueda y redes sociales de pago. Cada cifra de encuesta indica a quién se preguntó y cuándo.",
@@ -583,7 +583,7 @@ export default defineMessages(en, {
         items: [
           { k: "Вопросы", v: "20 вопросов, которые задают ваши клиенты, на их языке, с городом и страной, если вы работаете в одном регионе. Вашего названия ни в одном нет. Фиксируются в день 0 и не меняются." },
           { k: "Ассистенты", v: "ChatGPT, Claude, Gemini и Perplexity с включённым веб-поиском; когда искать, решает сам ассистент." },
-          { k: "Заходы", v: "В плане каждый вопрос задаётся каждому ассистенту 3 раза: 240 ответов за замер, раз в две недели. Бесплатный отчёт спрашивает один раз: 80 ответов." },
+          { k: "Заходы", v: "В плане каждый вопрос задаётся каждому ассистенту 3 раза: 240 ответов за замер, раз в две недели. Подробный отчёт спрашивает один раз: 80 ответов." },
           { k: "Назван", v: "В ответе есть название вашей компании или ссылка на ваш сайт. Ваш счёт — сколько из 80 пар «вопрос × ассистент» назвали вас хотя бы раз." },
           { k: "Рост", v: "Сравниваем только одинаковое: те же вопросы, то же число заходов. Ответы меняются от захода к заходу, поэтому судим по среднему двух замеров против дня 0, а не по одному ответу." },
         ],
@@ -634,7 +634,7 @@ export default defineMessages(en, {
       costs: (cpc, perAd) =>
         `Клики всё дороже: <g>цена клика в Google выросла в 2025 году на ${cpc}</g>, <m>средняя цена за объявление у Meta — на ${perAd}</m>.`,
       closing:
-        "Каждую неделю, пока вас нет в ответе, эти клиенты уходят к тем, кто там есть. Посмотрите, кто забирает ваших: бесплатно, за 30 секунд.",
+        "Каждую неделю, пока вас нет в ответе, эти клиенты уходят к тем, кто там есть. Посмотрите за 30 секунд, кто забирает ваших.",
       cta: "Кто забирает моих клиентов? →",
       footnote:
         "Стоимость рекламы: WordStream by LocaliQ 2026, поисковые кампании Google и Microsoft в США, апрель 2025 – март 2026; лид — это обращение, а не продажа. Стоимость клиента: собственные данные First Page Sage по B2B-клиентам, январь 2022 – октябрь 2026; «платные» там — в основном поисковая реклама и платные соцсети. У каждой цифры из опроса указано, кого и когда спрашивали.",

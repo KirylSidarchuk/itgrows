@@ -254,12 +254,12 @@ export default function UsSamplePage() {
         <section className="rounded-2xl bg-[#1b1916] text-white p-6 sm:p-8">
           <h2 className="text-xl sm:text-2xl font-extrabold">See the report for your practice</h2>
           <p className="mt-2 text-sm text-white/75">
-            The free report shows whom the four assistants name instead of you for 20 of your patients&apos; questions. Or we go through
+            The detailed report shows whom the four assistants name instead of you for 20 of your patients&apos; questions. Or we go through
             it together in 15 minutes.
           </p>
           <div className="mt-4 flex flex-col sm:flex-row gap-3">
             <a href={REPORT} className={btnLight}>
-              Free report for my practice
+              Report for my practice
             </a>
             <a href={CALL} className="inline-block text-center rounded-xl border border-white/30 text-white hover:bg-white/10 px-5 py-3 text-sm font-bold">
               Talk for 15 minutes
