@@ -3,8 +3,8 @@ export async function GET() {
   const pluginCode = `<?php
 /**
  * Plugin Name: itgrows.ai Publisher
- * Description: Allows itgrows.ai to publish SEO articles to your WordPress blog
- * Version: 2.1
+ * Description: Allows itgrows.ai to publish SEO articles to your WordPress blog and to correct the articles it published (every correction is a normal WordPress revision you can restore)
+ * Version: 2.2
  * Author: itgrows.ai
  */
 
@@ -48,7 +48,96 @@ add_action('rest_api_init', function() {
         'callback' => 'itgrows_status',
         'permission_callback' => '__return_true',
     ));
+    register_rest_route('itgrows/v1', '/read', array(
+        'methods'  => 'POST',
+        'callback' => 'itgrows_read_post',
+        'permission_callback' => '__return_true',
+    ));
+    register_rest_route('itgrows/v1', '/update', array(
+        'methods'  => 'POST',
+        'callback' => 'itgrows_update_post',
+        'permission_callback' => '__return_true',
+    ));
 });
+
+function itgrows_token_ok($params) {
+    return isset($params['token']) && is_string($params['token']) && hash_equals(itgrows_get_token(), $params['token']);
+}
+
+// A post (never a page) by its ID or its address.
+function itgrows_find_post($params) {
+    $post_id = intval($params['post_id'] ?? 0);
+    if (!$post_id && !empty($params['url'])) {
+        $post_id = url_to_postid(esc_url_raw($params['url']));
+    }
+    $post = $post_id ? get_post($post_id) : null;
+    return ($post && $post->post_type === 'post') ? $post : null;
+}
+
+// The current text of an article, as saved (with the site owner's own edits), so a correction starts from it.
+function itgrows_read_post(WP_REST_Request $request) {
+    $params = $request->get_json_params();
+    if (!itgrows_token_ok($params)) {
+        return new WP_Error('unauthorized', 'Invalid token', array('status' => 401));
+    }
+    $post = itgrows_find_post($params);
+    if (!$post) {
+        return new WP_Error('not_found', 'Post not found', array('status' => 404));
+    }
+    return array(
+        'post_id'  => $post->ID,
+        'title'    => $post->post_title,
+        'content'  => $post->post_content,
+        'excerpt'  => $post->post_excerpt,
+        'status'   => $post->post_status,
+        'modified' => get_post_modified_time('c', true, $post),
+        'url'      => get_permalink($post),
+    );
+}
+
+// Correct an article: the new text replaces the old one as a normal edit. WordPress keeps the version before it
+// under Revisions, so the site owner can see every change and restore the old text with one click.
+function itgrows_update_post(WP_REST_Request $request) {
+    $params = $request->get_json_params();
+    if (!itgrows_token_ok($params)) {
+        return new WP_Error('unauthorized', 'Invalid token', array('status' => 401));
+    }
+    $post = itgrows_find_post($params);
+    if (!$post) {
+        return new WP_Error('not_found', 'Post not found', array('status' => 404));
+    }
+    if (empty($params['content']) || !is_string($params['content'])) {
+        return new WP_Error('no_content', 'Content is required', array('status' => 400));
+    }
+    // Only if nobody changed the article since it was read (the owner may be editing it right now).
+    if (!empty($params['expectModified']) && $params['expectModified'] !== get_post_modified_time('c', true, $post)) {
+        return new WP_Error('changed', 'The article was changed since it was read', array('status' => 409));
+    }
+    wp_save_post_revision($post->ID);
+    $data = array('ID' => $post->ID, 'post_content' => wp_kses_post($params['content']));
+    if (!empty($params['title'])) {
+        $data['post_title'] = sanitize_text_field($params['title']);
+    }
+    $meta_desc = isset($params['metaDescription']) ? sanitize_text_field($params['metaDescription']) : null;
+    if ($meta_desc !== null && $meta_desc !== '') {
+        $data['post_excerpt'] = $meta_desc;
+    }
+    $result = wp_update_post($data, true);
+    if (is_wp_error($result)) {
+        return new WP_Error('update_failed', $result->get_error_message(), array('status' => 500));
+    }
+    if ($meta_desc !== null && $meta_desc !== '') {
+        update_post_meta($post->ID, '_yoast_wpseo_metadesc', $meta_desc);
+        update_post_meta($post->ID, 'rank_math_description', $meta_desc);
+    }
+    update_post_meta($post->ID, '_itgrows_updated_at', current_time('mysql'));
+    return array(
+        'success'  => true,
+        'post_id'  => $post->ID,
+        'url'      => get_permalink($post->ID),
+        'modified' => get_post_modified_time('c', true, $post->ID),
+    );
+}
 
 function itgrows_status(WP_REST_Request $request) {
     $token = $request->get_param('token');
@@ -59,7 +148,7 @@ function itgrows_status(WP_REST_Request $request) {
     if (!empty($token) && $token !== $stored) {
         return new WP_Error('invalid_token', 'Invalid token', array('status' => 401));
     }
-    return rest_ensure_response(array('ok' => true, 'version' => '1.0'));
+    return rest_ensure_response(array('ok' => true, 'version' => '2.2', 'features' => array('publish', 'read', 'update')));
 }
 
 function itgrows_publish_post($request) {
