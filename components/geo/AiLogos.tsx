@@ -14,7 +14,6 @@ export default function AiLogos({ className = "" }: { className?: string }) {
       {MARKS.map((m) => (
         <li key={m.name}>
           <svg role="img" aria-label={m.name} viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
-            <title>{m.name}</title>
             <path d={m.d} />
           </svg>
         </li>
