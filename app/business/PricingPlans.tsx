@@ -299,6 +299,12 @@ export default function PricingPlans({
             {v.pro(PRO.month)}
           </Go>
         </p>
+        {/* ChatGPT review 09.12 (decision №93): a way to talk before paying, right under the price. */}
+        <p className="mt-2 text-center text-sm">
+          <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="text-slate-600 hover:text-violet-700 hover:underline">
+            {v.pricingCall}
+          </Go>
+        </p>
       </div>
     )
   }

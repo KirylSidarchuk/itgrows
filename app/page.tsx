@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import AuditForm from "./business/AuditForm"
+import Image from "next/image"
 import ContactForm from "./business/ContactForm"
 import { callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
@@ -203,15 +204,15 @@ export default async function Home() {
         </nav>
 
         {/* Block 1, the first screen: the question, the four tools, one line with the price, the check. */}
-        <section id="geo-check" className="relative px-4 sm:px-6 pt-10 sm:pt-20 pb-14 sm:pb-24 scroll-mt-16 bg-gradient-to-b from-violet-50/70 to-transparent">
+        <section id="geo-check" className="relative px-4 sm:px-6 pt-7 sm:pt-14 pb-12 sm:pb-16 scroll-mt-16 bg-gradient-to-b from-violet-50/70 to-transparent">
           <div className="max-w-[640px] mx-auto text-center">
-            <h1 className="text-[34px] leading-[40px] sm:text-[56px] sm:leading-[64px] font-extrabold tracking-tight">
+            <h1 className="text-[30px] leading-[36px] sm:text-[52px] sm:leading-[60px] font-extrabold tracking-tight">
               {rich(v.h1, {
-                g: (c) => <span className="bg-gradient-to-r from-violet-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">{c}</span>,
+                g: (c) => <span className="text-violet-700">{c}</span>,
               })}
             </h1>
-            <AiLogos className="mt-5" />
-            <p className="mt-5 mb-7 text-base sm:text-lg leading-6 sm:leading-7 text-slate-600">{v.sub(labels.month)}</p>
+            <AiLogos className="mt-4" />
+            <p className="mt-4 mb-6 text-base sm:text-lg leading-6 sm:leading-7 text-slate-600">{v.sub(labels.month)}</p>
             <AuditForm />
             <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
@@ -228,10 +229,13 @@ export default async function Home() {
         <section id="geo-how" className={section}>
           <div className="max-w-[1040px] mx-auto">
             <h2 className={h2}>{v.stepsH2}</h2>
-            <ol className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-3">
-              {v.steps.map((s) => (
-                <li key={s.t} className="rounded-2xl bg-white border border-black/10 p-6">
-                  <h3 className="text-2xl font-bold text-violet-700">{s.t}</h3>
+            <p className="mt-3 text-center text-base sm:text-lg text-slate-600">{v.stepsSub}</p>
+            {/* ChatGPT review 09.12 (decision №93): one numbered process, 01 → 02 → 03, not three loose cards. */}
+            <ol className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-3 md:gap-0 md:rounded-2xl md:bg-white md:border md:border-black/10 md:divide-x md:divide-black/10">
+              {v.steps.map((s, i) => (
+                <li key={s.t} className="rounded-2xl md:rounded-none bg-white md:bg-transparent border md:border-0 border-black/10 p-6 sm:p-7">
+                  <p className="text-sm font-extrabold tabular-nums text-violet-600">{`0${i + 1}`}</p>
+                  <h3 className="mt-2 text-xl font-bold">{s.t}</h3>
                   <p className="mt-2 text-base leading-6 text-slate-700">{s.d}</p>
                 </li>
               ))}
@@ -269,22 +273,31 @@ export default async function Home() {
               ))}
             </div>
             <p className="mt-5 text-center text-sm">
-              <Link href="/pricing#faq" className="text-violet-700 font-semibold hover:underline">{v.faqMore}</Link>
+              <a href={callUrl("home-faq")} target="_blank" rel="noopener" className="text-violet-700 font-semibold hover:underline">{v.faqCall}</a>
             </p>
           </div>
         </section>
 
-        {/* Block 7, ask Kiryl: two fields, a call link. */}
+        {/* Block 7, the founder (ChatGPT review 09.12, decision №93): a person with a photo and the call as the main
+            action; the question form stays one click away. */}
         <section id="apply" className={section} style={{ backgroundColor: "#ebe9e5" }}>
-          <div className="max-w-[480px] mx-auto">
-            <h2 className={h2}>{v.askH2}</h2>
-            <p className="mt-3 mb-6 text-center text-base sm:text-lg text-slate-600">{v.askLead}</p>
-            <ContactForm emailLabel={v.askEmail} questionLabel={v.askQuestion} />
-            <p className="mt-5 text-center text-sm">
-              <a href={callUrl("home-apply")} target="_blank" rel="noopener" className="font-semibold text-violet-700 hover:underline">
-                {v.askCall}
-              </a>
-            </p>
+          <div className="max-w-[560px] mx-auto text-center">
+            <Image src="/founder-kiryl.jpg" alt={v.askName} width={112} height={112} className="mx-auto h-28 w-28 rounded-full object-cover object-top shadow-sm" />
+            <p className="mt-3 text-base font-bold">{v.askName}</p>
+            <p className="text-sm text-slate-600">{v.askRole}</p>
+            <h2 className={`${h2} mt-6`}>{v.askH2}</h2>
+            <p className="mt-3 mb-7 text-base sm:text-lg text-slate-600">{v.askLead}</p>
+            <a href={callUrl("home-apply")} target="_blank" rel="noopener" className={MAIN_BUTTON}>
+              {v.askBook}
+            </a>
+            <details className="mt-6 text-left group">
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-center text-sm font-semibold text-violet-700 hover:underline">
+                {v.askByEmail}
+              </summary>
+              <div className="mt-4">
+                <ContactForm emailLabel={v.askEmail} questionLabel={v.askQuestion} />
+              </div>
+            </details>
           </div>
         </section>
 
