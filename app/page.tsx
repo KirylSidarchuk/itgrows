@@ -282,7 +282,7 @@ export default async function Home() {
             action; the question form stays one click away. */}
         <section id="apply" className={section} style={{ backgroundColor: "#ebe9e5" }}>
           <div className="max-w-[560px] mx-auto text-center">
-            <Image src="/founder-kiryl.jpg" alt={v.askName} width={112} height={112} className="mx-auto h-28 w-28 rounded-full object-cover object-top shadow-sm" />
+            <Image src="/founder-kiryl-green.jpg" alt={v.askName} width={112} height={112} className="mx-auto h-28 w-28 rounded-full object-cover object-top shadow-sm" />
             <p className="mt-3 text-base font-bold">{v.askName}</p>
             <p className="text-sm text-slate-600">{v.askRole}</p>
             <h2 className={`${h2} mt-6`}>{v.askH2}</h2>
