@@ -7,6 +7,7 @@ import { rich } from "@/lib/i18n/rich"
 import { getLocale } from "@/lib/i18n/server"
 import CompanyLine from "@/components/CompanyLine"
 import DoNotSellLink from "@/components/consent/DoNotSellLink"
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher"
 
 // The footer of the public pages ("/"; /business redirects there). Short on purpose: what ItGrows is
 // in one line, then the way around the site. The long description lives on /about.
@@ -59,7 +60,8 @@ const COLUMNS: { title: keyof M["titles"]; links: { href: string; en?: string; l
   },
 ]
 
-export default async function SiteFooter() {
+// langSwitch (09.12.2026 rebuild): "/" hides the language switcher in its header on a phone and shows it here.
+export default async function SiteFooter({ langSwitch = false }: { langSwitch?: boolean } = {}) {
   const locale = await getLocale()
   const m = t(locale, siteFooter)
   const g = t(locale, growthGuarantee)
@@ -74,6 +76,11 @@ export default async function SiteFooter() {
               ItGrows.ai
             </Link>
             <p className="mt-4 text-sm leading-relaxed">{m.tagline}</p>
+            {langSwitch && (
+              <div className="mt-4 sm:hidden">
+                <LanguageSwitcher />
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 lg:contents">
             {COLUMNS.map((c) => (

@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT, geoPriceLabels, type GeoInterval } from "@/lib/geo-pricing"
+import { PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT, firstPaymentCents, geoPriceLabels, type GeoInterval } from "@/lib/geo-pricing"
 import { usePlanPrices, usePriceCardSeen } from "@/components/geo/PriceProvider"
 import LocaleLink from "@/components/i18n/LocaleLink"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
 import { splitLocale, type Locale } from "@/lib/i18n/config"
-import { formatNumber } from "@/lib/i18n/format"
+import { formatNumber, formatUsd } from "@/lib/i18n/format"
 import { rich } from "@/lib/i18n/rich"
 import pricingPlans from "@/lib/i18n/messages/pricingPlans"
 import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
@@ -120,6 +120,7 @@ export default function PricingPlans({
   planHref,
   planLabel,
   included,
+  compact = false,
 }: {
   /** Where the quick check is on the page: "#geo-check" on "/". */
   checkHref: string
@@ -128,6 +129,9 @@ export default function PricingPlans({
   planLabel: string
   /** What the plan includes (geoIncluded(locale) from GeoSections). */
   included: readonly string[]
+  /** 09.12.2026 rebuild (7_funnel.md part 4): "/" shows one plan card, no report card and no Month / Year toggle,
+      Pro in one line with the comparison folded away. /pricing keeps the full block. */
+  compact?: boolean
 }) {
   const m = useT(pricingPlans)
   const g = useT(growthGuarantee)
@@ -202,7 +206,8 @@ export default function PricingPlans({
   void included
   // The plan's prices, written the language's way ("$499" in English, "499 $" in German), and the
   // yearly discount: "20%" in English, "20 %" in German and French.
-  const P = geoPriceLabels(locale, usePlanPrices())
+  const prices = usePlanPrices()
+  const P = geoPriceLabels(locale, prices)
   // Pro: one public price, outside the price test (lib/geo-pricing.ts PRO_PRICES).
   const PRO = geoPriceLabels(locale, PRO_PRICES)
   const yearOff = formatNumber(locale, YEAR_DISCOUNT, { style: "percent", maximumFractionDigits: 0 })
@@ -212,6 +217,101 @@ export default function PricingPlans({
       { i: "quarter", label: m.startQuarter(P.quarter) },
     ],
     year: [{ i: "year", label: m.startYearly(P.year) }],
+  }
+  const compareTable = (
+            <table className="w-full text-sm text-slate-700">
+              <thead>
+                <tr className="text-left text-xs uppercase tracking-wide text-slate-500">
+                  {m.cmpHead.map((h, i) => (
+                    <th key={i} scope="col" className={`pb-2 font-bold ${i === 2 ? "text-violet-700" : ""} ${i ? "text-center px-2" : ""}`}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/5">
+                <tr>
+                  <th scope="row" className="py-2 pr-2 text-left font-normal">{m.cmpPrice}</th>
+                  <td className="py-2 px-2 text-center font-semibold tabular-nums">
+                    {P.month}
+                    {m.perMonth}
+                    <span className="block text-[11px] font-normal text-slate-500">+ {P.setup} · {m.cmpSetupFree}</span>
+                  </td>
+                  <td className="py-2 px-2 text-center font-semibold tabular-nums text-violet-700">
+                    {PRO.month}
+                    {m.perMonth}
+                    <span className="block text-[11px] font-normal text-slate-500">+ {PRO.setup} · {m.cmpSetupFree}</span>
+                  </td>
+                </tr>
+                {m.cmpRows.map(([label, business, pro]) => (
+                  <tr key={label}>
+                    <th scope="row" className="py-2 pr-2 text-left font-normal leading-snug">{label}</th>
+                    <td className={`py-2 px-2 text-center ${business === "—" ? "text-slate-400" : ""}`}>{business}</td>
+                    <td className={`py-2 px-2 text-center font-semibold ${pro === "✓" ? "text-violet-700" : ""}`}>{pro}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+  )
+  if (compact) {
+    const first = formatUsd(locale, firstPaymentCents(prices, "month"))
+    return (
+      <div className="max-w-xl mx-auto">
+        <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{m.compactTitle}</h2>
+        <div className={`reveal group mt-8 rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
+          <h3 className="font-bold text-lg">{m.planTitle}</h3>
+          <p ref={priceRef} className="mt-2 flex items-baseline gap-2.5">
+            <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.month}</span>
+            <span className="text-white/60 font-semibold">{m.perMonth}</span>
+            <span className="text-white/60 text-sm">+ {P.setup}</span>
+          </p>
+          <p ref={lineRef} className="text-sm text-white/75 mt-2">{m.compactPay(first, P.quarter)}</p>
+          <ul className="mt-5 space-y-2.5 text-sm text-white/85">
+            {points.map((f) => (
+              <Tick key={f} dark>
+                {f}
+              </Tick>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-white/80 leading-relaxed">
+            <b className="text-violet-300">{g.label}:</b> {g.line}
+          </p>
+          <div className="mt-6 space-y-2.5">
+            {start.month.map(({ i, label }, n) => (
+              <Go
+                key={i}
+                href={startHref(i, locale, checked?.site)}
+                onClick={() => track(locale, "plan", { interval: i })}
+                className={`block text-center rounded-xl px-5 py-3 text-sm font-semibold ${
+                  n === 0 ? "bg-white text-[#1b1916] hover:bg-violet-50" : "border border-white/25 hover:bg-white/[0.06]"
+                } ${SHINE}`}
+              >
+                {label}
+              </Go>
+            ))}
+            <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="block text-center text-sm font-semibold text-white/75 hover:text-white hover:underline pt-1">
+              {m.compactTalk}
+            </Go>
+          </div>
+        </div>
+        <div className="mt-4 rounded-2xl bg-white border border-black/10 p-5 sm:p-6">
+          <p className="text-sm text-slate-700 leading-relaxed">{m.compactPro(PRO.month, PRO.setup, PRO.quarter)}</p>
+          <Go
+            href={planHref}
+            onClick={() => track(locale, "pro_talk")}
+            className="mt-3 inline-block rounded-xl border-2 border-[#1b1916] px-4 py-2 text-sm font-semibold hover:bg-[#1b1916] hover:text-white"
+          >
+            {m.proCta}
+          </Go>
+          <details className="group mt-4">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-violet-700">
+              {m.compare} <span aria-hidden className="inline-block transition-transform group-open:rotate-90">→</span>
+            </summary>
+            <div className="overflow-x-auto mt-3">{compareTable}</div>
+          </details>
+        </div>
+      </div>
+    )
   }
   return (
     <div className="max-w-5xl mx-auto">
@@ -347,39 +447,7 @@ export default function PricingPlans({
           </div>
           {/* Business or Pro, side by side (Kiryl, 26 Nov 2026: "в чем разница планов… ставь таблицу на сайт"). */}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-slate-700">
-              <thead>
-                <tr className="text-left text-xs uppercase tracking-wide text-slate-500">
-                  {m.cmpHead.map((h, i) => (
-                    <th key={i} scope="col" className={`pb-2 font-bold ${i === 2 ? "text-violet-700" : ""} ${i ? "text-center px-2" : ""}`}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-black/5">
-                <tr>
-                  <th scope="row" className="py-2 pr-2 text-left font-normal">{m.cmpPrice}</th>
-                  <td className="py-2 px-2 text-center font-semibold tabular-nums">
-                    {P.month}
-                    {m.perMonth}
-                    <span className="block text-[11px] font-normal text-slate-500">+ {P.setup} · {m.cmpSetupFree}</span>
-                  </td>
-                  <td className="py-2 px-2 text-center font-semibold tabular-nums text-violet-700">
-                    {PRO.month}
-                    {m.perMonth}
-                    <span className="block text-[11px] font-normal text-slate-500">+ {PRO.setup} · {m.cmpSetupFree}</span>
-                  </td>
-                </tr>
-                {m.cmpRows.map(([label, business, pro]) => (
-                  <tr key={label}>
-                    <th scope="row" className="py-2 pr-2 text-left font-normal leading-snug">{label}</th>
-                    <td className={`py-2 px-2 text-center ${business === "—" ? "text-slate-400" : ""}`}>{business}</td>
-                    <td className={`py-2 px-2 text-center font-semibold ${pro === "✓" ? "text-violet-700" : ""}`}>{pro}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {compareTable}
           </div>
         </div>
       </div>

@@ -61,9 +61,9 @@ const en = {
 
   // Hero: <g> is the gradient part. The guarantee under it is growthGuarantee.ts.
   // A/B by motive (Kiryl 29.11 «Го, A/B», METHOD 5а п.8): version A 29.11–12.12, then B «ChatGPT is already recommending businesses like yours. See if it names you, or your competitor.»; was «Get named by <g>ChatGPT, Claude, Gemini and Perplexity.</g> Not your competitors.»
-  h1: "Your customers ask ChatGPT who to choose. Make sure it doesn't send them to <g>your competitor.</g>",
-  heroPlain: (month: string) =>
-    `We get your business named when customers ask ChatGPT, Claude, Gemini and Perplexity: answer articles on your own site, technical fixes, and profiles on the sites AI quotes. ${month} a month. Real client results right below.`,
+  h1: "ChatGPT is already recommending businesses like yours. See if it names <g>you, or your competitor.</g>",
+  heroPlain: (month: string, setup: string) =>
+    `We get your business named when customers ask ChatGPT, Claude, Gemini and Perplexity: answer articles on your site, technical fixes, and profiles on the sites AI quotes. ${month} a month + ${setup} setup.`,
 
   // The LinkedIn/X product, one line
   founder: (from: string) =>
@@ -78,7 +78,34 @@ const en = {
 
   // Contact (#apply), with the guarantee above the form
   writeTitle: "Ask a person before you start",
-  writeLead: "Your site, your field, who's named in your place, the plan: ask anything. We reply within a day.",
+  writeLead: "Your site, your field, who's named in your place: ask anything. Kiryl, the founder, replies within a day.",
+  // 09.12.2026 rebuild (7_funnel.md): header button, proof line, 3 steps, the 6 questions, the contact block.
+  navCheck: "See if ChatGPT recommends me",
+  heroProof: "Orthopaedic practice in Bonn: ×21.7 Google AI-answer impressions in 28 days →",
+  howKicker: "How we get you named",
+  howH2: "Three steps. We do all of them.",
+  howSteps: [
+    { t: "Find who's named instead of you.", d: "We ask your buyers' 20 questions to ChatGPT, Claude, Gemini and Perplexity and read every answer: who is named, and which sites they quote." },
+    { t: "Fix your site and get you where AI looks.", d: "We open your site to the AI crawlers, publish answer articles on your own domain, and set up your profiles on the sites the assistants cite. You see every article 2 days before it goes live." },
+    { t: "Re-ask every two weeks and push.", d: "The same questions, counted against day 0. Wherever you're still missing, that's the next push." },
+  ],
+  howCount: "How we count",
+  faqNoBuy: " No one can buy a set spot in an AI answer, and we don't sell one.",
+  faqLegitQ: "How do you do it? Is it legit?",
+  faqLegitA: "We work only on what the assistants read: your own site, the indexes they search, and the sites they quote. No fake reviews, no paid links, no access to your ChatGPT account. You approve every article before it goes live.",
+  faqFastQ: "How fast will we see it?",
+  faqFastA: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and every two weeks you see the count against day 0.",
+  faqCostQ: "What does it cost and how do we pay?",
+  faqCostA: (month: string, setup: string, quarter: string) =>
+    `${month} a month plus a one-time ${setup} setup, or ${quarter} for 3 months with the setup included. Card payment on our checkout page; your account opens under the email you pay with. Month to month, cancel any time.`,
+  faqWorkQ: "What if it doesn't work?",
+  faqWorkPre: "Then you don't pay for the extra time.",
+  faqWorkPost: "Counted on your day-0 questions, against day 0.",
+  faqClaimQ: "I claimed my business in ChatGPT. Isn't that enough?",
+  faqClaimA: "It's worth doing, but OpenAI says a claimed profile doesn't change how visible you are in ChatGPT. Who gets recommended depends on what the assistants find about you on the web. That's the part we work on.",
+  faqClaimSource: "OpenAI's help page",
+  faqMore: "More questions →",
+  applyOr: "Or book 30 minutes with Kiryl →",
 
   // FAQ: the same 15 questions in the same order in every language
   faqTitle: "Questions",
@@ -196,9 +223,9 @@ export default defineMessages(en, {
     navLinkedIn: "LinkedIn- & X-Posts",
     checkMySite: "Website prüfen",
 
-    h1: "Lassen Sie sich von <g>ChatGPT, Claude, Gemini und Perplexity</g> nennen. Nicht Ihre Wettbewerber.",
-    heroPlain: (month: string) =>
-      `Wir sorgen dafür, dass ChatGPT, Claude, Gemini und Perplexity Ihr Unternehmen nennen: Antwortartikel auf Ihrer eigenen Website, technische Korrekturen und Profile auf den Seiten, die KI zitiert. ${month} pro Monat. Echte Kundenergebnisse direkt darunter.`,
+    h1: "ChatGPT empfiehlt schon heute Unternehmen wie Ihres. Prüfen Sie, ob es <g>Sie nennt oder Ihren Wettbewerber.</g>",
+    heroPlain: (month: string, setup: string) =>
+      `Wir sorgen dafür, dass ChatGPT, Claude, Gemini und Perplexity Ihr Unternehmen nennen: Antwortartikel auf Ihrer Website, technische Korrekturen und Profile auf den Seiten, die KI zitiert. ${month} pro Monat + ${setup} Einrichtung.`,
 
     founder: (from) =>
       `<b>Gründer oder Experte?</b> ItGrows entwirft auch Ihre LinkedIn- und X-Posts in Ihrer eigenen Stimme — ab ${from}/Monat, 14 Tage zum Testen.`,
@@ -210,7 +237,34 @@ export default defineMessages(en, {
       `LinkedIn- & X-Ghostwriting: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>Pläne ansehen</link>`,
 
     writeTitle: "Fragen Sie einen Menschen, bevor Sie starten",
-    writeLead: "Ihre Website, Ihre Branche, wer an Ihrer Stelle genannt wird, der Plan: Fragen Sie, was Sie wollen. Wir antworten innerhalb eines Tages.",
+    writeLead: "Ihre Website, Ihre Branche, wer an Ihrer Stelle genannt wird: Fragen Sie, was Sie wollen. Kiryl, der Gründer, antwortet innerhalb eines Tages.",
+    // 09.12.2026 rebuild (7_funnel.md): header button, proof line, 3 steps, the 6 questions, the contact block.
+    navCheck: "Prüfen, ob ChatGPT mich empfiehlt",
+    heroProof: "Orthopädische Praxis in Bonn: ×21,7 Einblendungen in Googles KI-Antworten in 28 Tagen →",
+    howKicker: "So bringen wir Sie in die Antworten",
+    howH2: "Drei Schritte. Wir erledigen alle.",
+    howSteps: [
+      { t: "Herausfinden, wer statt Ihnen genannt wird.", d: "Wir stellen ChatGPT, Claude, Gemini und Perplexity die 20 Fragen Ihrer Kunden und lesen jede Antwort: wer genannt wird und welche Seiten zitiert werden." },
+      { t: "Ihre Website reparieren und Sie dorthin bringen, wo KI sucht.", d: "Wir öffnen Ihre Website für die KI-Crawler, veröffentlichen Antwortartikel auf Ihrer eigenen Domain und richten Ihre Profile auf den Seiten ein, die die Assistenten zitieren. Jeden Artikel sehen Sie 2 Tage vor der Veröffentlichung." },
+      { t: "Alle zwei Wochen neu fragen und nachlegen.", d: "Dieselben Fragen, gezählt gegen Tag 0. Wo Sie noch fehlen, setzen wir als Nächstes an." },
+    ],
+    howCount: "So zählen wir",
+    faqNoBuy: " Einen festen Platz in einer KI-Antwort kann niemand kaufen, und wir verkaufen keinen.",
+    faqLegitQ: "Wie machen Sie das? Ist das seriös?",
+    faqLegitA: "Wir arbeiten nur an dem, was die Assistenten lesen: Ihre eigene Website, die Indizes, die sie durchsuchen, und die Seiten, die sie zitieren. Keine gefälschten Bewertungen, keine gekauften Links, kein Zugriff auf Ihr ChatGPT-Konto. Jeden Artikel geben Sie frei, bevor er online geht.",
+    faqFastQ: "Wie schnell sehen wir etwas?",
+    faqFastA: "Die Einrichtung läuft in den ersten zwei Wochen: Ihre Website wird für die KI-Crawler geöffnet und in den Indizes eingerichtet, die die Assistenten durchsuchen. Danach erscheinen jeden Monat neue Artikel, und alle zwei Wochen sehen Sie die Zählung gegen Tag 0.",
+    faqCostQ: "Was kostet es und wie zahlen wir?",
+    faqCostA: (month: string, setup: string, quarter: string) =>
+      `${month} pro Monat plus einmalig ${setup} für die Einrichtung, oder ${quarter} für 3 Monate, Einrichtung inklusive. Zahlung per Karte auf unserer Checkout-Seite; Ihr Konto wird unter der E-Mail eröffnet, mit der Sie zahlen. Monatlich, jederzeit kündbar.`,
+    faqWorkQ: "Und wenn es nicht funktioniert?",
+    faqWorkPre: "Dann zahlen Sie nicht für die zusätzliche Zeit.",
+    faqWorkPost: "Gezählt an Ihren Fragen von Tag 0, gegen Tag 0.",
+    faqClaimQ: "Ich habe mein Unternehmen in ChatGPT beansprucht. Reicht das nicht?",
+    faqClaimA: "Das lohnt sich, aber laut OpenAI ändert ein beanspruchtes Profil nichts daran, wie sichtbar Sie in ChatGPT sind. Wer empfohlen wird, hängt davon ab, was die Assistenten im Web über Sie finden. Genau daran arbeiten wir.",
+    faqClaimSource: "Hilfeseite von OpenAI",
+    faqMore: "Weitere Fragen (auf Englisch) →",
+    applyOr: "Oder 30 Minuten mit Kiryl buchen →",
 
     faqTitle: "Fragen",
     faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
@@ -324,9 +378,9 @@ export default defineMessages(en, {
     navLinkedIn: "LinkedIn et X",
     checkMySite: "Vérifier mon site",
 
-    h1: "Faites-vous recommander par <g>ChatGPT, Claude, Gemini et Perplexity.</g> Pas vos concurrents.",
-    heroPlain: (month: string) =>
-      `Nous faisons citer votre entreprise quand vos clients interrogent ChatGPT, Claude, Gemini et Perplexity : articles de réponse sur votre propre site, corrections techniques et profils sur les sites que l’IA cite. ${month} par mois. Résultats clients réels juste en dessous.`,
+    h1: "ChatGPT recommande déjà des entreprises comme la vôtre. Voyez s’il cite <g>vous, ou votre concurrent.</g>",
+    heroPlain: (month: string, setup: string) =>
+      `Nous faisons citer votre entreprise quand vos clients interrogent ChatGPT, Claude, Gemini et Perplexity : articles de réponse sur votre site, corrections techniques et profils sur les sites que l’IA cite. ${month} par mois + ${setup} de mise en place.`,
 
     founder: (from) =>
       `<b>Fondateur ou expert ?</b> ItGrows rédige aussi vos posts LinkedIn et X dans votre style — à partir de ${from}/mois, 14 jours d’essai.`,
@@ -338,7 +392,34 @@ export default defineMessages(en, {
       `Ghostwriting LinkedIn et X : Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>voir les formules</link>`,
 
     writeTitle: "Posez vos questions à une personne avant de commencer",
-    writeLead: "Votre site, votre secteur, qui est mentionné à votre place, l’abonnement : demandez ce que vous voulez. Nous répondons sous 24 heures.",
+    writeLead: "Votre site, votre secteur, qui est cité à votre place : demandez ce que vous voulez. Kiryl, le fondateur, répond sous 24 heures.",
+    // 09.12.2026 rebuild (7_funnel.md): header button, proof line, 3 steps, the 6 questions, the contact block.
+    navCheck: "ChatGPT me recommande-t-il ?",
+    heroProof: "Cabinet d’orthopédie à Bonn : ×21,7 affichages dans les réponses IA de Google en 28 jours →",
+    howKicker: "Comment nous vous faisons citer",
+    howH2: "Trois étapes. Nous les faisons toutes.",
+    howSteps: [
+      { t: "Trouver qui est cité à votre place.", d: "Nous posons les 20 questions de vos clients à ChatGPT, Claude, Gemini et Perplexity et lisons chaque réponse : qui est cité, et quels sites sont repris." },
+      { t: "Corriger votre site et vous placer là où l’IA regarde.", d: "Nous ouvrons votre site aux robots d’IA, publions des articles de réponse sur votre propre domaine et créons vos profils sur les sites que citent les assistants. Vous voyez chaque article 2 jours avant sa publication." },
+      { t: "Reposer les questions toutes les deux semaines et pousser.", d: "Les mêmes questions, comptées par rapport au jour 0. Là où vous manquez encore, c’est la prochaine poussée." },
+    ],
+    howCount: "Comment nous comptons",
+    faqNoBuy: " Personne ne peut acheter une place garantie dans une réponse d’IA, et nous n’en vendons pas.",
+    faqLegitQ: "Comment faites-vous ? Est-ce légitime ?",
+    faqLegitA: "Nous travaillons uniquement sur ce que lisent les assistants : votre propre site, les index qu’ils consultent et les sites qu’ils citent. Pas de faux avis, pas de liens payés, aucun accès à votre compte ChatGPT. Vous validez chaque article avant sa mise en ligne.",
+    faqFastQ: "En combien de temps verrons-nous un résultat ?",
+    faqFastA: "La mise en place se fait les deux premières semaines : votre site ouvert aux robots d’IA et configuré dans les index que consultent les assistants. Ensuite, de nouveaux articles paraissent chaque mois, et toutes les deux semaines vous voyez le décompte par rapport au jour 0.",
+    faqCostQ: "Combien ça coûte et comment payer ?",
+    faqCostA: (month: string, setup: string, quarter: string) =>
+      `${month} par mois plus ${setup} de mise en place une seule fois, ou ${quarter} pour 3 mois, mise en place incluse. Paiement par carte sur notre page de paiement ; votre compte s’ouvre avec l’e-mail utilisé pour payer. Sans engagement, résiliable à tout moment.`,
+    faqWorkQ: "Et si ça ne marche pas ?",
+    faqWorkPre: "Alors vous ne payez pas le temps supplémentaire.",
+    faqWorkPost: "Compté sur vos questions du jour 0, par rapport au jour 0.",
+    faqClaimQ: "J’ai revendiqué mon entreprise dans ChatGPT. Ça ne suffit pas ?",
+    faqClaimA: "C’est utile, mais selon OpenAI un profil revendiqué ne change pas votre visibilité dans ChatGPT. Qui est recommandé dépend de ce que les assistants trouvent sur vous sur le web. C’est là que nous intervenons.",
+    faqClaimSource: "page d’aide d’OpenAI",
+    faqMore: "Plus de questions (en anglais) →",
+    applyOr: "Ou réservez 30 minutes avec Kiryl →",
 
     faqTitle: "Questions fréquentes",
     faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
@@ -452,9 +533,9 @@ export default defineMessages(en, {
     navLinkedIn: "LinkedIn y X",
     checkMySite: "Comprobar mi sitio",
 
-    h1: "Que <g>ChatGPT, Claude, Gemini y Perplexity</g> le mencionen a usted. No a su competencia.",
-    heroPlain: (month: string) =>
-      `Hacemos que ChatGPT, Claude, Gemini y Perplexity nombren su negocio cuando sus clientes preguntan: artículos de respuesta en su propia web, correcciones técnicas y perfiles en los sitios que cita la IA. ${month} al mes. Resultados reales de clientes justo debajo.`,
+    h1: "ChatGPT ya recomienda negocios como el suyo. Compruebe si nombra <g>a usted, o a su competencia.</g>",
+    heroPlain: (month: string, setup: string) =>
+      `Hacemos que ChatGPT, Claude, Gemini y Perplexity nombren su negocio cuando sus clientes preguntan: artículos de respuesta en su web, correcciones técnicas y perfiles en los sitios que cita la IA. ${month} al mes + ${setup} de configuración.`,
 
     founder: (from) =>
       `<b>¿Fundador o experto?</b> ItGrows también redacta sus publicaciones de LinkedIn y X con su propia voz — desde ${from}/mes, 14 días de prueba.`,
@@ -466,7 +547,34 @@ export default defineMessages(en, {
       `Ghostwriting para LinkedIn y X: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>ver planes</link>`,
 
     writeTitle: "Pregunte a una persona antes de empezar",
-    writeLead: "Su sitio, su sector, a quién mencionan en su lugar, el plan: pregunte lo que quiera. Respondemos en menos de un día.",
+    writeLead: "Su sitio, su sector, a quién nombran en su lugar: pregunte lo que quiera. Kiryl, el fundador, responde en menos de un día.",
+    // 09.12.2026 rebuild (7_funnel.md): header button, proof line, 3 steps, the 6 questions, the contact block.
+    navCheck: "¿Me recomienda ChatGPT?",
+    heroProof: "Consulta de ortopedia en Bonn: ×21,7 impresiones en las respuestas de IA de Google en 28 días →",
+    howKicker: "Cómo conseguimos que le nombren",
+    howH2: "Tres pasos. Los hacemos todos.",
+    howSteps: [
+      { t: "Ver a quién nombran en su lugar.", d: "Hacemos las 20 preguntas de sus clientes a ChatGPT, Claude, Gemini y Perplexity y leemos cada respuesta: a quién nombran y qué sitios citan." },
+      { t: "Arreglar su web y ponerle donde mira la IA.", d: "Abrimos su web a los rastreadores de IA, publicamos artículos de respuesta en su propio dominio y creamos sus perfiles en los sitios que citan los asistentes. Ve cada artículo 2 días antes de publicarlo." },
+      { t: "Volver a preguntar cada dos semanas y seguir empujando.", d: "Las mismas preguntas, contadas frente al día 0. Donde todavía falta, ahí va el siguiente empuje." },
+    ],
+    howCount: "Cómo contamos",
+    faqNoBuy: " Nadie puede comprar un puesto fijo en una respuesta de IA, y nosotros no lo vendemos.",
+    faqLegitQ: "¿Cómo lo hacen? ¿Es legítimo?",
+    faqLegitA: "Trabajamos solo sobre lo que leen los asistentes: su propia web, los índices que consultan y los sitios que citan. Sin reseñas falsas, sin enlaces pagados, sin acceso a su cuenta de ChatGPT. Usted aprueba cada artículo antes de publicarlo.",
+    faqFastQ: "¿Cuándo veremos resultados?",
+    faqFastA: "La configuración se hace en las dos primeras semanas: su web abierta a los rastreadores de IA y dada de alta en los índices que consultan los asistentes. Después salen artículos nuevos cada mes, y cada dos semanas ve el recuento frente al día 0.",
+    faqCostQ: "¿Cuánto cuesta y cómo se paga?",
+    faqCostA: (month: string, setup: string, quarter: string) =>
+      `${month} al mes más ${setup} de configuración una sola vez, o ${quarter} por 3 meses con la configuración incluida. Pago con tarjeta en nuestra página de pago; su cuenta se abre con el correo con el que paga. Mes a mes, cancele cuando quiera.`,
+    faqWorkQ: "¿Y si no funciona?",
+    faqWorkPre: "Entonces no paga el tiempo extra.",
+    faqWorkPost: "Contado sobre sus preguntas del día 0, frente al día 0.",
+    faqClaimQ: "Ya reclamé mi negocio en ChatGPT. ¿No basta con eso?",
+    faqClaimA: "Vale la pena hacerlo, pero OpenAI dice que un perfil reclamado no cambia su visibilidad en ChatGPT. A quién se recomienda depende de lo que los asistentes encuentran sobre usted en la web. En eso trabajamos.",
+    faqClaimSource: "página de ayuda de OpenAI",
+    faqMore: "Más preguntas (en inglés) →",
+    applyOr: "O reserve 30 minutos con Kiryl →",
 
     faqTitle: "Preguntas",
     faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
@@ -580,9 +688,9 @@ export default defineMessages(en, {
     navLinkedIn: "LinkedIn и X",
     checkMySite: "Проверить сайт",
 
-    h1: "Пусть <g>ChatGPT, Claude, Gemini и Perplexity</g> называют вас. А не ваших конкурентов.",
-    heroPlain: (month: string) =>
-      `Делаем так, чтобы ChatGPT, Claude, Gemini и Perplexity называли ваш бизнес, когда спрашивают ваши клиенты: статьи-ответы на вашем сайте, технические исправления и профили на сайтах, которые цитирует ИИ. ${month} в месяц. Реальные результаты клиентов прямо ниже.`,
+    h1: "ChatGPT уже советует бизнесы вроде вашего. Проверьте, кого он называет: <g>вас или конкурента.</g>",
+    heroPlain: (month: string, setup: string) =>
+      `Делаем так, чтобы ChatGPT, Claude, Gemini и Perplexity называли ваш бизнес, когда спрашивают ваши клиенты: статьи-ответы на вашем сайте, технические исправления и профили на сайтах, которые цитирует ИИ. ${month} в месяц + ${setup} за настройку.`,
 
     founder: (from) =>
       `<b>Основатель или эксперт?</b> ItGrows также пишет черновики ваших постов в LinkedIn и X вашим собственным голосом — от ${from}/мес., 14 дней пробного периода.`,
@@ -594,7 +702,34 @@ export default defineMessages(en, {
       `Гострайтинг для LinkedIn и X: Personal ${personal} · Duo ${duo} · All-in ${allIn} — <link>смотреть тарифы</link>`,
 
     writeTitle: "Спросите человека, прежде чем начать",
-    writeLead: "Ваш сайт, ваша сфера, кого называют вместо вас, подписка — спрашивайте о чём угодно. Отвечаем в течение дня.",
+    writeLead: "Ваш сайт, ваша сфера, кого называют вместо вас: спрашивайте о чём угодно. Кирилл, основатель, отвечает в течение дня.",
+    // 09.12.2026 rebuild (7_funnel.md): header button, proof line, 3 steps, the 6 questions, the contact block.
+    navCheck: "Советует ли меня ChatGPT?",
+    heroProof: "Ортопедическая практика в Бонне: ×21,7 показов в ИИ-ответах Google за 28 дней →",
+    howKicker: "Как мы добиваемся, чтобы вас называли",
+    howH2: "Три шага. Все делаем мы.",
+    howSteps: [
+      { t: "Находим, кого называют вместо вас.", d: "Задаём 20 вопросов ваших клиентов ChatGPT, Claude, Gemini и Perplexity и читаем каждый ответ: кого называют и какие сайты цитируют." },
+      { t: "Чиним сайт и ставим вас туда, где смотрит ИИ.", d: "Открываем сайт для ИИ-роботов, публикуем статьи-ответы на вашем домене и оформляем профили на сайтах, которые цитируют ассистенты. Каждую статью вы видите за 2 дня до публикации." },
+      { t: "Каждые две недели спрашиваем заново и дожимаем.", d: "Те же вопросы, счёт против дня 0. Где вас ещё нет, туда следующий рывок." },
+    ],
+    howCount: "Как мы считаем",
+    faqNoBuy: " Купить гарантированное место в ответе ИИ нельзя, и мы его не продаём.",
+    faqLegitQ: "Как вы это делаете? Это честно?",
+    faqLegitA: "Мы работаем только с тем, что читают ассистенты: ваш сайт, индексы, в которых они ищут, и сайты, которые они цитируют. Никаких фальшивых отзывов, купленных ссылок и доступа к вашему аккаунту ChatGPT. Каждую статью вы одобряете до публикации.",
+    faqFastQ: "Как быстро мы увидим результат?",
+    faqFastA: "Настройка занимает первые две недели: сайт открыт ИИ-роботам и заведён в индексы, где ищут ассистенты. Дальше каждый месяц выходят новые статьи, а каждые две недели вы видите счёт против дня 0.",
+    faqCostQ: "Сколько стоит и как платить?",
+    faqCostA: (month: string, setup: string, quarter: string) =>
+      `${month} в месяц плюс разовая настройка ${setup}, или ${quarter} за 3 месяца с настройкой. Оплата картой на нашей странице оплаты; аккаунт открывается на почту, с которой вы платите. Помесячно, отменить можно в любой момент.`,
+    faqWorkQ: "А если не сработает?",
+    faqWorkPre: "Тогда за дополнительное время вы не платите.",
+    faqWorkPost: "Считаем по вашим вопросам дня 0, против дня 0.",
+    faqClaimQ: "Я заявил свой бизнес в ChatGPT. Разве этого мало?",
+    faqClaimA: "Сделать это стоит, но OpenAI пишет, что заявленный профиль не меняет вашу заметность в ChatGPT. Кого советуют, зависит от того, что ассистенты находят о вас в интернете. Этим мы и занимаемся.",
+    faqClaimSource: "справка OpenAI",
+    faqMore: "Больше вопросов (на английском) →",
+    applyOr: "Или запишитесь на 30 минут с Кириллом →",
 
     faqTitle: "Вопросы",
     faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [

@@ -89,16 +89,48 @@ export default function Cases({ locale, id }: { locale: Locale; id?: string }) {
     },
   ]
 
+  // 09.12.2026 rebuild (7_funnel.md part 4): the practice as one big card, firma-ausland and FreightSizer as one line
+  // each, MagiScan and AppsLift under "More results". FreightSizer is our own product, and says so (never a client).
+  const ortho = cards[0]
+  const rest = cards.filter((c) => c.key === "magiscan" || c.key === "appslift")
+  const caseLink = "font-semibold text-violet-700 hover:underline"
   return (
     <section id={id} className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{m.h2}</h2>
-        <p className="mt-4 text-center text-slate-700 max-w-3xl mx-auto leading-relaxed">
-          {m.lead(n(D.total.after), n(D.total.before), growth(D.total.before, D.total.after))}
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-          {cards.map((c) => (
-            <div key={c.key} className={`reveal group rounded-2xl bg-white border border-black/10 p-6 flex flex-col ${LIFT}`}>
+        <div className={`reveal mt-8 rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-8 ${LIFT}`}>
+          <h3 className="font-bold text-lg leading-snug">{ortho.name}</h3>
+          <p className="mt-2 text-6xl sm:text-7xl font-extrabold tabular-nums text-violet-700 leading-none">{ortho.big}</p>
+          <p className="mt-2 text-sm sm:text-base text-slate-700">{m.orthoCaption(n(D.ortho.before), n(D.ortho.after))}</p>
+          <Bar before={D.ortho.before} after={D.ortho.after} labels={bar(D.ortho.before, D.ortho.after)} />
+          <ul className="mt-4 space-y-1.5 text-sm text-slate-700">
+            {ortho.lines.map((l) => (
+              <li key={l} className="flex gap-2 leading-relaxed">
+                <span className="font-bold text-violet-600 shrink-0">✓</span>
+                <span>{l}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="mt-4 space-y-2 text-sm sm:text-base">
+          <li className="reveal rounded-xl bg-white border border-black/10 px-5 py-3.5">
+            <a href="https://firma-ausland.de" target="_blank" rel="noopener" data-case="firma" className={caseLink}>
+              {m.firmaLine(n(D.firma.after), n(D.firma.before))}
+            </a>
+          </li>
+          <li className="reveal rounded-xl bg-white border border-black/10 px-5 py-3.5">
+            <a href="https://freightsizer.ai" target="_blank" rel="noopener" data-case="freight" className={caseLink}>
+              {m.freightLine(n(D.freight.customers))}
+            </a>
+          </li>
+        </ul>
+        <details className="group mt-4">
+          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-center text-sm font-semibold text-violet-700 py-2">
+            {m.more} <span aria-hidden className="inline-block transition-transform group-open:rotate-90">→</span>
+          </summary>
+        <div className="grid sm:grid-cols-2 gap-4 mt-4">
+          {rest.map((c) => (
+            <div key={c.key} className={`group rounded-2xl bg-white border border-black/10 p-6 flex flex-col ${LIFT}`}>
               <h3 className="font-bold leading-snug">{c.name}</h3>
               {c.href ? (
                 <a href={c.href} target="_blank" rel="noopener" className="mt-1 text-sm font-semibold text-violet-700 hover:underline">
@@ -119,7 +151,8 @@ export default function Cases({ locale, id }: { locale: Locale; id?: string }) {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-xs text-slate-500 leading-relaxed max-w-3xl mx-auto text-center">{m.note}</p>
+        </details>
+        <p className="mt-6 text-xs text-slate-500 leading-relaxed max-w-3xl mx-auto text-center">{m.noteShort}</p>
       </div>
     </section>
   )

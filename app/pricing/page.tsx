@@ -81,6 +81,9 @@ function faq(): QA[] {
     { q: "Does one plan cover more than one website?", a: "No: one plan, one site. A second website is a second plan, with its own questions and its own count." },
     { q: "What is not included?", a: plan.notIncluded.replace(/^Not included:\s*/, "").replace(/^./, (c) => c.toUpperCase()) },
     ...picked.slice(2),
+    // 09.12.2026 rebuild (7_funnel.md part 4): "/" shows 6 questions and links here for the rest, so every other
+    // question of the home page is here too (the LinkedIn ones live on /personal).
+    ...home.filter((f) => !picked.includes(f) && !/LinkedIn/.test(f.q)),
   ]
 }
 
@@ -244,7 +247,9 @@ export default async function PricingPage() {
           </p>
         </section>
 
-        <Faq items={items} />
+        <div id="faq" className="scroll-mt-20">
+          <Faq items={items} />
+        </div>
 
         <section className="mt-10 grid sm:grid-cols-3 gap-4">
           <Link href={SAMPLE_PATH} className={`${card} block hover:border-violet-300`}>

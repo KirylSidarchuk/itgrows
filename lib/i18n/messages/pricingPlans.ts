@@ -57,6 +57,12 @@ const en = {
     ["A booking or quote page the assistants can link to", "—", "✓"],
     ["A call with Kiryl, the founder", "—", "every 3 months"],
   ],
+  // 09.12.2026 rebuild (7_funnel.md part 4): the short block on "/" (PricingPlans compact).
+  compactTitle: "The plan: done for you",
+  compactPay: (first: string, quarter: string) => `First payment ${first}: setup + first month. Or ${quarter} for 3 months, setup included.`,
+  compactTalk: "Not sure yet? Book 30 minutes with Kiryl →",
+  compactPro: (month: string, setup: string, quarter: string) => `Pro: several locations, ready for AI agents. ${month} a month + ${setup} setup, or ${quarter} for 3 months.`,
+  compare: "Compare Business and Pro",
   proCta: "Book a call about Pro",
   notIncluded: "Not included: ads, building or redesigning your site, reviews or paid links, a second site (one plan, one site), a set spot in a given answer.",
   // Under the buttons (07.12.2026): what happens after paying, as lib/geo-direct.ts and the cabinet do it.
@@ -115,6 +121,12 @@ export default defineMessages(en, {
       ["Eine Termin- oder Angebotsseite, auf die die Assistenten verlinken können", "—", "✓"],
       ["Ein Gespräch mit Kiryl, dem Gründer", "—", "alle 3 Monate"],
     ],
+    // 09.12.2026 rebuild (7_funnel.md part 4): the short block on "/" (PricingPlans compact).
+    compactTitle: "Der Plan: wir erledigen alles",
+    compactPay: (first: string, quarter: string) => `Erste Zahlung ${first}: Einrichtung + erster Monat. Oder ${quarter} für 3 Monate, Einrichtung inklusive.`,
+    compactTalk: "Noch unsicher? 30 Minuten mit Kiryl buchen →",
+    compactPro: (month: string, setup: string, quarter: string) => `Pro: mehrere Standorte, bereit für KI-Agenten. ${month} pro Monat + ${setup} Einrichtung, oder ${quarter} für 3 Monate.`,
+    compare: "Business und Pro vergleichen",
     proCta: "Gespräch zu Pro buchen",
     notIncluded: "Nicht enthalten: Werbung, Bau oder Redesign Ihrer Website, Bewertungen oder gekaufte Links, eine zweite Website (ein Plan, eine Website), ein fester Platz in einer bestimmten Antwort.",
     afterPayMonth:
@@ -170,6 +182,12 @@ export default defineMessages(en, {
       ["Une page de rendez-vous ou de devis que les assistants peuvent citer", "—", "✓"],
       ["Un appel avec Kiryl, le fondateur", "—", "tous les 3 mois"],
     ],
+    // 09.12.2026 rebuild (7_funnel.md part 4): the short block on "/" (PricingPlans compact).
+    compactTitle: "Le plan : nous faisons tout",
+    compactPay: (first: string, quarter: string) => `Premier paiement ${first} : mise en place + premier mois. Ou ${quarter} pour 3 mois, mise en place incluse.`,
+    compactTalk: "Pas encore sûr ? Réservez 30 minutes avec Kiryl →",
+    compactPro: (month: string, setup: string, quarter: string) => `Pro : plusieurs établissements, prêt pour les agents IA. ${month} par mois + ${setup} de mise en place, ou ${quarter} pour 3 mois.`,
+    compare: "Comparer Business et Pro",
     proCta: "Réserver un appel sur Pro",
     notIncluded: "Non inclus : publicité, création ou refonte de votre site, avis ou liens payants, un second site (un plan, un site), une place fixe dans une réponse donnée.",
     afterPayMonth:
@@ -225,6 +243,12 @@ export default defineMessages(en, {
       ["Una página de cita o presupuesto que los asistentes pueden enlazar", "—", "✓"],
       ["Una llamada con Kiryl, el fundador", "—", "cada 3 meses"],
     ],
+    // 09.12.2026 rebuild (7_funnel.md part 4): the short block on "/" (PricingPlans compact).
+    compactTitle: "El plan: lo hacemos todo",
+    compactPay: (first: string, quarter: string) => `Primer pago ${first}: configuración + primer mes. O ${quarter} por 3 meses, configuración incluida.`,
+    compactTalk: "¿Aún no lo tiene claro? Reserve 30 minutos con Kiryl →",
+    compactPro: (month: string, setup: string, quarter: string) => `Pro: varias sedes, listo para agentes de IA. ${month} al mes + ${setup} de configuración, o ${quarter} por 3 meses.`,
+    compare: "Comparar Business y Pro",
     proCta: "Reservar una llamada sobre Pro",
     notIncluded: "No incluye: anuncios, crear o rediseñar su web, reseñas o enlaces pagados, una segunda web (un plan, una web), un puesto fijo en una respuesta concreta.",
     afterPayMonth:
@@ -280,6 +304,12 @@ export default defineMessages(en, {
       ["Страница записи или запроса сметы, на которую ассистенты могут дать ссылку", "—", "✓"],
       ["Созвон с Kiryl, основателем", "—", "раз в 3 месяца"],
     ],
+    // 09.12.2026 rebuild (7_funnel.md part 4): the short block on "/" (PricingPlans compact).
+    compactTitle: "План: всё делаем мы",
+    compactPay: (first: string, quarter: string) => `Первый платёж ${first}: настройка и первый месяц. Или ${quarter} за 3 месяца, настройка включена.`,
+    compactTalk: "Пока сомневаетесь? Запишитесь на 30 минут с Кириллом →",
+    compactPro: (month: string, setup: string, quarter: string) => `Pro: несколько филиалов, готовность к ИИ-агентам. ${month} в месяц + ${setup} за настройку, или ${quarter} за 3 месяца.`,
+    compare: "Сравнить Business и Pro",
     proCta: "Записаться на звонок о Pro",
     notIncluded: "Не входит: реклама, создание или переделка сайта, отзывы и покупные ссылки, второй сайт (один план — один сайт), конкретное место в конкретном ответе.",
     afterPayMonth:
