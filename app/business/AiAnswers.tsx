@@ -20,6 +20,7 @@ import Link from "next/link"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
 import { SECOND_BUTTON } from "@/components/geo/motion"
 import { SAMPLE_PATH } from "@/lib/geo-pricing"
+import { callUrl } from "@/lib/booking"
 import { PROMO_WHEEL } from "@/lib/geo-promo"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/config"
@@ -678,6 +679,14 @@ function Result({
                 {!listMode && <GuestRewardNote where="gate" onTint className="mt-3" />}
               </>
             )}
+            {/* Kiryl 09.12.2026 (decision №93): after the check, a call with him (Calendly), under the email form
+                and after it is sent. The 8_copy_design pass had taken it off this screen. */}
+            <p className="mt-4 pt-4 border-t border-black/[0.07] text-sm text-slate-700">
+              {v.callLead}{" "}
+              <a href={callUrl(namesFirst ? "result-call" : "result")} target="_blank" rel="noopener" onClick={() => onCta("call")} className="font-semibold text-violet-700 hover:underline">
+                {v.callLink}
+              </a>
+            </p>
           </div>
         )}
       </div>
