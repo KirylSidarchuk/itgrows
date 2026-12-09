@@ -386,7 +386,7 @@ function ReportEmailForm({
 
   return (
     <form onSubmit={submit} noValidate className="mt-4">
-      <label htmlFor={REPORT_EMAIL_ID} className="block text-sm font-semibold mb-1.5">
+      <label htmlFor={REPORT_EMAIL_ID} className={slim ? "sr-only" : "block text-sm font-semibold mb-1.5"}>
         {m.emailLabel}
       </label>
       <input

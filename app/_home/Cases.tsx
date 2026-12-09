@@ -38,7 +38,7 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
           </div>
           <a href="https://firma-ausland.de" target="_blank" rel="noopener" data-case="firma" className={`${card} hover:border-violet-300`}>
             <p className="text-sm font-semibold text-slate-600">firma-ausland.de</p>
-            <p className={`mt-3 ${big}`}>
+            <p className="mt-3 text-[44px] leading-none md:text-[48px] font-extrabold tabular-nums text-violet-700 whitespace-nowrap">
               {n(D.firma.before)} → {n(D.firma.after)}
             </p>
             <p className="mt-3 text-base text-slate-700">{m.firmaCap}</p>
