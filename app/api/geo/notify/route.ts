@@ -121,29 +121,27 @@ function leadEmail(
   const missing = results.find((r) => Object.values(r.engines).every((a) => !(a.named > 0)) && Object.values(r.engines).some((a) => a.named_instead.length > 0))
   const q1 = (missing ?? results[0])?.q ?? ""
   const zeroWithRival = s.named === 0 && rivals.length > 0
+  // 09.12.2026 copy and design pass (8_copy_design.md block 9).
   const subj = zeroWithRival ? `${domain}: AI names ${rivals[0].name}, not you` : subject
   const fixes = [
     places.length
-      ? `Get ${who} onto the sites these answers were built from, ${places.map((d) => `<strong>${esc(d)}</strong>`).join(" and ")}.`
+      ? `Get onto ${places.map((d) => `<strong>${esc(d)}</strong>`).join(" and ")}. AI quotes ${places.length > 1 ? "them" : "it"} for your field.`
       : "Get mentioned on the directories and review sites your customers read.",
-    q1 ? `Put a page on your site that answers \u201c${esc(cut(q1, 140))}\u201d in plain words.` : "Put pages on your site that answer your customers\u2019 questions in plain words.",
-    "Check that the AI crawlers (GPTBot, PerplexityBot, ClaudeBot) are allowed to read your site.",
+    q1 ? `Add a page that answers \u201c${esc(cut(q1, 140))}\u201d.` : "Add pages that answer your customers\u2019 questions in plain words.",
+    "Let GPTBot, ClaudeBot and PerplexityBot read your site.",
   ]
+  const names = rivals.map((r) => esc(r.name))
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "")
+  void who
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1b1916;max-width:560px">
 <p>Hi ${esc(first)},</p>
-<p>I asked ChatGPT, Claude, Gemini and Perplexity ${questions} questions your customers ask. They named ${esc(domain)} in <strong>${s.named} of ${s.of}</strong> answers.</p>
-${
-  rivals.length
-    ? `<p style="margin-bottom:4px"><strong>${s.named === 0 ? "Named instead of you" : "Also named"}</strong></p>
-<ul style="margin-top:0;padding-left:18px">${rivals
-        .map((r) => `<li>${esc(r.name)} <span style="color:#777">(${r.count} ${r.count === 1 ? "answer" : "answers"})</span></li>`)
-        .join("")}</ul>`
-    : ""
-}
-<p style="margin-bottom:4px"><strong>Three things to fix first</strong></p>
+<p>I asked ChatGPT, Claude, Gemini and Perplexity ${questions} questions your customers ask. ${esc(domain)} came up in <strong>${s.named} of ${s.of}</strong> answers.${
+    list ? ` They ${s.named === 0 ? "named" : "also named"} ${list}${s.named === 0 ? " instead" : ""}.` : ""
+  }</p>
+<p style="margin-bottom:4px"><strong>Three fixes</strong></p>
 <ol style="margin-top:0;padding-left:20px">${fixes.map((f) => `<li>${f}</li>`).join("")}</ol>
-<p>Every answer is in your report. <a href="${href}" style="color:#7c3aed;font-weight:600">Open the report</a></p>
-<p>Want me to tell you which of the three to do first for ${esc(domain)}? Just reply yes.</p>
+<p>Every answer is in your <a href="${href}" style="color:#7c3aed;font-weight:600">report</a>.</p>
+<p>Want to know which fix to do first? Just reply yes.</p>
 <p>Kiryl<br><span style="color:#888">Founder, ItGrows</span></p>
 ${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}
 </div>`

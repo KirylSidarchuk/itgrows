@@ -11,7 +11,8 @@ import { handOff, rememberChecked } from "@/lib/geo-handoff"
 import { formatNumber } from "@/lib/i18n/format"
 import { localePath } from "@/lib/i18n/paths"
 import ns from "@/lib/i18n/messages/auditForm"
-import { SHINE_BUTTON } from "@/components/geo/motion"
+import { MAIN_BUTTON } from "@/components/geo/motion"
+import homeV2 from "@/lib/i18n/messages/homeV2"
 import { useAttention } from "@/components/geo/useAttention"
 
 type Verdict = "blocked" | "allowed" | "wildcard" | "none"
@@ -163,6 +164,7 @@ function checkEntry(raw: string): { send: string } | { hint: Hint } | null {
  *  Kiryl asked for the line to go). */
 export default function AuditForm({ note }: { note?: string } = {}) {
   const m = useT(ns)
+  const v = useT(homeV2)
   const locale = useLocale()
   // The field is uncontrolled: what was typed or pasted before the page's script started stays in
   // it (27.10: a controlled field was emptied by hydration on slow phones), and every submit reads
@@ -495,11 +497,13 @@ export default function AuditForm({ note }: { note?: string } = {}) {
 
   return (
     <div className="max-w-2xl mx-auto text-left">
-      <form action={replay} onSubmit={run} className="bg-white border border-black/10 rounded-2xl p-4 sm:p-5 shadow-lg shadow-violet-600/5">
-        <label htmlFor={inputId} className="block text-sm font-semibold text-[#1b1916] mb-2">
-          {m.inputLabel}
+      {/* 09.12.2026 copy and design pass (8_copy_design.md block 1): the field and the site's one main button, one under
+          the other, and one line under them; the field's label is for screen readers only. */}
+      <form action={replay} onSubmit={run}>
+        <label htmlFor={inputId} className="sr-only">
+          {v.inputLabel}
         </label>
-        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <div className="flex flex-col gap-3">
           <input
             ref={urlRef}
             id={inputId}
@@ -515,11 +519,11 @@ export default function AuditForm({ note }: { note?: string } = {}) {
             onChange={() => setHint(null)}
             placeholder={m.placeholder}
             aria-describedby={hint ? hintId : undefined}
-            className="flex-1 rounded-xl border border-black/15 bg-white px-4 py-3.5 text-base text-[#1b1916] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400"
+            className="h-14 rounded-xl border border-black/15 bg-white px-4 text-lg text-[#1b1916] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400"
           />
-          {/* Under the field: between it and the button on phones, under both on wider screens. */}
+          {/* Under the field, above the button. */}
           {hint && (
-            <div id={hintId} role="status" className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:order-last sm:basis-full">
+            <div id={hintId} role="status" className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p className="text-sm text-slate-700">
                 {hint.kind === "ending"
                   ? m.hintEnding
@@ -544,7 +548,7 @@ export default function AuditForm({ note }: { note?: string } = {}) {
             ref={submitRef}
             type="submit"
             disabled={busy || aiRunning}
-            className={`scroll-mb-24 px-7 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-base font-semibold flex items-center justify-center gap-2 whitespace-nowrap ${SHINE_BUTTON}`}
+            className={`scroll-mb-24 ${MAIN_BUTTON} sm:w-full gap-2 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed`}
           >
             {busy || aiRunning ? (
               <>
@@ -552,10 +556,11 @@ export default function AuditForm({ note }: { note?: string } = {}) {
                 {m.checking}
               </>
             ) : (
-              m.submit
+              v.cta
             )}
           </button>
         </div>
+        <p className="mt-2.5 text-center text-sm text-slate-500">{v.underButton}</p>
         {error && <p className="text-sm text-red-600 mt-3">{error}</p>}
       </form>
       {note && !aiOn && !data && <p className="text-xs text-slate-500 mt-3 text-center">{note}</p>}
@@ -788,7 +793,7 @@ export default function AuditForm({ note }: { note?: string } = {}) {
       {aiDone && pillDone && barReady && hasLocked && !ctaInView && !cookieBannerUp && !leadSent && (
         <OpenAnswersBar
           href={`#${REPORT_FORM_ID}`}
-          label={m.sendReportBar}
+          label={v.emailThem}
           onClick={(e) => {
             e.preventDefault()
             onTrack("sticky")

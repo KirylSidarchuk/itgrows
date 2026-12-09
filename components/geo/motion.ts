@@ -42,3 +42,10 @@ export const SHINE = `${SWEEP} transition duration-300 ease-out motion-safe:hove
 
 /** The same on a form's submit <button>, only while it can be pressed (not while disabled). */
 export const SHINE_BUTTON = `${SWEEP} transition duration-300 ease-out motion-safe:enabled:hover:-translate-y-0.5 enabled:hover:shadow-lg enabled:hover:shadow-violet-600/30 motion-safe:enabled:hover:before:translate-x-full motion-safe:enabled:hover:before:transition-transform motion-safe:enabled:hover:before:duration-700 motion-safe:enabled:focus-visible:-translate-y-0.5 enabled:focus-visible:shadow-lg enabled:focus-visible:shadow-violet-600/30 motion-safe:enabled:focus-visible:before:translate-x-full motion-safe:enabled:focus-visible:before:transition-transform motion-safe:enabled:focus-visible:before:duration-700`
+
+// 09.12.2026 copy and design pass (8_copy_design.md): one main button on the whole site (56px, radius 12, violet,
+// white 18/600, full width on a phone) and a secondary one for everything else.
+export const MAIN_BUTTON =
+  "inline-flex w-full sm:w-auto items-center justify-center h-14 px-8 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2"
+export const SECOND_BUTTON =
+  "inline-flex w-full items-center justify-center min-h-12 px-6 rounded-xl border border-violet-300 bg-violet-100 hover:bg-violet-200 text-violet-900 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2"

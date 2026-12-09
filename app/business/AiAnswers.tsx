@@ -18,7 +18,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
-import { callUrl } from "@/lib/booking"
+import { SECOND_BUTTON } from "@/components/geo/motion"
 import { SAMPLE_PATH } from "@/lib/geo-pricing"
 import { PROMO_WHEEL } from "@/lib/geo-promo"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
@@ -26,6 +26,7 @@ import { INTL_LOCALE, type Locale } from "@/lib/i18n/config"
 import { localePath } from "@/lib/i18n/paths"
 import { rich } from "@/lib/i18n/rich"
 import ns from "@/lib/i18n/messages/aiAnswers"
+import homeV2 from "@/lib/i18n/messages/homeV2"
 // "Why X and not you?": X reads as a business like theirs (lib/geo-names.ts).
 import { findName, headlineName, readsAsBusiness } from "@/lib/geo-names"
 
@@ -248,6 +249,12 @@ type OpenRows = NonNullable<TeaserView["open"]>
 
 /** The assistant's own words that lead the result (5 Nov 2026: on 12 of 12 results with no mention there were none
  *  above the form, and a count alone cannot be checked): an answer that names someone else, else one naming you. */
+// 09.12.2026 copy and design pass: the quote on the result screen, up to 25 words.
+const words25 = (s: string) => {
+  const w = s.trim().split(/\s+/)
+  return w.length > 25 ? w.slice(0, 25).join(" ") + "…" : s
+}
+
 function leadQuote(open: OpenRows, engines: string[]) {
   for (const row of open)
     for (const e of engines) {
@@ -321,6 +328,7 @@ function ReportEmailForm({
   onSent,
   submitLabel,
   perk,
+  slim = false,
 }: {
   domain: string
   signupHref: string
@@ -331,8 +339,11 @@ function ReportEmailForm({
   /** 09.12.2026 rebuild: the zero screen's button and the line under it ("Email me the 3 fixes"). */
   submitLabel?: string
   perk?: string
+  /** 09.12.2026 copy and design pass: the short form of the list screen (secondary button, short consent, no sign-in link). */
+  slim?: boolean
 }) {
   const m = useT(ns)
+  const v = useT(homeV2)
   const locale = useLocale()
   const [email, setEmail] = useState("")
   const [trap, setTrap] = useState("")
@@ -425,15 +436,15 @@ function ReportEmailForm({
           )}
         </p>
       )}
-      <button type="submit" disabled={busy} className={`${CTA_BUTTON} disabled:opacity-60`}>
+      <button type="submit" disabled={busy} className={`${slim ? `${SECOND_BUTTON} mt-3` : CTA_BUTTON} disabled:opacity-60`}>
         {busy ? m.sending : (submitLabel ?? m.sendReport)}
       </button>
       <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
         {perk ?? m.reportPerk}
-        {PROMO_WHEEL.enabled && ` ${m.reportWheel}`}
+        {!slim && PROMO_WHEEL.enabled && ` ${m.reportWheel}`}
       </p>
       <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-        {rich(m.reportAgree, {
+        {rich(slim ? v.agree : m.reportAgree, {
           link: (c) => (
             <Link href="/terms" className="underline">
               {c}
@@ -446,11 +457,13 @@ function ReportEmailForm({
           ),
         })}
       </p>
-      <p className="text-xs text-slate-500 mt-1.5">
-        <a href={signupHref} onClick={() => onCta("inline")} className="underline">
-          {m.reportOauth}
-        </a>
-      </p>
+      {!slim && (
+        <p className="text-xs text-slate-500 mt-1.5">
+          <a href={signupHref} onClick={() => onCta("inline")} className="underline">
+            {m.reportOauth}
+          </a>
+        </p>
+      )}
     </form>
   )
 }
@@ -479,6 +492,7 @@ function Result({
   lockedRef?: React.Ref<HTMLDivElement>
 }) {
   const m = useT(ns)
+  const v = useT(homeV2)
   const locale = useLocale()
   const [sent, setSent] = useState<string | null>(null)
   const s = view.summary!
@@ -522,6 +536,8 @@ function Result({
   // within a second, they stay on competitors' names and the plan): when AI names others and never this site, the
   // result opens with who it recommends instead, the count comes after, and the offer card says why and what 30 days change.
   const namesFirst = zero && !noNames && !!top && s.namedInstead.length > 0
+  // 09.12.2026 copy and design pass: the list screen whenever some business is named (zero, some or all).
+  const listMode = !noNames
   const cited = (s.citedTop ?? []).slice(0, 3)
   const offerTitle = zero ? (top ? m.ctaZeroTitle(top) : m.ctaZeroTitleNoName) : all ? m.ctaTitle(ready) : m.ctaSomeTitle(withNames - s.named)
   const toForm = (where: string) => (e: React.MouseEvent) => {
@@ -535,31 +551,33 @@ function Result({
   return (
     <div>
       <div className="px-5 sm:px-6 pt-5 pb-4">
-        {namesFirst ? (
+        {/* 09.12.2026 copy and design pass (8_copy_design.md block 2): whenever AI names any business, one list with the
+            visitor's own row in it (red at 0), a short quote, the sources, and the fixes by email. No count paragraph,
+            no tiles, no call on this screen. "not you" only when the check shows it. */}
+        {listMode ? (
           <div data-attention="result-names-first">
-            <h3 className="text-2xl sm:text-[28px] font-extrabold leading-tight tracking-tight break-words">
-              {m.zHead(top!)}
+            <h3 className="text-[28px] leading-[34px] font-extrabold tracking-tight break-words">
+              {zero && top ? v.resultZero(top) : v.resultSome}
             </h3>
-            {/* 09.12.2026 8_copy_design.md block 2: names with a count each, "You 0 of N" as the last row. */}
-            <ul className="mt-3 space-y-1.5 max-w-md">
+            <ul className="mt-4 divide-y divide-black/[0.06]">
               {s.namedInstead.slice(0, 3).map((r) => (
-                <li key={r.name} className="flex items-baseline justify-between gap-4 text-base">
-                  <span className="font-bold break-words">{r.name}</span>
-                  <span className="text-slate-600 tabular-nums whitespace-nowrap">{m.zOf(r.count, withNames)}</span>
+                <li key={r.name} className="flex items-baseline justify-between gap-4 py-2">
+                  <span className="text-lg font-semibold break-words">{r.name}</span>
+                  <span className="text-base text-slate-600 tabular-nums whitespace-nowrap">{v.ofN(r.count, withNames)}</span>
                 </li>
               ))}
-              <li className="flex items-baseline justify-between gap-4 text-base font-bold text-red-700">
-                <span>{m.zYou}</span>
-                <span className="tabular-nums whitespace-nowrap">{m.zOf(0, withNames)}</span>
+              <li className={`flex items-baseline justify-between gap-4 py-2 ${zero ? "text-red-700" : ""}`}>
+                <span className="text-lg font-bold">{v.you}</span>
+                <span className="text-base font-bold tabular-nums whitespace-nowrap">{v.ofN(s.named, withNames)}</span>
               </li>
-              {(moreNamed > 0 || s.namedInstead.length > 3) && (
-                <li className="text-sm font-semibold text-violet-700">
-                  <a {...toOffer("more-named")} className="hover:underline">
-                    {m.moreNamed(moreNamed + Math.max(0, s.namedInstead.length - 3), all)}
-                  </a>
-                </li>
-              )}
             </ul>
+            {moreNamed + Math.max(0, s.namedInstead.length - 3) > 0 && (
+              <p className="mt-1 text-sm font-semibold text-violet-700">
+                <a {...toOffer("more-named")} className="hover:underline">
+                  {v.moreNames(moreNamed + Math.max(0, s.namedInstead.length - 3))}
+                </a>
+              </p>
+            )}
           </div>
         ) : (
           <h3 data-attention="result-count" className="flex items-baseline gap-2 flex-wrap">
@@ -572,37 +590,35 @@ function Result({
             {m.silentNote(silent.length > 1, silent.map((e) => LABEL[e]).join(", "))}
           </p>
         )}
-        {/* 09.12.2026 rebuild (7_funnel.md part 2): the zero screen goes names, red line, quote, where it looked, why
-            and the fixes by email; the "We asked…" line and the tiles stay on the other screens. */}
-        {!namesFirst && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>}
+        {!listMode && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>}
 
         {lead && (
-          <figure data-attention="result-quote" className="mt-4 rounded-xl bg-[#f8f7f6] border-l-4 border-l-violet-600 px-4 py-3">
-            <figcaption className="text-xs text-slate-500 leading-relaxed">{namesFirst ? `“${lead.q}”` : m.quoteAsked(LABEL[lead.engine] ?? lead.engine, lead.q)}</figcaption>
-            <blockquote lang={view.language ?? undefined} className="text-[15px] text-slate-800 leading-relaxed mt-1.5 break-words">
-              <Marked text={m.quote(lead.text)} name={lead.name} />
+          <figure data-attention="result-quote" className="mt-5 border-l-4 border-l-violet-600 pl-4">
+            <figcaption className="text-sm font-semibold text-slate-700 leading-relaxed">“{lead.q}”</figcaption>
+            <blockquote lang={view.language ?? undefined} className="text-base text-slate-700 leading-6 mt-1 break-words">
+              <Marked text={m.quote(words25(lead.text))} name={lead.name} />
             </blockquote>
           </figure>
         )}
 
-        {namesFirst && cited.length > 0 && (
-          <p data-attention="result-cited" className="mt-3 text-sm text-slate-600 break-words">
-            {m.zSources} <span className="font-semibold text-slate-800">{cited.join(" · ")}</span>
+        {listMode && cited.length > 0 && (
+          <p data-attention="result-cited" className="mt-4 text-sm text-slate-600 break-words">
+            {v.sourcesUsed} <span className="font-semibold text-slate-800">{cited.join(" · ")}</span>
           </p>
         )}
+
         {namesFirst && (
-          <div data-attention="result-found" className="mt-4">
-            <p className="font-bold text-lg">{m.zFound}</p>
+          <div className="mt-5">
+            <p className="text-lg font-bold">{v.found}</p>
             <ul className="mt-1.5 space-y-1 text-base text-slate-700 list-disc pl-5">
-              {m.zReasons(s.linked, s.of).map((r) => (
-                <li key={r}>{r}</li>
-              ))}
+              <li>{s.linked === 0 ? v.foundNoCite : v.foundSomeCite(s.linked, s.of)}</li>
+              <li>{v.foundPages}</li>
             </ul>
-            <p className="mt-2 text-base font-semibold text-[#1b1916]">{m.zGoal}</p>
+            <p className="mt-2 text-base font-semibold">{v.goal}</p>
           </div>
         )}
 
-        {!namesFirst && (
+        {!listMode && (
         <div className="grid grid-cols-2 gap-2.5 mt-4">
           {engines.map((e) => (
             <div key={e} className="bg-[#f8f7f6] rounded-xl px-3.5 py-3">
@@ -622,41 +638,11 @@ function Result({
           ))}
         </div>
         )}
-        {!namesFirst && s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
+        {!listMode && s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
 
-        {!namesFirst && s.namedInstead.length > 0 && (
-          <div data-attention="result-names" className="mt-4">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1.5">
-              {zero ? m.namedInsteadTitle : m.othersNamed}
-            </p>
-            <ul className="space-y-1">
-              {s.namedInstead.map((r) => (
-                <li key={r.name} className="text-sm">
-                  <span className="font-semibold">{r.name}</span>
-                  <span className="text-slate-500">{m.inAnswers(r.count)}</span>
-                </li>
-              ))}
-              {moreNamed > 0 && (
-                <>
-                  {[32, 24].slice(0, moreNamed).map((w) => (
-                    <li key={w} aria-hidden className="flex items-center gap-2 pt-1 blur-[3px] select-none">
-                      <span className={`h-3 rounded bg-slate-300 ${w === 32 ? "w-32" : "w-24"}`} />
-                      <span className="h-2.5 w-20 rounded bg-slate-200" />
-                    </li>
-                  ))}
-                  <li className="pt-1 text-sm font-semibold text-violet-700">
-                    <a {...toOffer("more-named")} className="hover:underline">
-                      {m.moreNamed(moreNamed, all)}
-                    </a>
-                  </li>
-                </>
-              )}
-            </ul>
-          </div>
-        )}
 
         {ready > 0 && (
-          <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className="mt-5 scroll-mt-24 rounded-2xl border border-violet-200 bg-violet-50/70 p-4 sm:p-5">
+          <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className="mt-6 scroll-mt-24 rounded-2xl border border-black/10 bg-white shadow-sm p-5">
             {sent ? (
               <div role="status">
                 <p className="font-extrabold text-lg leading-snug break-words">{m.sentTitle(sent)}</p>
@@ -667,18 +653,18 @@ function Result({
               </div>
             ) : (
               <>
-                <p className="font-extrabold text-lg sm:text-xl leading-snug break-words">{namesFirst ? m.zFixesTitle(domain) : offerTitle}</p>
-                {namesFirst ? null : (
-                  <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+                {listMode ? (
+                  <p className="text-xl font-bold leading-snug break-words">{v.fixesTitle(domain)}</p>
+                ) : (
+                  <>
+                    <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
+                    <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+                  </>
                 )}
-                {/* 09.12.2026 site storm (agent-strategy, 5_verdict.md): 10 of 10 ad visitors who ran the check saw the
-                    result, 1 left an email, nobody booked. When AI names someone else, the first button is a person
-                    (the founder's calendar), the report by email comes second. Click logged as geo_cta_click "call-result". */}
-                {/* 09.12.2026 rebuild (7_funnel.md part 2): the email first on every screen, a person right after it
-                    (the 09.12 call-first button got no bookings). */}
                 <ReportEmailForm
-                  submitLabel={namesFirst ? m.zSend : undefined}
-                  perk={namesFirst ? m.zPerk : undefined}
+                  slim={listMode}
+                  submitLabel={listMode ? v.emailThem : undefined}
+                  perk={listMode ? v.fromKiryl : undefined}
                   domain={domain}
                   signupHref={signupHref}
                   loginHref={loginHref}
@@ -689,20 +675,7 @@ function Result({
                     onLeadSent?.()
                   }}
                 />
-                {!namesFirst && <GuestRewardNote where="gate" onTint className="mt-3" />}
-                {/* 06.12.2026 funnel review: nobody has bought without talking first, and the result is the warmest
-                    moment, so a person is one tap away here too (Calendly). */}
-                {!namesFirst && (
-                <a
-                  href={callUrl(namesFirst ? "result-call" : "result")}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => onTrack?.(namesFirst ? "result-call" : "call-result")}
-                  className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline"
-                >
-                  {namesFirst ? m.talkLink : m.callPerson}
-                </a>
-                )}
+                {!listMode && <GuestRewardNote where="gate" onTint className="mt-3" />}
               </>
             )}
           </div>
@@ -718,7 +691,7 @@ function Result({
           </div>
         )}
 
-        {!namesFirst && (
+        {!listMode && (
         <div ref={reportRef} data-attention="result-report-card" className={`relative z-10 ${open[1] ? "-mt-8" : "mt-6"} rounded-2xl bg-white border border-black/10 shadow-lg shadow-violet-600/10 p-5`}>
           <p className="font-extrabold text-lg leading-snug break-words">{m.reportTitle(domain)}</p>
           <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -779,7 +752,7 @@ function Result({
         </div>
       </div>
 
-      {namesFirst && (
+      {listMode && (
         <p className="px-5 sm:px-6 pb-3 text-sm">
           <a href={localePath(locale, SAMPLE_PATH)} target="_blank" rel="noopener" onClick={() => onCta("sample")} className="font-semibold text-violet-700 hover:underline">
             {m.seeReport}

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useT } from "@/components/i18n/LocaleProvider"
 import ns from "@/lib/i18n/messages/contactForm"
-import { SHINE_BUTTON } from "@/components/geo/motion"
+import { SECOND_BUTTON } from "@/components/geo/motion"
 
 // Google Ads conversion for a submitted message. Fired only after the API confirms the message was
 // received, so the campaign optimises against messages we actually got rather than button presses.
@@ -13,7 +13,9 @@ const LEAD_CONVERSION = "AW-18160234884/1-4fCM7GhuAcEITjvNND"
 const MAX = { name: 200, company: 200, email: 254, message: 5000 }
 
 // "Write to us" on the home page (#apply): any question, not only a request for the plan.
-export default function ContactForm() {
+// 09.12.2026 copy and design pass (8_copy_design.md block 7): two fields and a secondary button; the page passes
+// its own short labels.
+export default function ContactForm({ emailLabel, questionLabel }: { emailLabel?: string; questionLabel?: string } = {}) {
   const m = useT(ns)
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -78,7 +80,7 @@ export default function ContactForm() {
     <form onSubmit={submit} className="relative bg-white border border-black/10 rounded-2xl p-6 sm:p-7 space-y-4">
       <div>
         <label htmlFor="cf-email" className="block text-sm font-semibold mb-1.5">
-          {m.email} <span className="text-violet-600">*</span>
+          {emailLabel ?? m.email} <span className="text-violet-600">*</span>
         </label>
         <input
           id="cf-email"
@@ -93,23 +95,18 @@ export default function ContactForm() {
       </div>
       <div>
         <label htmlFor="cf-message" className="block text-sm font-semibold mb-1.5">
-          {m.message} <span className="text-violet-600">*</span>
+          {questionLabel ?? m.message} <span className="text-violet-600">*</span>
         </label>
         <textarea
           id="cf-message"
           required
-          rows={5}
+          rows={4}
           minLength={5}
           maxLength={MAX.message}
           className={`${field} resize-y`}
           value={form.message}
           onChange={set("message")}
         />
-      </div>
-      {/* 09.12.2026 rebuild (7_funnel.md part 4): email, question, company; the name field is gone (the email says who). */}
-      <div>
-        <label htmlFor="cf-company" className="block text-sm font-semibold mb-1.5">{m.company}</label>
-        <input id="cf-company" className={field} value={form.company} onChange={set("company")} maxLength={MAX.company} autoComplete="organization" />
       </div>
 
       {/* Honeypot: off-screen and out of the tab order; a person never fills it. */}
@@ -123,7 +120,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={!valid || busy}
-        className={`w-full rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 disabled:cursor-not-allowed text-white px-8 py-3.5 text-base font-semibold flex items-center justify-center gap-2 ${SHINE_BUTTON}`}
+        className={`${SECOND_BUTTON} gap-2 disabled:opacity-50 disabled:cursor-not-allowed`}
       >
         {busy ? (
           <>

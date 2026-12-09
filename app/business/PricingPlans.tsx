@@ -1,17 +1,18 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT, firstPaymentCents, geoPriceLabels, type GeoInterval } from "@/lib/geo-pricing"
+import { PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT, geoPriceLabels, type GeoInterval } from "@/lib/geo-pricing"
 import { usePlanPrices, usePriceCardSeen } from "@/components/geo/PriceProvider"
 import LocaleLink from "@/components/i18n/LocaleLink"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
 import { splitLocale, type Locale } from "@/lib/i18n/config"
-import { formatNumber, formatUsd } from "@/lib/i18n/format"
+import { formatNumber } from "@/lib/i18n/format"
 import { rich } from "@/lib/i18n/rich"
 import pricingPlans from "@/lib/i18n/messages/pricingPlans"
 import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
 import { GEO_CHECKED_KEY, GEO_HANDOFF_KEY, handOff, readChecked, type CheckedSite } from "@/lib/geo-handoff"
-import { LIFT, LIFT_DARK, NUM, SHINE } from "@/components/geo/motion"
+import { LIFT, LIFT_DARK, NUM, SECOND_BUTTON, SHINE } from "@/components/geo/motion"
+import homeV2 from "@/lib/i18n/messages/homeV2"
 
 // The pricing block of "/": the quick check in one line, then the two offers side by side. What is
 // sold, said the same way everywhere: the quick check is free (two answers at once, all five with an account); the detailed report is the
@@ -134,6 +135,7 @@ export default function PricingPlans({
   compact?: boolean
 }) {
   const m = useT(pricingPlans)
+  const v = useT(homeV2)
   const g = useT(growthGuarantee)
   const locale = useLocale()
   const [period, setPeriod] = useState<"month" | "year">("month")
@@ -254,62 +256,49 @@ export default function PricingPlans({
             </table>
   )
   if (compact) {
-    const first = formatUsd(locale, firstPaymentCents(prices, "month"))
+    // 09.12.2026 copy and design pass (8_copy_design.md block 5): one white card, three points, the guarantee, the
+    // paying as secondary actions (the site's one main button is the check). Pro is one line to /pricing#pro.
     return (
-      <div className="max-w-xl mx-auto">
-        <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{m.compactTitle}</h2>
-        <div className={`reveal group mt-8 rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
-          <h3 className="font-bold text-lg">{m.planTitle}</h3>
-          <p ref={priceRef} className="mt-2 flex items-baseline gap-2.5">
-            <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.month}</span>
-            <span className="text-white/60 font-semibold">{m.perMonth}</span>
-            <span className="text-white/60 text-sm">+ {P.setup}</span>
+      <div className="max-w-[640px] mx-auto">
+        <h2 className="text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center">{v.pricingH2}</h2>
+        <div className="mt-6 sm:mt-8 rounded-2xl bg-white border border-black/10 p-6 sm:p-8">
+          <p ref={priceRef} className="flex items-baseline gap-1.5">
+            <span className={`text-[44px] sm:text-[64px] leading-none font-extrabold tabular-nums ${NUM}`}>{P.month}</span>
+            <span className="text-lg text-slate-500 font-semibold">{v.perMonth}</span>
           </p>
-          <p ref={lineRef} className="text-sm text-white/75 mt-2">{m.compactPay(first, P.quarter)}</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-white/85">
-            {points.map((f) => (
-              <Tick key={f} dark>
-                {f}
-              </Tick>
+          <p ref={lineRef} className="mt-3 text-base text-slate-700">{v.setupLine(P.setup, P.quarter)}</p>
+          <ul className="mt-5 space-y-2.5 text-base text-slate-700">
+            {v.points.map((f) => (
+              <Tick key={f}>{f}</Tick>
             ))}
           </ul>
-          <p className="mt-5 text-sm text-white/80 leading-relaxed">
-            <b className="text-violet-300">{g.label}:</b> {g.line}
-          </p>
-          <div className="mt-6 space-y-2.5">
-            {start.month.map(({ i, label }, n) => (
-              <Go
-                key={i}
-                href={startHref(i, locale, checked?.site)}
-                onClick={() => track(locale, "plan", { interval: i })}
-                className={`block text-center rounded-xl px-5 py-3 text-sm font-semibold ${
-                  n === 0 ? "bg-white text-[#1b1916] hover:bg-violet-50" : "border border-white/25 hover:bg-white/[0.06]"
-                } ${SHINE}`}
-              >
-                {label}
-              </Go>
-            ))}
-            <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="block text-center text-sm font-semibold text-white/75 hover:text-white hover:underline pt-1">
-              {m.compactTalk}
+          <div className="mt-6 border-t border-black/10 pt-5">
+            <p className="font-bold">{v.guaranteeTitle}</p>
+            <p className="mt-1 text-base text-slate-700 leading-6">{v.guaranteeText}</p>
+          </div>
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <Go
+              href={startHref("month", locale, checked?.site)}
+              onClick={() => track(locale, "plan", { interval: "month" })}
+              className={`${SECOND_BUTTON} sm:w-auto`}
+            >
+              {v.chooseMonthly}
+            </Go>
+            <Go
+              href={startHref("quarter", locale, checked?.site)}
+              onClick={() => track(locale, "plan", { interval: "quarter" })}
+              className="text-center text-base font-semibold text-violet-700 hover:underline"
+            >
+              {v.chooseQuarter}
             </Go>
           </div>
+          <p className="mt-4 text-sm text-slate-500">{v.billedBy}</p>
         </div>
-        <div className="mt-4 rounded-2xl bg-white border border-black/10 p-5 sm:p-6">
-          <p className="text-sm text-slate-700 leading-relaxed">{m.compactPro(PRO.month, PRO.setup, PRO.quarter)}</p>
-          <Go
-            href={planHref}
-            onClick={() => track(locale, "pro_talk")}
-            className="mt-3 inline-block rounded-xl border-2 border-[#1b1916] px-4 py-2 text-sm font-semibold hover:bg-[#1b1916] hover:text-white"
-          >
-            {m.proCta}
+        <p className="mt-5 text-center text-sm">
+          <Go href="/pricing#pro" onClick={() => track(locale, "pro_link")} className="font-semibold text-violet-700 hover:underline">
+            {v.pro(PRO.month)}
           </Go>
-          <details className="group mt-4">
-            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-violet-700">
-              {m.compare} <span aria-hidden className="inline-block transition-transform group-open:rotate-90">→</span>
-            </summary>
-            <div className="overflow-x-auto mt-3">{compareTable}</div>
-          </details>
-        </div>
+        </p>
       </div>
     )
   }
@@ -425,7 +414,7 @@ export default function PricingPlans({
 
       {/* Pro (Kiryl, 26 Nov 2026): firms where one client is worth $5,000 or more. Sold after a call, so its
           button is the page's way to talk to us. */}
-      <div className={`reveal group mt-4 rounded-2xl bg-white border-2 border-[#1b1916] p-6 sm:p-7 ${LIFT}`}>
+      <div id="pro" className={`reveal group mt-4 scroll-mt-20 rounded-2xl bg-white border-2 border-[#1b1916] p-6 sm:p-7 ${LIFT}`}>
         <div className="grid md:grid-cols-[1fr_1.6fr] gap-6">
           <div className="flex flex-col">
             <h3 className="font-bold text-lg">{m.proTitle}</h3>

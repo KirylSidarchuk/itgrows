@@ -216,6 +216,24 @@ export default async function HowWeMeasurePage() {
           </p>
         </section>
 
+        {/* 09.12.2026 copy and design pass (8_copy_design.md block 3): the conditions behind the results on "/", moved here
+            from the home page's footnote. */}
+        <section id="home-results" className={`${card} scroll-mt-20`}>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">The results on our home page</h2>
+          <ul className="mt-3 space-y-2 text-slate-700 leading-relaxed list-disc pl-5">
+            <li>
+              Orthopedic clinic, Bonn: impressions in Google&rsquo;s AI answers (Google Search Console) went from 181 to 3,928 in 28 days.
+              Our first article went live on 29 October. The practice is shown without its name.
+            </li>
+            <li>firma-ausland.de: named in 8 of 80 AI answers at the start and in 17 of 80 later, counted the way this page describes.</li>
+            <li>FreightSizer is our own product: 2 new business customers in one month, both from ChatGPT.</li>
+            <li>
+              Data to 23 November 2026. Rising numbers follow the start of our work; search demand and Google&rsquo;s own changes also move
+              them.
+            </li>
+          </ul>
+        </section>
+
         <Faq items={FAQ} />
 
         <section className="mt-10 grid sm:grid-cols-3 gap-4">

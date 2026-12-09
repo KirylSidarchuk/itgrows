@@ -6,7 +6,6 @@ import { callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
 import HashForward from "./_home/HashForward"
 import PaidBanner from "./_home/PaidBanner"
-import ScrollReveal from "./_home/ScrollReveal"
 import SignIn from "./_home/SignIn"
 import SiteFooter from "./_home/SiteFooter"
 import { ORGANIZATION } from "@/lib/entity"
@@ -22,13 +21,15 @@ import LocaleProvider from "@/components/i18n/LocaleProvider"
 import { getLocale } from "@/lib/i18n/server"
 import { t } from "@/lib/i18n/messages"
 import { localizedMetadata } from "@/lib/i18n/metadata"
-import { LIFT, SHINE } from "@/components/geo/motion"
+import { MAIN_BUTTON } from "@/components/geo/motion"
+import AiLogos from "@/components/geo/AiLogos"
+import HeaderCta from "@/components/geo/HeaderCta"
+import homeV2 from "@/lib/i18n/messages/homeV2"
 import { absoluteUrl, localePath } from "@/lib/i18n/paths"
 import { formatNumber } from "@/lib/i18n/format"
 import { rich } from "@/lib/i18n/rich"
 import homeMessages from "@/lib/i18n/messages/home"
 import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
-import geoSections from "@/lib/i18n/messages/geoSections"
 
 // The front door says what ItGrows is first: AI visibility for companies. The LinkedIn/X product
 // lives at /personal, one click away from here and from the sign-in menu. Since 22 Oct 2026 this is
@@ -48,6 +49,7 @@ import geoSections from "@/lib/i18n/messages/geoSections"
 // the footer never carry "reveal".
 
 const BASE = "https://www.itgrows.ai"
+const OPENAI_CLAIM_HELP = "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
 
 // The page is rendered per request: /de, /fr, /es and /ru are this same page, told apart by the
 // language middleware.ts puts on the request (lib/i18n). What used to be cached for an hour with the
@@ -75,6 +77,7 @@ export default async function Home() {
   const locale = await getLocale()
   const m = t(locale, homeMessages)
   const g = t(locale, growthGuarantee)
+  const v = t(locale, homeV2)
   void noteCrawler(localePath(locale, "/"))
   // The yearly discount: "20%" in English, "20 %" in German and French.
   const yearOff = formatNumber(locale, YEAR_DISCOUNT, { style: "percent", maximumFractionDigits: 0 })
@@ -89,10 +92,12 @@ export default async function Home() {
     { q: m.faqFastQ, a: m.faqFastA },
     { q: m.faqCostQ, a: m.faqCostA(labels.month, labels.setup, labels.quarter) },
     { q: m.faqWorkQ, a: `${m.faqWorkPre} ${g.line} ${m.faqWorkPost}` },
-    { q: m.faqClaimQ, a: m.faqClaimA, source: "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" },
+    { q: m.faqClaimQ, a: m.faqClaimA, source: OPENAI_CLAIM_HELP },
   ]
-  const FAQ_ALL = [...FAQ_TOP.map(({ q, a }) => ({ q, a })), ...FAQ.filter((f) => !FAQ_TOP.some((x) => x.q === f.q))]
-  const method = t(locale, geoSections).work.method
+  // 09.12.2026 copy and design pass: the page shows four (homeV2.faq); the FAQPage data keeps every question.
+  const FAQ_ALL = [...v.faq, ...FAQ_TOP.map(({ q, a }) => ({ q, a })), ...FAQ.filter((f) => !FAQ_TOP.some((x) => x.q === f.q))].filter(
+    (f, i, all) => all.findIndex((x) => x.q === f.q) === i
+  )
   const home = absoluteUrl(locale, "/")
   const pricingUrl = absoluteUrl(locale, "/#geo-pricing")
   const recurring = (name: string, cents: number, value: number, unitCode: "MON" | "ANN") => ({
@@ -159,6 +164,16 @@ export default async function Home() {
     ],
   }
 
+  // 09.12.2026 copy and design pass (8_copy_design.md): one design for every block. Container 1040, text column 640,
+  // sections 96px apart on a computer and 56px on a phone, white cards with a thin border and no shadow, one violet
+  // accent, one main button (MAIN_BUTTON, always to the check). No scroll reveal: a fast scroller saw empty blocks.
+  const section = "px-4 sm:px-6 py-14 sm:py-24 scroll-mt-16"
+  const h2 = "text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center"
+  const mainCta = (
+    <p className="mt-10 text-center">
+      <a href="#geo-check" className={MAIN_BUTTON}>{v.cta}</a>
+    </p>
+  )
   return (
     <LocaleProvider locale={locale}>
       <PriceScope>
@@ -166,133 +181,86 @@ export default async function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <HashForward />
         <PaidBanner />
-        <ScrollReveal />
 
-        <nav className="border-b border-black/10 px-4 sm:px-6 py-4 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
-          <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-            <Link href={localePath(locale, "/")} className="flex items-center gap-2 text-xl font-bold bg-gradient-to-r from-violet-600 to-cyan-600 bg-clip-text text-transparent shrink-0">
+        <nav className="border-b border-black/10 px-4 sm:px-6 py-3 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
+          <div className="max-w-[1040px] mx-auto flex items-center justify-between gap-4 h-10">
+            <Link href={localePath(locale, "/")} className="flex items-center gap-2 text-lg font-bold text-[#1b1916] shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.jpg" className="h-8 w-8 rounded-lg" alt="ItGrows" />
-              <span>ItGrows.ai</span>
+              <span>ItGrows</span>
             </Link>
-            {/* 09.12.2026 rebuild (7_funnel.md part 1): How it works and Pricing only; guides and tools moved to the footer. */}
-            <div className="hidden lg:flex items-center gap-4 text-sm text-slate-600 font-medium">
-              <a href="#geo-how" className="whitespace-nowrap hover:text-[#1b1916]">{m.navHow}</a>
-              <a href="#geo-pricing" className="whitespace-nowrap hover:text-[#1b1916]">{m.navPricing}</a>
-            </div>
-            <div className="flex items-center gap-3 sm:gap-4">
-              {/* On a phone the language switcher sits in the footer (SiteFooter). */}
+            <div className="flex items-center gap-4 sm:gap-6 text-sm text-slate-600 font-medium">
+              <a href="#geo-how" className="hidden md:inline whitespace-nowrap hover:text-[#1b1916]">{m.navHow}</a>
+              <a href="#geo-pricing" className="hidden md:inline whitespace-nowrap hover:text-[#1b1916]">{m.navPricing}</a>
+              {/* On a phone the language switcher sits in the footer (SiteFooter langSwitch). */}
               <div className="hidden sm:block">
                 <LanguageSwitcher />
               </div>
               <SignIn />
-              <a href="#geo-check" className={`hidden sm:inline-block whitespace-nowrap rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-4 py-2.5 ${SHINE}`}>
-                {m.navCheck}
-              </a>
-              <a href="#geo-check" aria-label={m.navCheck} className="sm:hidden flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-white">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20l-3.5-3.5" />
-                </svg>
-              </a>
+              <HeaderCta href="#geo-check" label={v.cta} />
             </div>
           </div>
         </nav>
 
-        <section id="geo-check" className="relative px-4 sm:px-6 pt-12 sm:pt-16 pb-10 overflow-hidden scroll-mt-20">
-          <div className="absolute inset-0 bg-gradient-to-b from-violet-100/60 to-transparent pointer-events-none" />
-          <div className="relative max-w-4xl mx-auto text-center">
-            {/* 09.12.2026 rebuild (7_funnel.md part 1, Kiryl «сейчас все это надо делать»): the headline is version B of the
-                29.11 A/B (A ran 29.11–09.12; the rebuild changes the whole page, so A could no longer be measured alone). One
-                plain line with the price, the check, then one line of proof and the guarantee in one line. The call link and the
-                Business Hub line left the first screen: the call is under the result and in pricing, Business Hub is question 6. */}
-            <h1 className="text-[30px] leading-[1.12] sm:text-5xl md:text-6xl font-extrabold sm:leading-[1.08] tracking-tight">
-              {rich(m.h1, {
+        {/* Block 1, the first screen: the question, the four tools, one line with the price, the check. */}
+        <section id="geo-check" className="relative px-4 sm:px-6 pt-10 sm:pt-20 pb-14 sm:pb-24 scroll-mt-16 bg-gradient-to-b from-violet-50/70 to-transparent">
+          <div className="max-w-[640px] mx-auto text-center">
+            <h1 className="text-[34px] leading-[40px] sm:text-[56px] sm:leading-[64px] font-extrabold tracking-tight">
+              {rich(v.h1, {
                 g: (c) => <span className="bg-gradient-to-r from-violet-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent">{c}</span>,
               })}
             </h1>
-            <p className="max-w-2xl mx-auto mt-4 sm:mt-5 mb-6 sm:mb-8 text-[15px] sm:text-lg text-slate-700 leading-relaxed">
-              {m.heroPlain(geoPriceLabels(locale, P).month, geoPriceLabels(locale, P).setup)}
-            </p>
+            <AiLogos className="mt-5" />
+            <p className="mt-5 mb-7 text-base sm:text-lg leading-6 sm:leading-7 text-slate-600">{v.sub(labels.month)}</p>
             <AuditForm />
-            <p className="mt-5 text-sm sm:text-base">
+            <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
-                {m.heroProof}
+                {v.proof}
               </TrackedAnchor>
-            </p>
-            {/* The growth guarantee in one line, with its "*"; the footnote is the last line of the page. */}
-            <p className="max-w-2xl mx-auto mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              <b className="text-[#1b1916]">{g.label}:</b> {g.line}
+              <a href="#geo-pricing" className="text-slate-600 hover:text-violet-700 hover:underline">{v.guaranteeLink}</a>
             </p>
           </div>
         </section>
 
-        {/* Real results with names and links (Kiryl, 26 Nov 2026), right under the check. */}
-        <Cases locale={locale} id="geo-results" />
+        <Cases locale={locale} id="geo-results" cta={mainCta} />
 
-        {/* 09.12.2026 rebuild (7_funnel.md part 4): cases, 3 steps, pricing, 6 questions, a person, footer. "What you're
-            losing", "Others sell articles", the tools and the guides left the landing page: the market figures stay in the
-            FAQPage data below ("What do we lose by waiting?"), guides and tools are footer links (SiteFooter). */}
-        <section id="geo-how" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20">
-          <div className="max-w-5xl mx-auto">
-            <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-600 text-center mb-3">{m.howKicker}</p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold mb-8 sm:mb-10 tracking-tight text-center">{m.howH2}</h2>
-            <ol className="grid gap-4 md:grid-cols-3">
-              {m.howSteps.map((s, i) => (
-                <li key={s.t} className={`reveal rounded-2xl bg-white border border-black/10 p-6 ${LIFT}`}>
-                  <p className="text-4xl font-extrabold tracking-tighter leading-none bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent">{i + 1}</p>
-                  <h3 className="mt-3 font-bold text-base sm:text-lg leading-snug">{s.t}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.d}</p>
+        {/* Block 4, how we work: three words, one line each. The method lives on /business/how-we-measure-ai-visibility. */}
+        <section id="geo-how" className={section}>
+          <div className="max-w-[1040px] mx-auto">
+            <h2 className={h2}>{v.stepsH2}</h2>
+            <ol className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-3">
+              {v.steps.map((s) => (
+                <li key={s.t} className="rounded-2xl bg-white border border-black/10 p-6">
+                  <h3 className="text-2xl font-bold text-violet-700">{s.t}</h3>
+                  <p className="mt-2 text-base leading-6 text-slate-700">{s.d}</p>
                 </li>
               ))}
             </ol>
-            <details id="how-we-count" className="group mt-6 rounded-2xl border border-slate-200 bg-white/70 scroll-mt-20">
-              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold text-violet-700">
-                {m.howCount}
-                <span className="text-lg leading-none transition-transform group-open:rotate-45" aria-hidden>+</span>
-              </summary>
-              <dl className="px-5 pb-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-5 text-sm">
-                {method.items.map((x) => (
-                  <div key={x.k}>
-                    <dt className="text-xs font-bold text-violet-700">{x.k}</dt>
-                    <dd className="text-slate-600 leading-relaxed mt-0.5">{x.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-            <p className="mt-8 text-center">
-              <a href="#geo-check" className={`inline-block rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-5 py-3 text-sm font-semibold shadow-lg shadow-violet-600/20 ${SHINE}`}>
-                {m.navCheck} →
-              </a>
-            </p>
+            {mainCta}
           </div>
         </section>
 
-        <section id="geo-pricing" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20" style={{ backgroundColor: "#ebe9e5" }}>
+        <section id="geo-pricing" className={section} style={{ backgroundColor: "#ebe9e5" }}>
           <PricingPlans compact checkHref="#geo-check" planHref={callUrl("home-pricing")} planLabel={m.talkFirst} included={geoIncluded(locale)} />
-          {/* The pricing page of its own (English only, 26 Nov 2026): every way to pay (the year too), what is included, questions. */}
-          <p className="text-center text-sm mt-4">
-            <Link href="/pricing" className="text-violet-700 font-semibold hover:underline">{m.pricingPage}</Link>
-          </p>
         </section>
 
-        <section id="geo-faq" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center mb-8">{m.faqTitle}</h2>
-            <div className="space-y-2.5">
-              {FAQ_TOP.map((f) => (
-                <details key={f.q} className={`reveal bg-white border border-black/10 rounded-2xl overflow-hidden group ${LIFT}`}>
-                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-5 py-4 font-semibold text-sm sm:text-base flex items-center justify-between gap-4">
+        <section id="geo-faq" className={section}>
+          <div className="max-w-[640px] mx-auto">
+            <h2 className={h2}>{v.faqH2}</h2>
+            <div className="mt-6 sm:mt-8 space-y-2.5">
+              {v.faq.map((f, i) => (
+                <details key={f.q} className="bg-white border border-black/10 rounded-2xl overflow-hidden group">
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden px-5 py-4 font-semibold text-base flex items-center justify-between gap-4">
                     <h3>{f.q}</h3>
                     <span className="text-violet-600 text-xl shrink-0 leading-none transition-transform group-open:rotate-45" aria-hidden>+</span>
                   </summary>
-                  <p className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                  <p className="px-5 pb-5 text-base leading-6 text-slate-600">
                     {f.a}
-                    {f.source && (
+                    {i === v.faq.length - 1 && (
                       <>
                         {" "}
-                        <a href={f.source} target="_blank" rel="noopener" className="underline hover:text-[#1b1916]">
-                          {m.faqClaimSource}
+                        <a href={OPENAI_CLAIM_HELP} target="_blank" rel="noopener" className="underline hover:text-[#1b1916]">
+                          {v.faqSource}
                         </a>
                       </>
                     )}
@@ -301,29 +269,24 @@ export default async function Home() {
               ))}
             </div>
             <p className="mt-5 text-center text-sm">
-              <Link href="/pricing#faq" className="text-violet-700 font-semibold hover:underline">{m.faqMore}</Link>
+              <Link href="/pricing#faq" className="text-violet-700 font-semibold hover:underline">{v.faqMore}</Link>
             </p>
           </div>
         </section>
 
-        {/* The contact form: any question before paying, under the guarantee, as the page's closing call.
-            The id stays "apply": the pricing cards and the crawler result link here. */}
-        <section id="apply" className="px-4 sm:px-6 py-14 sm:py-20 scroll-mt-20" style={{ backgroundColor: "#ebe9e5" }}>
-          <div className="max-w-xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-extrabold mb-3 tracking-tight text-center">{m.writeTitle}</h2>
-            <p className="text-slate-600 text-center mb-6 text-sm sm:text-base">{m.writeLead}</p>
-            <ContactForm />
-            {/* A person either way: the founder's calendar, or a plain address for people who would rather write. */}
-            <p className="mt-5 text-center text-sm text-slate-600">
+        {/* Block 7, ask Kiryl: two fields, a call link. */}
+        <section id="apply" className={section} style={{ backgroundColor: "#ebe9e5" }}>
+          <div className="max-w-[480px] mx-auto">
+            <h2 className={h2}>{v.askH2}</h2>
+            <p className="mt-3 mb-6 text-center text-base sm:text-lg text-slate-600">{v.askLead}</p>
+            <ContactForm emailLabel={v.askEmail} questionLabel={v.askQuestion} />
+            <p className="mt-5 text-center text-sm">
               <a href={callUrl("home-apply")} target="_blank" rel="noopener" className="font-semibold text-violet-700 hover:underline">
-                {m.applyOr}
+                {v.askCall}
               </a>
-              <span className="mx-2 text-slate-400">·</span>
-              <a href="mailto:ceo@itgrows.ai" className="font-semibold text-violet-700 hover:underline">ceo@itgrows.ai</a>
             </p>
           </div>
         </section>
-
 
         <SiteFooter langSwitch />
       </div>
