@@ -75,6 +75,21 @@ function openRow(r: ResultRow, domain: string) {
   return { q: r.q, engines }
 }
 
+// 09.12.2026 rebuild (7_funnel.md part 2): the three sites the answers were built from, so the zero screen can say
+// where the assistants looked. Counted once per answer (an engine's answer to a question), the site itself and
+// search engines left out. Domains only, never the pages: which page they quoted stays in the report.
+function citedTop(rows: ResultRow[], domain: string): string[] {
+  const host = (d: string) => d.toLowerCase().replace(/^www\./, "")
+  const own = host(domain)
+  const skip = (d: string) => !d || d === own || d.endsWith("." + own) || /(^|\.)google\.[a-z.]+$/.test(d) || /(^|\.)bing\.com$/.test(d)
+  const count = new Map<string, number>()
+  for (const r of rows)
+    for (const a of Object.values(r.engines))
+      for (const d of new Set((a.sources ?? []).map(host)))
+        if (!skip(d)) count.set(d, (count.get(d) ?? 0) + 1)
+  return [...count.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 3).map(([d]) => d)
+}
+
 function failure(error: string | null) {
   const e = error ?? ""
   if (e.startsWith("unreachable")) return { error: "unreachable", reason: e.replace(/^unreachable:\s*/, "").slice(0, 200) }
@@ -112,8 +127,10 @@ function view(run: PublicRun) {
       linked,
       withNames: Object.values(withNames).reduce((n, v) => n + v, 0),
       engines: Object.fromEntries(Object.entries(run.summary.engines).map(([e, t]) => [e, { ...t, withNames: withNames[e] ?? 0 }])),
-      namedInstead: run.summary.named_instead.slice(0, 1),
-      namedInsteadMore: Math.max(0, run.summary.named_instead.length - 1),
+      // 09.12.2026 rebuild (7_funnel.md part 2): up to three names on the zero screen (was one).
+      namedInstead: run.summary.named_instead.slice(0, 3),
+      namedInsteadMore: Math.max(0, run.summary.named_instead.length - 3),
+      citedTop: citedTop(rows, run.domain ?? ""),
     },
     open: open.map((i) => ({ n: i + 1, ...openRow(rows[i], run.domain ?? "") })),
     locked: rows

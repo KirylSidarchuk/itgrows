@@ -2,10 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { db } from "@/lib/db"
 import { sql } from "drizzle-orm"
-import { vmAuthorized, ENGINE_LABEL, ENGINE_ORDER, unsubscribeUrl, type RunSummary } from "@/lib/geo-check"
+import { vmAuthorized, ENGINE_LABEL, ENGINE_ORDER, unsubscribeUrl, type ResultRow, type RunSummary } from "@/lib/geo-check"
 import { clientOwnsSql } from "@/lib/geo-role"
-import { GEO_PRICES } from "@/lib/geo-pricing"
-import { callUrl } from "@/lib/booking"
 
 // Called by the VM worker when a day-0 or weekly report is ready. Emails each follower of the site
 // who followed before the report finished and has not been told about this run yet — anyone who
@@ -50,8 +48,6 @@ ${footer}
 const button = (label: string, href = REPORT) =>
   `<p style="margin:22px 0"><a href="${href}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">${label}</a></p>`
 
-const START_TO = OWNER
-
 function readyEmail(
   first: string,
   domain: string,
@@ -60,12 +56,13 @@ function readyEmail(
   samples: number,
   s: RunSummary,
   client: boolean,
-  accountSource: string | null = null
+  accountSource: string | null = null,
+  results: ResultRow[] = []
 ) {
   const who = esc(business || domain)
   const href = `${REPORT}?site=${encodeURIComponent(domain)}`
   const subject = `${domain}: named in ${s.named} of ${s.of} AI answers`
-  if (!client) return leadEmail(first, domain, who, questions, s, href, subject, accountSource)
+  if (!client) return leadEmail(first, domain, who, questions, s, href, subject, accountSource, results)
   const perEngine = ENGINE_ORDER.filter((e) => s.engines[e])
     .map((e) => `${ENGINE_LABEL[e]} ${s.engines[e].named}/${s.engines[e].of}`)
     .join(" &nbsp;·&nbsp; ")
@@ -85,7 +82,9 @@ ${button("See every answer →", href)}
   return { subject, html }
 }
 
-/** The one email after a new free report (task 74): who is named instead, then 15 minutes or START. */
+/** The one email after a new report. 09.12.2026 rebuild (7_funnel.md part 3): a short letter from Kiryl, no buttons and
+ *  no START: who is named instead, three fixes for this site, the report link, and "reply yes". The reply goes to
+ *  OWNER, the inbox agent-warm reads. Plain words, no dashes or colons in the sentences (decision №11). */
 function leadEmail(
   first: string,
   domain: string,
@@ -94,9 +93,10 @@ function leadEmail(
   s: RunSummary,
   href: string,
   subject: string,
-  accountSource: string | null
+  accountSource: string | null,
+  results: ResultRow[]
 ) {
-  // Real names from this report only: no blanks, no repeats, at most 5, fewer if the report has fewer.
+  // Real names from this report only: no blanks, no repeats, at most 3.
   const seen = new Set<string>()
   const rivals = [...s.named_instead]
     .sort((a, b) => b.count - a.count)
@@ -106,31 +106,48 @@ function leadEmail(
       seen.add(k)
       return true
     })
-    .slice(0, 5)
-  const call = callUrl("report-email", "email")
-  const start = `mailto:${START_TO}?subject=${encodeURIComponent(`START ${domain}`)}&body=${encodeURIComponent(
-    `START ${domain}\n\nCompany name and billing address for the invoice:\n`
-  )}`
-  const cta = (label: string, link: string, solid: boolean) =>
-    `<a href="${link}" style="display:inline-block;margin:0 8px 10px 0;${
-      solid ? "background:#7c3aed;color:#ffffff;" : "background:#ffffff;color:#7c3aed;border:2px solid #7c3aed;"
-    }text-decoration:none;font-weight:600;padding:11px 18px;border-radius:10px">${label}</a>`
-  const html = wrap(`<p>Hi ${esc(first)},</p>
-<p>Your report for <strong>${esc(domain)}</strong> is ready. Asked ${questions} questions your buyers ask, ChatGPT, Claude, Gemini and Perplexity named ${who} in <strong>${s.named} of ${s.of}</strong> answers.</p>
+    .slice(0, 3)
+  // Sites to be on: the ones the answers quoted, not a competitor's own site, not the site itself or a search engine.
+  const host = (d: string) => d.toLowerCase().replace(/^www\./, "")
+  const own = host(domain)
+  // Only places a business can get onto: directories, marketplaces and review sites, best-of roundups, the press and
+  // communities (an official body, an encyclopedia or a competitor's own site is not one).
+  const places = (s.sources ?? [])
+    .filter((x) => ["directory", "marketplace", "roundup", "news", "community"].includes(x.type))
+    .map((x) => host(x.domain))
+    .filter((d) => d && d !== own && !d.endsWith("." + own) && !/(^|\.)google\.[a-z.]+$/.test(d) && !/(^|\.)bing\.com$/.test(d))
+    .slice(0, 2)
+  // A question where the site was missing and someone else was named, else the first one.
+  const missing = results.find((r) => Object.values(r.engines).every((a) => !(a.named > 0)) && Object.values(r.engines).some((a) => a.named_instead.length > 0))
+  const q1 = (missing ?? results[0])?.q ?? ""
+  const zeroWithRival = s.named === 0 && rivals.length > 0
+  const subj = zeroWithRival ? `${domain}: ChatGPT names ${rivals[0].name} instead of you` : subject
+  const fixes = [
+    places.length
+      ? `Get ${who} onto the sites these answers were built from, ${places.map((d) => `<strong>${esc(d)}</strong>`).join(" and ")}.`
+      : "Get mentioned on the directories and review sites your buyers read.",
+    q1 ? `Put a page on your site that answers \u201c${esc(cut(q1, 140))}\u201d in plain words.` : "Put pages on your site that answer your buyers\u2019 questions in plain words.",
+    "Check that the AI crawlers (GPTBot, PerplexityBot, ClaudeBot) are allowed to read your site.",
+  ]
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1b1916;max-width:560px">
+<p>Hi ${esc(first)},</p>
+<p>I asked ChatGPT, Claude, Gemini and Perplexity ${questions} questions your buyers ask. They named ${esc(domain)} in <strong>${s.named} of ${s.of}</strong> answers.</p>
 ${
   rivals.length
-    ? `<p style="margin-bottom:4px"><strong>Named instead of you:</strong></p>
+    ? `<p style="margin-bottom:4px"><strong>${s.named === 0 ? "Named instead of you" : "Also named"}</strong></p>
 <ul style="margin-top:0;padding-left:18px">${rivals
         .map((r) => `<li>${esc(r.name)} <span style="color:#777">(${r.count} ${r.count === 1 ? "answer" : "answers"})</span></li>`)
         .join("")}</ul>`
     : ""
 }
-<p style="font-size:14px"><a href="${href}" style="color:#7c3aed;font-weight:600">See every answer in your report →</a></p>
-<p style="margin-bottom:12px">Want them to name you instead?</p>
-<div>${cta("Book 30 minutes with Kiryl", call, true)}${cta("Reply START", start, false)}</div>
-<p style="font-size:13px;color:#555">START: we send the invoice within a day and begin. ${GEO_PRICES.month.label} a month + ${GEO_PRICES.setup.label} one-time setup, the same public price for everyone.</p>
-${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}`)
-  return { subject, html }
+<p style="margin-bottom:4px"><strong>Three things to fix first</strong></p>
+<ol style="margin-top:0;padding-left:20px">${fixes.map((f) => `<li>${f}</li>`).join("")}</ol>
+<p>Every answer is in your report. <a href="${href}" style="color:#7c3aed;font-weight:600">Open the report</a></p>
+<p>Want me to tell you which of the three to do first for ${esc(domain)}? Just reply yes.</p>
+<p>Kiryl<br><span style="color:#888">Founder, ItGrows</span></p>
+${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}
+</div>`
+  return { subject: subj, html, lead: true }
 }
 
 function weeklyEmail(first: string, domain: string, business: string, s: WeeklySummary, unsub: string) {
@@ -168,7 +185,7 @@ export async function POST(req: NextRequest) {
 
   const [run] = rows(
     await db.execute(sql`
-      SELECT r.kind, r.status, r.summary, r.samples, jsonb_array_length(r.questions) AS n_questions,
+      SELECT r.kind, r.status, r.summary, r.results, r.samples, jsonb_array_length(r.questions) AS n_questions,
              s.id AS site_id, s.domain, s.profile->>'business_name' AS business
       FROM geo_runs r JOIN geo_sites s ON s.id = r.site_id
       WHERE r.id = ${runId}::uuid`)
@@ -201,7 +218,7 @@ export async function POST(req: NextRequest) {
     // An account opened from just an email has no name yet: its "name" is the address before the @.
     const first = (p.source === "site_email" ? "" : String(p.name ?? "").trim().split(/\s+/)[0]) || "there"
     const unsub = unsubscribeUrl(String(p.follow_id))
-    const { subject, html } = weekly
+    const mail: { subject: string; html: string; lead?: boolean } = weekly
       ? weeklyEmail(first, String(run.domain), String(run.business ?? ""), run.summary as WeeklySummary, unsub)
       : readyEmail(
           first,
@@ -211,16 +228,18 @@ export async function POST(req: NextRequest) {
           Number(run.samples ?? 3),
           run.summary as RunSummary,
           p.client === true,
-          (p.source as string | null) ?? null
+          (p.source as string | null) ?? null,
+          Array.isArray(run.results) ? (run.results as ResultRow[]) : []
         )
     try {
       // Resend answers an error instead of throwing it.
       const { error } = await resend.emails.send({
-        from: "ItGrows.ai <noreply@itgrows.ai>",
+        // The lead letter comes from Kiryl by name (09.12.2026 rebuild); replies go to OWNER either way.
+        from: mail.lead ? "Kiryl at ItGrows <noreply@itgrows.ai>" : "ItGrows.ai <noreply@itgrows.ai>",
         to: String(p.email),
         replyTo: OWNER,
-        subject,
-        html,
+        subject: mail.subject,
+        html: mail.html,
         ...(weekly ? { headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),
       })
       if (error) throw new Error(error.message)

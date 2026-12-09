@@ -76,16 +76,6 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={submit} className="relative bg-white border border-black/10 rounded-2xl p-6 sm:p-7 space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="cf-name" className="block text-sm font-semibold mb-1.5">{m.name}</label>
-          <input id="cf-name" className={field} value={form.name} onChange={set("name")} maxLength={MAX.name} autoComplete="name" />
-        </div>
-        <div>
-          <label htmlFor="cf-company" className="block text-sm font-semibold mb-1.5">{m.company}</label>
-          <input id="cf-company" className={field} value={form.company} onChange={set("company")} maxLength={MAX.company} autoComplete="organization" />
-        </div>
-      </div>
       <div>
         <label htmlFor="cf-email" className="block text-sm font-semibold mb-1.5">
           {m.email} <span className="text-violet-600">*</span>
@@ -115,6 +105,11 @@ export default function ContactForm() {
           value={form.message}
           onChange={set("message")}
         />
+      </div>
+      {/* 09.12.2026 rebuild (7_funnel.md part 4): email, question, company; the name field is gone (the email says who). */}
+      <div>
+        <label htmlFor="cf-company" className="block text-sm font-semibold mb-1.5">{m.company}</label>
+        <input id="cf-company" className={field} value={form.company} onChange={set("company")} maxLength={MAX.company} autoComplete="organization" />
       </div>
 
       {/* Honeypot: off-screen and out of the tab order; a person never fills it. */}

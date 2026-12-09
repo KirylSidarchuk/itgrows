@@ -70,6 +70,8 @@ export interface TeaserView {
     namedInstead: { name: string; count: number }[]
     /** How many more businesses were named; their names stay on the server. */
     namedInsteadMore?: number
+    /** The (up to) three sites the answers quoted most, the site itself and search engines left out (09.12.2026). */
+    citedTop?: string[]
   }
   open?: { n: number; q: string; engines: Record<string, TeaserEngine> }[]
   /** `answered`: the assistants that answered this question; missing from an older API response. */
@@ -317,6 +319,8 @@ function ReportEmailForm({
   onCta,
   onEmailResult,
   onSent,
+  submitLabel,
+  perk,
 }: {
   domain: string
   signupHref: string
@@ -324,6 +328,9 @@ function ReportEmailForm({
   onCta: (where: string) => void
   onEmailResult?: (status: string) => void
   onSent: (email: string) => void
+  /** 09.12.2026 rebuild: the zero screen's button and the line under it ("Email me the 3 fixes"). */
+  submitLabel?: string
+  perk?: string
 }) {
   const m = useT(ns)
   const locale = useLocale()
@@ -419,10 +426,10 @@ function ReportEmailForm({
         </p>
       )}
       <button type="submit" disabled={busy} className={`${CTA_BUTTON} disabled:opacity-60`}>
-        {busy ? m.sending : m.sendReport}
+        {busy ? m.sending : (submitLabel ?? m.sendReport)}
       </button>
       <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
-        {m.reportPerk}
+        {perk ?? m.reportPerk}
         {PROMO_WHEEL.enabled && ` ${m.reportWheel}`}
       </p>
       <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
@@ -515,6 +522,14 @@ function Result({
   // within a second, they stay on competitors' names and the plan): when AI names others and never this site, the
   // result opens with who it recommends instead, the count comes after, and the offer card says why and what 30 days change.
   const namesFirst = zero && !noNames && !!top && s.namedInstead.length > 0
+  const cited = (s.citedTop ?? []).slice(0, 3)
+  // The first reason names the sites the answers were built from, when the check has them.
+  const whyList = namesFirst
+    ? (() => {
+        const base = m.whyReasons(top!, s.linked, s.of)
+        return cited.length ? [m.citedReason(m.joinAnd(cited.slice(0, 2))), ...base.slice(1)] : base
+      })()
+    : []
   const offerTitle = zero ? (top ? m.ctaZeroTitle(top) : m.ctaZeroTitleNoName) : all ? m.ctaTitle(ready) : m.ctaSomeTitle(withNames - s.named)
   const toForm = (where: string) => (e: React.MouseEvent) => {
     e.preventDefault()
@@ -560,7 +575,9 @@ function Result({
             {m.silentNote(silent.length > 1, silent.map((e) => LABEL[e]).join(", "))}
           </p>
         )}
-        <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>
+        {/* 09.12.2026 rebuild (7_funnel.md part 2): the zero screen goes names, red line, quote, where it looked, why
+            and the fixes by email; the "We asked…" line and the tiles stay on the other screens. */}
+        {!namesFirst && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>}
 
         {lead && (
           <figure data-attention="result-quote" className="mt-4 rounded-xl bg-[#f8f7f6] border-l-4 border-l-violet-600 px-4 py-3">
@@ -571,6 +588,21 @@ function Result({
           </figure>
         )}
 
+        {namesFirst && cited.length > 0 && (
+          <div data-attention="result-cited" className="mt-4">
+            <p className="font-bold text-base">{m.whereLooked}</p>
+            <p className="text-sm text-slate-600 mt-0.5">{m.whereLookedSub}</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {cited.map((d) => (
+                <li key={d} className="rounded-lg bg-[#f8f7f6] border border-black/10 px-3 py-1.5 text-sm font-semibold break-all">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {!namesFirst && (
         <div className="grid grid-cols-2 gap-2.5 mt-4">
           {engines.map((e) => (
             <div key={e} className="bg-[#f8f7f6] rounded-xl px-3.5 py-3">
@@ -589,7 +621,8 @@ function Result({
             </div>
           ))}
         </div>
-        {s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
+        )}
+        {!namesFirst && s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
 
         {!namesFirst && s.namedInstead.length > 0 && (
           <div data-attention="result-names" className="mt-4">
@@ -638,11 +671,12 @@ function Result({
                 {namesFirst ? (
                   <>
                     <ol className="mt-2 space-y-1.5 text-sm text-slate-700 leading-relaxed list-decimal pl-5">
-                      {m.whyReasons(top!, s.linked, s.of).map((r) => (
+                      {whyList.map((r) => (
                         <li key={r}>{r}</li>
                       ))}
                     </ol>
                     <p className="text-sm text-[#1b1916] font-semibold mt-3 leading-relaxed">{m.goal30}</p>
+                    <p className="font-extrabold text-base leading-snug mt-5 break-words">{m.fixesTitle(domain)}</p>
                   </>
                 ) : (
                   <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
@@ -650,16 +684,11 @@ function Result({
                 {/* 09.12.2026 site storm (agent-strategy, 5_verdict.md): 10 of 10 ad visitors who ran the check saw the
                     result, 1 left an email, nobody booked. When AI names someone else, the first button is a person
                     (the founder's calendar), the report by email comes second. Click logged as geo_cta_click "call-result". */}
-                {!all && (
-                  <>
-                    <a href={callUrl("result-first")} target="_blank" rel="noopener" onClick={() => onTrack?.("call-result")} className={CTA_BUTTON}>
-                      {m.callFirst(top ?? "")}
-                    </a>
-                    <p className="text-xs text-slate-600 mt-2 text-center">{m.callFirstSub}</p>
-                    <p className="text-sm font-semibold text-slate-700 mt-4">{m.reportSecond}</p>
-                  </>
-                )}
+                {/* 09.12.2026 rebuild (7_funnel.md part 2): the email first on every screen, a person right after it
+                    (the 09.12 call-first button got no bookings). */}
                 <ReportEmailForm
+                  submitLabel={namesFirst ? m.sendFixes : undefined}
+                  perk={namesFirst ? m.fixesPerk : undefined}
                   domain={domain}
                   signupHref={signupHref}
                   loginHref={loginHref}
@@ -670,14 +699,18 @@ function Result({
                     onLeadSent?.()
                   }}
                 />
-                <GuestRewardNote where="gate" onTint className="mt-3" />
+                {!namesFirst && <GuestRewardNote where="gate" onTint className="mt-3" />}
                 {/* 06.12.2026 funnel review: nobody has bought without talking first, and the result is the warmest
-                    moment, so a person is one tap away here too (Calendly, source "result"). */}
-                {all && (
-                  <a href={callUrl("result")} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
-                    {m.callPerson}
-                  </a>
-                )}
+                    moment, so a person is one tap away here too (Calendly). */}
+                <a
+                  href={callUrl(namesFirst ? "result-call" : "result")}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => onTrack?.(namesFirst ? "result-call" : "call-result")}
+                  className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline"
+                >
+                  {namesFirst ? m.talkLink : m.callPerson}
+                </a>
               </>
             )}
           </div>
@@ -693,6 +726,7 @@ function Result({
           </div>
         )}
 
+        {!namesFirst && (
         <div ref={reportRef} data-attention="result-report-card" className={`relative z-10 ${open[1] ? "-mt-8" : "mt-6"} rounded-2xl bg-white border border-black/10 shadow-lg shadow-violet-600/10 p-5`}>
           <p className="font-extrabold text-lg leading-snug break-words">{m.reportTitle(domain)}</p>
           <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -722,6 +756,7 @@ function Result({
           </a>
           {!ready && <GuestRewardNote where="gate" className="mt-3" />}
         </div>
+        )}
 
         <div ref={lockedRef} data-attention="result-locked" className="mt-5 space-y-4 pb-5">
           {locked.map((r) => {
@@ -752,6 +787,13 @@ function Result({
         </div>
       </div>
 
+      {namesFirst && (
+        <p className="px-5 sm:px-6 pb-3 text-sm">
+          <a href={localePath(locale, SAMPLE_PATH)} target="_blank" rel="noopener" onClick={() => onCta("sample")} className="font-semibold text-violet-700 hover:underline">
+            {m.seeReport}
+          </a>
+        </p>
+      )}
       <p className="px-5 sm:px-6 pb-5 text-xs text-slate-500 leading-relaxed">
         {m.footnote(askedAt(m, locale, view.finishedAt))}
       </p>
