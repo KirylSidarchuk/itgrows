@@ -22,13 +22,14 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
   const n = (x: number) => formatNumber(locale, x)
   const times = formatNumber(locale, D.ortho.after / D.ortho.before, { maximumFractionDigits: 1 })
   const card = "rounded-2xl bg-white border border-black/10 p-6 flex flex-col"
-  const big = "text-[44px] leading-none sm:text-[64px] font-extrabold tabular-nums text-violet-700"
+  // One number size for all three cards (Kiryl 09.12: «смотри как криво», cards were 2:1:1 with 64px vs 48px).
+  const big = "text-[44px] leading-none md:text-[44px] lg:text-[56px] font-extrabold tabular-nums text-violet-700 whitespace-nowrap"
   return (
     <section id={id} className="px-4 sm:px-6 py-14 sm:py-24 scroll-mt-16">
       <div className="max-w-[1040px] mx-auto">
         <h2 className="text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center">{m.casesH2}</h2>
-        <div className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-4">
-          <div className={`${card} md:col-span-2 border-violet-200`}>
+        <div className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-3">
+          <div className={`${card} hover:border-violet-300`}>
             <p className="text-sm font-semibold text-slate-600">{m.orthoName}</p>
             <p className={`mt-3 ${big}`}>{times}×</p>
             <p className="mt-3 text-base text-slate-700">{m.orthoCap}</p>
@@ -38,7 +39,7 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
           </div>
           <a href="https://firma-ausland.de" target="_blank" rel="noopener" data-case="firma" className={`${card} hover:border-violet-300`}>
             <p className="text-sm font-semibold text-slate-600">firma-ausland.de</p>
-            <p className="mt-3 text-[44px] leading-none md:text-[48px] font-extrabold tabular-nums text-violet-700 whitespace-nowrap">
+            <p className={`mt-3 ${big}`}>
               {n(D.firma.before)} → {n(D.firma.after)}
             </p>
             <p className="mt-3 text-base text-slate-700">{m.firmaCap}</p>
