@@ -137,7 +137,7 @@ const COOKIES = [
   },
   {
     name: "Google Ads tag",
-    text: "Advertising measurement, on every page. Before you accept, and if you decline, it uses no cookies: Google receives only measurement signals without cookies and without the ad click id, used to count conversions from our ads in aggregate. After you accept, it measures whether visitors from our ads sign up or pay, and Google sets its own cookies.",
+    text: "Advertising measurement, on every page. In the United States, Canada outside Quebec and Australia it uses cookies from your first visit, unless you opt out (see below). Elsewhere, before you accept, and if you decline, it uses no cookies: Google receives only measurement signals without cookies and without the ad click id, used to count conversions from our ads in aggregate. After you accept, it measures whether visitors from our ads sign up or pay, and Google sets its own cookies.",
   },
   {
     name: "Meta Pixel",
@@ -199,7 +199,7 @@ export default function PrivacyPage() {
               <li>We keep what we need to run your account, check your site, write your articles and posts, and bill you.</li>
               <li>Stripe handles payments. We never see your card number.</li>
               <li>
-                Third-party analytics tools and advertising cookies load only after you accept them in the cookie banner; before that, the Google Ads tag sends only signals without cookies. You can change your choice at any time in{" "}
+                Third-party analytics tools and advertising cookies load only after you accept them in the cookie banner; before that, the Google Ads tag sends only signals without cookies, except in the United States, Canada outside Quebec and Australia, where it uses cookies unless you opt out with Do not sell or share my info at the bottom of any page. You can change your choice at any time in{" "}
                 <CookieSettings />.
               </li>
               <li>We do not sell your personal data.</li>
@@ -322,6 +322,13 @@ export default function PrivacyPage() {
               Vercel Analytics and the Meta Pixel load only after you accept; if you decline, they do not run. The Google Ads tag is on every page, but until you
               accept, and if you decline, it works without cookies: Google receives only measurement signals without cookies and without the ad
               click id, used to count conversions from our ads in aggregate.
+            </p>
+            <p>
+              Where advertising cookies start without a click. In the United States, Canada outside Quebec and Australia, the Google Ads tag
+              uses cookies from your first visit, so we can tell which of our ads bring sign-ups and payments. Everywhere else, including the UK,
+              the EU and EEA, Switzerland and Quebec, it uses no cookies until you accept. Wherever you are, you can turn this off with Do not
+              sell or share my info at the bottom of any page, or with Decline in Cookie settings. We remember that choice on later visits, and
+              we treat a Global Privacy Control signal from your browser as the same choice.
             </p>
             <p>
               You can change your choice at any time: open <CookieSettings />.

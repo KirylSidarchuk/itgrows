@@ -8,6 +8,8 @@ const en = {
   tagline: "We get businesses named by ChatGPT, Claude, Gemini and Perplexity, and recount every two weeks.",
   foundedBy: "Founded by",
   founderName: "Kiryl Sidarchuk",
+  doNotSell: "Do not sell or share my info",
+  doNotSellDone: "You opted out of sharing for ads",
   titles: {
     geo: "AI visibility",
     tools: "Tools",
@@ -38,6 +40,8 @@ export default defineMessages(en, {
     tagline: "Wir sorgen dafür, dass ChatGPT, Claude, Gemini und Perplexity Unternehmen nennen, und zählen alle zwei Wochen nach.",
     foundedBy: "Gegründet von",
     founderName: "Kiryl Sidarchuk",
+    doNotSell: "Meine Daten nicht verkaufen oder teilen",
+    doNotSellDone: "Widerspruch gespeichert",
     titles: {
       geo: "KI-Sichtbarkeit",
       tools: "Tools",
@@ -66,6 +70,8 @@ export default defineMessages(en, {
     tagline: "Nous faisons mentionner les entreprises par ChatGPT, Claude, Gemini et Perplexity, et refaisons le décompte toutes les deux semaines.",
     foundedBy: "Fondé par",
     founderName: "Kiryl Sidarchuk",
+    doNotSell: "Ne pas vendre ni partager mes données",
+    doNotSellDone: "Opposition enregistrée",
     titles: {
       geo: "Visibilité IA",
       tools: "Outils",
@@ -94,6 +100,8 @@ export default defineMessages(en, {
     tagline: "Conseguimos que ChatGPT, Claude, Gemini y Perplexity mencionen a las empresas, y volvemos a contar cada dos semanas.",
     foundedBy: "Fundado por",
     founderName: "Kiryl Sidarchuk",
+    doNotSell: "No vender ni compartir mi información",
+    doNotSellDone: "Exclusión guardada",
     titles: {
       geo: "Visibilidad en IA",
       tools: "Herramientas",
@@ -122,6 +130,8 @@ export default defineMessages(en, {
     tagline: "Мы добиваемся, чтобы бизнес называли ChatGPT, Claude, Gemini и Perplexity, и пересчитываем раз в две недели.",
     foundedBy: "Основатель",
     founderName: "Кирилл Сидарчук",
+    doNotSell: "Не продавать и не передавать мои данные",
+    doNotSellDone: "Отказ сохранён",
     titles: {
       geo: "Видимость в ИИ",
       tools: "Инструменты",

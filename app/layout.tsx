@@ -67,6 +67,11 @@ export const metadata: Metadata = {
 // pings with the ad click id redacted (ads_data_redaction) and models the conversions; url_passthrough
 // carries the click id in the link instead of a cookie. "Accept" (now or earlier) switches consent to
 // "granted". gtag() exists from the first line, so conversion calls never throw.
+// By region (decision №80, Kiryl 09.12.2026): before a choice, consent starts "granted" in the US, Canada
+// and Australia (Google's IP region), "denied" in Quebec (CA-QC, the more specific region wins) and
+// everywhere else, the UK, EU, EEA and Switzerland included. A stored choice ("accepted"/"declined",
+// the banner or the footer's "Do not sell or share my info") and a Global Privacy Control signal (denied)
+// come before the region.
 // Contentsquare, Clarity, Vercel Analytics, the itg_gclid cookie and the itg_anon id are not here:
 // components/consent/** still loads or stores them only after "Accept".
 const GOOGLE_TAG_INIT = `
@@ -79,9 +84,18 @@ const GOOGLE_TAG_INIT = `
     var v = on ? 'granted' : 'denied';
     return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
   }
-  var choice = null;
+  var choice = null, gpc = false;
   try { choice = localStorage.getItem('cookie_consent'); } catch (e) {}
-  gtag('consent', 'default', consent(choice === 'accepted'));
+  try { gpc = navigator.globalPrivacyControl === true; } catch (e) {}
+  if (choice === 'accepted') gtag('consent', 'default', consent(true));
+  else if (choice === 'declined' || gpc) gtag('consent', 'default', consent(false));
+  else {
+    var g = consent(true); g.region = ['US', 'CA', 'AU'];
+    var q = consent(false); q.region = ['CA-QC'];
+    gtag('consent', 'default', g);
+    gtag('consent', 'default', q);
+    gtag('consent', 'default', consent(false));
+  }
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true);
   gtag('js', new Date());

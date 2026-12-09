@@ -6,6 +6,7 @@ import { localePath } from "@/lib/i18n/paths"
 import { rich } from "@/lib/i18n/rich"
 import { getLocale } from "@/lib/i18n/server"
 import CompanyLine from "@/components/CompanyLine"
+import DoNotSellLink from "@/components/consent/DoNotSellLink"
 
 // The footer of the public pages ("/"; /business redirects there). Short on purpose: what ItGrows is
 // in one line, then the way around the site. The long description lives on /about.
@@ -97,6 +98,9 @@ export default async function SiteFooter() {
             </a>
           </p>
           <CompanyLine className="mt-1.5" linkClassName="hover:text-white" />
+          <p className="mt-1.5">
+            <DoNotSellLink label={m.doNotSell} done={m.doNotSellDone} className="hover:text-white underline-offset-2 hover:underline" />
+          </p>
           {/* The growth guarantee's footnote, the last line of the page: the "*" of its line above (hero,
               plan card, FAQ, #apply) points here. */}
           <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
