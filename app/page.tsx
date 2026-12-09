@@ -4,6 +4,7 @@ import AuditForm from "./business/AuditForm"
 import ContactForm from "./business/ContactForm"
 import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
+import ClaimHelp from "./_home/ClaimHelp"
 import HashForward from "./_home/HashForward"
 import PaidBanner from "./_home/PaidBanner"
 import ScrollReveal from "./_home/ScrollReveal"
@@ -224,6 +225,8 @@ export default async function Home() {
               <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-600">{g.label}</p>
               <p className="mt-1 text-lg sm:text-2xl font-extrabold leading-snug">{g.line}</p>
             </div>
+            {/* An ad visitor with a "claim my business" keyword gets the how-to first (app/_home/ClaimHelp.tsx). */}
+            {locale === "en" && <ClaimHelp variant="block" />}
             <AuditForm />
             {/* The founder's calendar (Kiryl 29.11: calls with everyone), the second way in, right under the check. */}
             <p className="mt-5 text-sm sm:text-base">
@@ -234,13 +237,7 @@ export default async function Home() {
             {/* 06.12.2026 (itgrows-sprint, Google Ads review): OpenAI opened Business Hub on 10 Nov 2026, and owners now search
                 "claim my business on chatgpt". Its own help page says a claimed profile does not change visibility in ChatGPT:
                 one line for them, English only (the ads run in English). Source linked, no other claim. */}
-            {locale === "en" && (
-              <p className="max-w-2xl mx-auto mt-5 text-sm sm:text-base text-slate-700">
-                Claimed your business in ChatGPT&apos;s Business Hub? Good start, but{" "}
-                <a href="https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt" target="_blank" rel="noopener" className="underline hover:text-[#1b1916]">OpenAI says</a>{" "}
-                a claimed profile doesn&apos;t change how visible you are in ChatGPT. The check shows whether it names you today.
-              </p>
-            )}
+            {locale === "en" && <ClaimHelp variant="line" />}
           </div>
         </section>
 

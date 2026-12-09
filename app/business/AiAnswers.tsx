@@ -608,6 +608,18 @@ function Result({
               <>
                 <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
                 <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+                {/* 09.12.2026 site storm (agent-strategy, 5_verdict.md): 10 of 10 ad visitors who ran the check saw the
+                    result, 1 left an email, nobody booked. When AI names someone else, the first button is a person
+                    (the founder's calendar), the report by email comes second. Click logged as geo_cta_click "call-result". */}
+                {!all && (
+                  <>
+                    <a href={callUrl("result-first")} target="_blank" rel="noopener" onClick={() => onTrack?.("call-result")} className={CTA_BUTTON}>
+                      {m.callFirst(top ?? "")}
+                    </a>
+                    <p className="text-xs text-slate-600 mt-2 text-center">{m.callFirstSub}</p>
+                    <p className="text-sm font-semibold text-slate-700 mt-4">{m.reportSecond}</p>
+                  </>
+                )}
                 <ReportEmailForm
                   domain={domain}
                   signupHref={signupHref}
@@ -622,9 +634,11 @@ function Result({
                 <GuestRewardNote where="gate" onTint className="mt-3" />
                 {/* 06.12.2026 funnel review: nobody has bought without talking first, and the result is the warmest
                     moment, so a person is one tap away here too (Calendly, source "result"). */}
-                <a href={callUrl("result")} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
-                  {m.callPerson}
-                </a>
+                {all && (
+                  <a href={callUrl("result")} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:underline">
+                    {m.callPerson}
+                  </a>
+                )}
               </>
             )}
           </div>
