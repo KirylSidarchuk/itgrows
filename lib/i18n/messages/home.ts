@@ -29,10 +29,10 @@ type FaqVars = {
 type Faq = { q: string; a: string }[]
 
 const en = {
-  metaTitle: "Does AI recommend you or your competitors? | ItGrows",
+  metaTitle: "Does AI recommend your business or your competitors? | ItGrows",
   metaDescription:
     "See in 30 seconds whether ChatGPT and Perplexity name you or your competitors. We get you named in ChatGPT, Claude, Gemini and Perplexity answers.",
-  ogTitle: "Does AI recommend you or your competitors?",
+  ogTitle: "Does AI recommend your business or your competitors?",
   ogDescription: "See in 30 seconds whether ChatGPT and Perplexity name you or your competitors. Then we get you named.",
 
   // Structured data (JSON-LD)
@@ -194,10 +194,10 @@ const en = {
 
 export default defineMessages(en, {
   de: {
-    metaTitle: "Empfiehlt KI Sie oder Ihre Wettbewerber? | ItGrows",
+    metaTitle: "Empfiehlt KI Ihr Unternehmen oder Ihre Wettbewerber? | ItGrows",
     metaDescription:
       "Sehen Sie in 30 Sekunden, ob ChatGPT und Perplexity Sie oder Ihre Wettbewerber nennen. Wir bringen Sie in die Antworten von ChatGPT, Claude, Gemini und Perplexity.",
-    ogTitle: "Empfiehlt KI Sie oder Ihre Wettbewerber?",
+    ogTitle: "Empfiehlt KI Ihr Unternehmen oder Ihre Wettbewerber?",
     ogDescription: "Sehen Sie in 30 Sekunden, ob ChatGPT und Perplexity Sie oder Ihre Wettbewerber nennen. Dann bringen wir Sie in die Antworten.",
 
     orgDescription:
@@ -349,10 +349,10 @@ export default defineMessages(en, {
   },
 
   fr: {
-    metaTitle: "L’IA vous recommande-t-elle, ou vos concurrents ? | ItGrows",
+    metaTitle: "L’IA recommande-t-elle votre entreprise, ou vos concurrents ? | ItGrows",
     metaDescription:
       "Voyez en 30 secondes si ChatGPT et Perplexity citent votre entreprise ou vos concurrents. Nous vous faisons citer par ChatGPT, Claude, Gemini et Perplexity.",
-    ogTitle: "L’IA vous recommande-t-elle, ou vos concurrents ?",
+    ogTitle: "L’IA recommande-t-elle votre entreprise, ou vos concurrents ?",
     ogDescription: "Voyez en 30 secondes si ChatGPT et Perplexity citent votre entreprise ou vos concurrents. Ensuite, nous vous faisons citer.",
 
     orgDescription:
@@ -504,10 +504,10 @@ export default defineMessages(en, {
   },
 
   es: {
-    metaTitle: "¿La IA le recomienda a usted o a su competencia? | ItGrows",
+    metaTitle: "¿La IA recomienda su empresa o a su competencia? | ItGrows",
     metaDescription:
       "Vea en 30 segundos si ChatGPT y Perplexity le nombran a usted o a su competencia. Hacemos que ChatGPT, Claude, Gemini y Perplexity le nombren.",
-    ogTitle: "¿La IA le recomienda a usted o a su competencia?",
+    ogTitle: "¿La IA recomienda su empresa o a su competencia?",
     ogDescription: "Vea en 30 segundos si ChatGPT y Perplexity le nombran a usted o a su competencia. Después hacemos que le nombren.",
 
     orgDescription:
@@ -659,10 +659,10 @@ export default defineMessages(en, {
   },
 
   ru: {
-    metaTitle: "ИИ советует вас или ваших конкурентов? | ItGrows",
+    metaTitle: "ИИ советует ваш бизнес или конкурентов? | ItGrows",
     metaDescription:
       "За 30 секунд узнайте, кого называют ChatGPT и Perplexity, вас или конкурентов. Мы выводим ваш бизнес в ответы ChatGPT, Claude, Gemini и Perplexity.",
-    ogTitle: "ИИ советует вас или ваших конкурентов?",
+    ogTitle: "ИИ советует ваш бизнес или конкурентов?",
     ogDescription: "За 30 секунд узнайте, кого называют ChatGPT и Perplexity, вас или конкурентов. А дальше мы выведем вас в ответы.",
 
     orgDescription:
