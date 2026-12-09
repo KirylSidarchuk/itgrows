@@ -6,6 +6,8 @@ import { defineMessages } from "../messages"
 
 const en = {
   tagline: "We get businesses named by ChatGPT, Claude, Gemini and Perplexity, and recount every two weeks.",
+  foundedBy: "Founded by",
+  founderName: "Kiryl Sidarchuk",
   titles: {
     geo: "AI visibility",
     tools: "Tools",
@@ -34,6 +36,8 @@ const en = {
 export default defineMessages(en, {
   de: {
     tagline: "Wir sorgen dafür, dass ChatGPT, Claude, Gemini und Perplexity Unternehmen nennen, und zählen alle zwei Wochen nach.",
+    foundedBy: "Gegründet von",
+    founderName: "Kiryl Sidarchuk",
     titles: {
       geo: "KI-Sichtbarkeit",
       tools: "Tools",
@@ -60,6 +64,8 @@ export default defineMessages(en, {
   },
   fr: {
     tagline: "Nous faisons mentionner les entreprises par ChatGPT, Claude, Gemini et Perplexity, et refaisons le décompte toutes les deux semaines.",
+    foundedBy: "Fondé par",
+    founderName: "Kiryl Sidarchuk",
     titles: {
       geo: "Visibilité IA",
       tools: "Outils",
@@ -86,6 +92,8 @@ export default defineMessages(en, {
   },
   es: {
     tagline: "Conseguimos que ChatGPT, Claude, Gemini y Perplexity mencionen a las empresas, y volvemos a contar cada dos semanas.",
+    foundedBy: "Fundado por",
+    founderName: "Kiryl Sidarchuk",
     titles: {
       geo: "Visibilidad en IA",
       tools: "Herramientas",
@@ -112,6 +120,8 @@ export default defineMessages(en, {
   },
   ru: {
     tagline: "Мы добиваемся, чтобы бизнес называли ChatGPT, Claude, Gemini и Perplexity, и пересчитываем раз в две недели.",
+    foundedBy: "Основатель",
+    founderName: "Кирилл Сидарчук",
     titles: {
       geo: "Видимость в ИИ",
       tools: "Инструменты",

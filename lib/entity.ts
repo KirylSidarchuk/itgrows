@@ -41,6 +41,8 @@ export const ORGANIZATION = {
   email: "kiryl@itgrows.ai",
   description: ENTITY_ONE_LINER,
   sameAs: [...ORGANIZATION_SAME_AS],
+  // 09.12.2026, Kiryl: the founder is named and linked to his own site, kiryls.com (same @id as there).
+  founder: { "@type": "Person", "@id": "https://kiryls.com/#kiryl", name: "Kiryl Sidarchuk", url: "https://kiryls.com/" },
   knowsAbout: [
     "Generative engine optimization",
     "AI visibility",

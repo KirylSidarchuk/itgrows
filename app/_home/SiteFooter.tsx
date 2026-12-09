@@ -90,7 +90,12 @@ export default async function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 pt-6 border-t border-white/10 text-xs text-slate-500">
-          <p>© 2026 ItGrows.ai</p>
+          <p>
+            © 2026 ItGrows.ai · {m.foundedBy}{" "}
+            <a href="https://kiryls.com/" className="hover:text-white underline-offset-2 hover:underline">
+              {m.founderName}
+            </a>
+          </p>
           <CompanyLine className="mt-1.5" linkClassName="hover:text-white" />
           {/* The growth guarantee's footnote, the last line of the page: the "*" of its line above (hero,
               plan card, FAQ, #apply) points here. */}
