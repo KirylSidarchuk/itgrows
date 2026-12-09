@@ -29,11 +29,11 @@ type FaqVars = {
 type Faq = { q: string; a: string }[]
 
 const en = {
-  metaTitle: "Get recommended by ChatGPT, not your competitors | ItGrows",
+  metaTitle: "Does AI recommend you or your competitors? | ItGrows",
   metaDescription:
-    "Your customers ask ChatGPT who to choose. ItGrows gets your business into the answers of ChatGPT, Claude, Gemini and Perplexity. Check in 30 seconds.",
-  ogTitle: "Your customers ask ChatGPT who to pick. Make it you.",
-  ogDescription: "See in 30 seconds who ChatGPT and Perplexity name instead of you. Then we get you into the answers.",
+    "See in 30 seconds whether ChatGPT and Perplexity name you or your competitors. We get you named in ChatGPT, Claude, Gemini and Perplexity answers.",
+  ogTitle: "Does AI recommend you or your competitors?",
+  ogDescription: "See in 30 seconds whether ChatGPT and Perplexity name you or your competitors. Then we get you named.",
 
   // Structured data (JSON-LD)
   orgDescription: ENTITY_ONE_LINER,
@@ -194,11 +194,11 @@ const en = {
 
 export default defineMessages(en, {
   de: {
-    metaTitle: "Von ChatGPT empfohlen werden, nicht Ihr Wettbewerber | ItGrows",
+    metaTitle: "Empfiehlt KI Sie oder Ihre Wettbewerber? | ItGrows",
     metaDescription:
-      "Ihre Kunden fragen ChatGPT, wen sie wählen sollen. ItGrows bringt Ihr Unternehmen in die Antworten von ChatGPT, Claude, Gemini und Perplexity. Check in 30 Sekunden.",
-    ogTitle: "Ihre Kunden fragen ChatGPT, wen sie wählen sollen. Sorgen Sie dafür, dass Sie es sind.",
-    ogDescription: "Sehen Sie in 30 Sekunden, wen ChatGPT und Perplexity statt Ihnen nennen. Dann bringen wir Sie in die Antworten.",
+      "Sehen Sie in 30 Sekunden, ob ChatGPT und Perplexity Sie oder Ihre Wettbewerber nennen. Wir bringen Sie in die Antworten von ChatGPT, Claude, Gemini und Perplexity.",
+    ogTitle: "Empfiehlt KI Sie oder Ihre Wettbewerber?",
+    ogDescription: "Sehen Sie in 30 Sekunden, ob ChatGPT und Perplexity Sie oder Ihre Wettbewerber nennen. Dann bringen wir Sie in die Antworten.",
 
     orgDescription:
       "ItGrows ist ein Dienst für KI-Sichtbarkeit (Generative Engine Optimization, GEO), der dafür sorgt, dass Unternehmen genannt werden, wenn ihre Kunden ChatGPT, Claude, Gemini und Perplexity fragen: Er veröffentlicht Antwortseiten auf der eigenen Website des Unternehmens, macht die Website für KI-Crawler und Suchindizes lesbar und stellt die Fragen der Kunden alle zwei Wochen erneut allen vier Assistenten.",
@@ -349,11 +349,11 @@ export default defineMessages(en, {
   },
 
   fr: {
-    metaTitle: "Recommandé par ChatGPT, pas vos concurrents | ItGrows",
+    metaTitle: "L’IA vous recommande-t-elle, ou vos concurrents ? | ItGrows",
     metaDescription:
-      "Vos clients demandent à ChatGPT qui choisir. ItGrows fait entrer votre entreprise dans les réponses de ChatGPT, Claude, Gemini et Perplexity. Test en 30 s.",
-    ogTitle: "Vos clients demandent à ChatGPT qui choisir. Faites que ce soit vous.",
-    ogDescription: "Voyez en 30 secondes qui ChatGPT et Perplexity mentionnent à votre place. Ensuite, nous vous faisons entrer dans les réponses.",
+      "Voyez en 30 secondes si ChatGPT et Perplexity citent votre entreprise ou vos concurrents. Nous vous faisons citer par ChatGPT, Claude, Gemini et Perplexity.",
+    ogTitle: "L’IA vous recommande-t-elle, ou vos concurrents ?",
+    ogDescription: "Voyez en 30 secondes si ChatGPT et Perplexity citent votre entreprise ou vos concurrents. Ensuite, nous vous faisons citer.",
 
     orgDescription:
       "ItGrows est un service de visibilité dans l’IA (generative engine optimization, GEO) qui fait mentionner les entreprises quand leurs clients interrogent ChatGPT, Claude, Gemini et Perplexity : il publie des pages de réponse sur le propre site de l’entreprise, rend le site lisible pour les robots d’IA et les index de recherche, et repose les questions des clients aux quatre assistants toutes les deux semaines.",
@@ -504,11 +504,11 @@ export default defineMessages(en, {
   },
 
   es: {
-    metaTitle: "Que ChatGPT le recomiende a usted, no a su competencia | ItGrows",
+    metaTitle: "¿La IA le recomienda a usted o a su competencia? | ItGrows",
     metaDescription:
-      "Sus clientes preguntan a ChatGPT a quién elegir. ItGrows mete su empresa en las respuestas de ChatGPT, Claude, Gemini y Perplexity. Comprobación en 30 s.",
-    ogTitle: "Sus clientes preguntan a ChatGPT a quién elegir. Que la respuesta sea usted.",
-    ogDescription: "Vea en 30 segundos a quién mencionan ChatGPT y Perplexity en lugar de usted. Después le metemos en las respuestas.",
+      "Vea en 30 segundos si ChatGPT y Perplexity le nombran a usted o a su competencia. Hacemos que ChatGPT, Claude, Gemini y Perplexity le nombren.",
+    ogTitle: "¿La IA le recomienda a usted o a su competencia?",
+    ogDescription: "Vea en 30 segundos si ChatGPT y Perplexity le nombran a usted o a su competencia. Después hacemos que le nombren.",
 
     orgDescription:
       "ItGrows es un servicio de visibilidad en IA (generative engine optimization, GEO) que consigue que mencionen a las empresas cuando sus clientes preguntan a ChatGPT, Claude, Gemini y Perplexity: publica páginas de respuesta en el propio sitio web de la empresa, hace que el sitio sea legible para los rastreadores de IA y los índices de búsqueda, y vuelve a plantear las preguntas de los clientes a los cuatro asistentes cada dos semanas.",
@@ -659,11 +659,11 @@ export default defineMessages(en, {
   },
 
   ru: {
-    metaTitle: "Пусть ChatGPT рекомендует вас, а не конкурентов | ItGrows",
+    metaTitle: "ИИ советует вас или ваших конкурентов? | ItGrows",
     metaDescription:
-      "Ваши клиенты спрашивают ChatGPT, кого выбрать. ItGrows выводит ваш бизнес в ответы ChatGPT, Claude, Gemini и Perplexity. Проверка за 30 секунд.",
-    ogTitle: "Ваши клиенты спрашивают ChatGPT, кого выбрать. Пусть это будете вы.",
-    ogDescription: "За 30 секунд узнайте, кого ChatGPT и Perplexity называют вместо вас. А дальше мы выведем вас в ответы.",
+      "За 30 секунд узнайте, кого называют ChatGPT и Perplexity, вас или конкурентов. Мы выводим ваш бизнес в ответы ChatGPT, Claude, Gemini и Perplexity.",
+    ogTitle: "ИИ советует вас или ваших конкурентов?",
+    ogDescription: "За 30 секунд узнайте, кого называют ChatGPT и Perplexity, вас или конкурентов. А дальше мы выведем вас в ответы.",
 
     orgDescription:
       "ItGrows — сервис видимости в ИИ (generative engine optimization, GEO), который добивается, чтобы бизнес называли, когда его клиенты спрашивают ChatGPT, Claude, Gemini и Perplexity: публикует страницы-ответы на собственном сайте компании, делает сайт доступным для ИИ-краулеров и поисковых индексов и раз в две недели заново задаёт вопросы клиентов всем четырём ассистентам.",
