@@ -23,6 +23,12 @@ const en = {
   freightCap: "business customers from ChatGPT in a month",
   casesNote: "Google Search Console and AI answer tests.",
   howMeasure: "How we measure →",
+  chartTitle: "12 weeks, without us and with us",
+  chartWithout: "Without us",
+  chartWith: "With us",
+  chartWeek: (n: number) => `W${n}`,
+  chartSource: "Google AI impressions per week, Google Search Console, 1 September to 23 November 2026. First article on 29 October. The dotted line is the trend without us.",
+  chartAria: (list: string) => `Google AI impressions per week over 12 weeks: ${list}. Weeks 1 to 8 without us, weeks 9 to 12 with us.`,
   // Block 4, how we work
   stepsH2: "We do the work",
   steps: [
@@ -72,6 +78,8 @@ const en = {
   fixesTitle: (domain: string) => `3 fixes for ${domain}`,
   emailThem: "Email them to me",
   fromKiryl: "From Kiryl, our founder.",
+  callLead: "Prefer to talk it through?",
+  callLink: "Book 30 minutes with Kiryl →",
   agree: "By continuing you agree to our <link>Terms</link> and <link2>Privacy</link2>.",
 }
 
@@ -91,6 +99,12 @@ export default defineMessages(en, {
     freightCap: "Geschäftskunden über ChatGPT in einem Monat",
     casesNote: "Google Search Console und Tests mit KI-Antworten.",
     howMeasure: "So messen wir (auf Englisch) →",
+    chartTitle: "12 Wochen, ohne uns und mit uns",
+    chartWithout: "Ohne uns",
+    chartWith: "Mit uns",
+    chartWeek: (n: number) => `W${n}`,
+    chartSource: "Einblendungen in Googles KI-Antworten pro Woche, Google Search Console, 1. September bis 23. November 2026. Erster Artikel am 29. Oktober. Die gepunktete Linie zeigt den Verlauf ohne uns.",
+    chartAria: (list: string) => `Einblendungen in Googles KI-Antworten pro Woche über 12 Wochen: ${list}. Wochen 1 bis 8 ohne uns, Wochen 9 bis 12 mit uns.`,
     stepsH2: "Wir erledigen die Arbeit",
     steps: [
       { t: "Finden", d: "Die Fragen Ihrer Kunden stellen und sehen, wen KI nennt." },
@@ -135,6 +149,8 @@ export default defineMessages(en, {
     fixesTitle: (domain: string) => `3 Korrekturen für ${domain}`,
     emailThem: "Per E-Mail senden",
     fromKiryl: "Von Kiryl, unserem Gründer (auf Englisch).",
+    callLead: "Lieber kurz sprechen?",
+    callLink: "30 Minuten mit Kiryl buchen →",
     agree: "Mit dem Absenden stimmen Sie unseren <link>Nutzungsbedingungen</link> und der <link2>Datenschutzerklärung</link2> zu.",
   },
   fr: {
@@ -152,6 +168,12 @@ export default defineMessages(en, {
     freightCap: "clients professionnels via ChatGPT en un mois",
     casesNote: "Google Search Console et tests de réponses d’IA.",
     howMeasure: "Notre méthode (en anglais) →",
+    chartTitle: "12 semaines, sans nous et avec nous",
+    chartWithout: "Sans nous",
+    chartWith: "Avec nous",
+    chartWeek: (n: number) => `S${n}`,
+    chartSource: "Affichages dans les réponses IA de Google par semaine, Google Search Console, du 1er septembre au 23 novembre 2026. Premier article le 29 octobre. La ligne pointillée montre la tendance sans nous.",
+    chartAria: (list: string) => `Affichages dans les réponses IA de Google par semaine sur 12 semaines: ${list}. Semaines 1 à 8 sans nous, semaines 9 à 12 avec nous.`,
     stepsH2: "Nous faisons le travail",
     steps: [
       { t: "Trouver", d: "Poser les questions de vos clients et voir qui l’IA cite." },
@@ -196,6 +218,8 @@ export default defineMessages(en, {
     fixesTitle: (domain: string) => `3 corrections pour ${domain}`,
     emailThem: "Me les envoyer par e-mail",
     fromKiryl: "De Kiryl, notre fondateur (en anglais).",
+    callLead: "Vous préférez en parler ?",
+    callLink: "Réserver 30 minutes avec Kiryl →",
     agree: "En continuant, vous acceptez nos <link>conditions d’utilisation</link> et notre <link2>politique de confidentialité</link2>.",
   },
   es: {
@@ -213,6 +237,12 @@ export default defineMessages(en, {
     freightCap: "clientes empresariales desde ChatGPT en un mes",
     casesNote: "Google Search Console y pruebas de respuestas de IA.",
     howMeasure: "Cómo medimos (en inglés) →",
+    chartTitle: "12 semanas, sin nosotros y con nosotros",
+    chartWithout: "Sin nosotros",
+    chartWith: "Con nosotros",
+    chartWeek: (n: number) => `S${n}`,
+    chartSource: "Impresiones en las respuestas de IA de Google por semana, Google Search Console, del 1 de septiembre al 23 de noviembre de 2026. Primer artículo el 29 de octubre. La línea punteada muestra la tendencia sin nosotros.",
+    chartAria: (list: string) => `Impresiones en las respuestas de IA de Google por semana durante 12 semanas: ${list}. Semanas 1 a 8 sin nosotros, semanas 9 a 12 con nosotros.`,
     stepsH2: "Nosotros hacemos el trabajo",
     steps: [
       { t: "Encontrar", d: "Hacer las preguntas de sus clientes y ver a quién nombra la IA." },
@@ -257,6 +287,8 @@ export default defineMessages(en, {
     fixesTitle: (domain: string) => `3 correcciones para ${domain}`,
     emailThem: "Enviármelas por email",
     fromKiryl: "De Kiryl, nuestro fundador (en inglés).",
+    callLead: "¿Prefiere hablarlo?",
+    callLink: "Reserve 30 minutos con Kiryl →",
     agree: "Al continuar, acepta nuestros <link>Términos</link> y nuestra <link2>Privacidad</link2>.",
   },
   ru: {
@@ -274,6 +306,12 @@ export default defineMessages(en, {
     freightCap: "бизнес-клиента из ChatGPT за месяц",
     casesNote: "Google Search Console и тесты ответов ИИ.",
     howMeasure: "Как мы считаем (на английском) →",
+    chartTitle: "12 недель без нас и с нами",
+    chartWithout: "Без нас",
+    chartWith: "С нами",
+    chartWeek: (n: number) => `Н${n}`,
+    chartSource: "Показы в ИИ-ответах Google по неделям, Google Search Console, с 1 сентября по 23 ноября 2026. Первая статья 29 октября. Пунктир показывает, как шло бы без нас.",
+    chartAria: (list: string) => `Показы в ИИ-ответах Google по неделям за 12 недель: ${list}. Недели с 1 по 8 без нас, с 9 по 12 с нами.`,
     stepsH2: "Работу делаем мы",
     steps: [
       { t: "Найти", d: "Задаём вопросы ваших клиентов и смотрим, кого называет ИИ." },
@@ -318,6 +356,8 @@ export default defineMessages(en, {
     fixesTitle: (domain: string) => `3 исправления для ${domain}`,
     emailThem: "Прислать на почту",
     fromKiryl: "От Кирилла, основателя (на английском).",
+    callLead: "Удобнее обсудить голосом?",
+    callLink: "Записаться на 30 минут к Кириллу →",
     agree: "Продолжая, вы принимаете <link>Условия</link> и <link2>Политику конфиденциальности</link2>.",
   },
 })
