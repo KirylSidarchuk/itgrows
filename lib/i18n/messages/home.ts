@@ -62,6 +62,8 @@ const en = {
   // Hero: <g> is the gradient part. The guarantee under it is growthGuarantee.ts.
   // A/B by motive (Kiryl 29.11 «Го, A/B», METHOD 5а п.8): version A 29.11–12.12, then B «ChatGPT is already recommending businesses like yours. See if it names you, or your competitor.»; was «Get named by <g>ChatGPT, Claude, Gemini and Perplexity.</g> Not your competitors.»
   h1: "Your customers ask ChatGPT who to choose. Make sure it doesn't send them to <g>your competitor.</g>",
+  heroPlain: (month: string) =>
+    `We get your business named when customers ask ChatGPT, Claude, Gemini and Perplexity: answer articles on your own site, technical fixes, and profiles on the sites AI quotes. ${month} a month. Real client results right below.`,
 
   // The LinkedIn/X product, one line
   founder: (from: string) =>
@@ -195,6 +197,8 @@ export default defineMessages(en, {
     checkMySite: "Website prüfen",
 
     h1: "Lassen Sie sich von <g>ChatGPT, Claude, Gemini und Perplexity</g> nennen. Nicht Ihre Wettbewerber.",
+    heroPlain: (month: string) =>
+      `Wir sorgen dafür, dass ChatGPT, Claude, Gemini und Perplexity Ihr Unternehmen nennen: Antwortartikel auf Ihrer eigenen Website, technische Korrekturen und Profile auf den Seiten, die KI zitiert. ${month} pro Monat. Echte Kundenergebnisse direkt darunter.`,
 
     founder: (from) =>
       `<b>Gründer oder Experte?</b> ItGrows entwirft auch Ihre LinkedIn- und X-Posts in Ihrer eigenen Stimme — ab ${from}/Monat, 14 Tage zum Testen.`,
@@ -321,6 +325,8 @@ export default defineMessages(en, {
     checkMySite: "Vérifier mon site",
 
     h1: "Faites-vous recommander par <g>ChatGPT, Claude, Gemini et Perplexity.</g> Pas vos concurrents.",
+    heroPlain: (month: string) =>
+      `Nous faisons citer votre entreprise quand vos clients interrogent ChatGPT, Claude, Gemini et Perplexity : articles de réponse sur votre propre site, corrections techniques et profils sur les sites que l’IA cite. ${month} par mois. Résultats clients réels juste en dessous.`,
 
     founder: (from) =>
       `<b>Fondateur ou expert ?</b> ItGrows rédige aussi vos posts LinkedIn et X dans votre style — à partir de ${from}/mois, 14 jours d’essai.`,
@@ -447,6 +453,8 @@ export default defineMessages(en, {
     checkMySite: "Comprobar mi sitio",
 
     h1: "Que <g>ChatGPT, Claude, Gemini y Perplexity</g> le mencionen a usted. No a su competencia.",
+    heroPlain: (month: string) =>
+      `Hacemos que ChatGPT, Claude, Gemini y Perplexity nombren su negocio cuando sus clientes preguntan: artículos de respuesta en su propia web, correcciones técnicas y perfiles en los sitios que cita la IA. ${month} al mes. Resultados reales de clientes justo debajo.`,
 
     founder: (from) =>
       `<b>¿Fundador o experto?</b> ItGrows también redacta sus publicaciones de LinkedIn y X con su propia voz — desde ${from}/mes, 14 días de prueba.`,
@@ -573,6 +581,8 @@ export default defineMessages(en, {
     checkMySite: "Проверить сайт",
 
     h1: "Пусть <g>ChatGPT, Claude, Gemini и Perplexity</g> называют вас. А не ваших конкурентов.",
+    heroPlain: (month: string) =>
+      `Делаем так, чтобы ChatGPT, Claude, Gemini и Perplexity называли ваш бизнес, когда спрашивают ваши клиенты: статьи-ответы на вашем сайте, технические исправления и профили на сайтах, которые цитирует ИИ. ${month} в месяц. Реальные результаты клиентов прямо ниже.`,
 
     founder: (from) =>
       `<b>Основатель или эксперт?</b> ItGrows также пишет черновики ваших постов в LinkedIn и X вашим собственным голосом — от ${from}/мес., 14 дней пробного периода.`,

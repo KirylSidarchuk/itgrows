@@ -511,6 +511,10 @@ function Result({
   const top = headlineName(s.namedInstead)
   const moreNamed = s.namedInsteadMore ?? 0
   const loginHref = localePath(locale, `/login?callbackUrl=${encodeURIComponent(`/business/dashboard/visibility?site=${domain}`)}`)
+  // 09.12.2026 site storm (Kiryl «отчёт можно улучшить», decision №81; itgrows-sprint data: people leave the bare count
+  // within a second, they stay on competitors' names and the plan): when AI names others and never this site, the
+  // result opens with who it recommends instead, the count comes after, and the offer card says why and what 30 days change.
+  const namesFirst = zero && !noNames && !!top && s.namedInstead.length > 0
   const offerTitle = zero ? (top ? m.ctaZeroTitle(top) : m.ctaZeroTitleNoName) : all ? m.ctaTitle(ready) : m.ctaSomeTitle(withNames - s.named)
   const toForm = (where: string) => (e: React.MouseEvent) => {
     e.preventDefault()
@@ -523,10 +527,34 @@ function Result({
   return (
     <div>
       <div className="px-5 sm:px-6 pt-5 pb-4">
-        <h3 data-attention="result-count" className="flex items-baseline gap-2 flex-wrap">
-          <span className="text-[40px] leading-none font-extrabold tracking-tight tabular-nums">{s.named}</span>
-          <span className="text-xl font-bold text-slate-500">{noNames ? m.ofAnswersNamed(s.named, s.of) : m.ofNamingAnswers(s.named, withNames)}</span>
-        </h3>
+        {namesFirst ? (
+          <div data-attention="result-names-first">
+            <h3 className="text-2xl sm:text-[28px] font-extrabold leading-tight tracking-tight break-words">
+              {m.namesFirst(namers.length > 1, names(namers.length ? namers : answered), top!)}
+            </h3>
+            <ul className="mt-3 space-y-1.5">
+              {s.namedInstead.slice(0, 3).map((r) => (
+                <li key={r.name} className="text-base">
+                  <span className="font-bold">{r.name}</span>
+                  <span className="text-slate-500">{m.inAnswers(r.count)}</span>
+                </li>
+              ))}
+              {(moreNamed > 0 || s.namedInstead.length > 3) && (
+                <li className="text-sm font-semibold text-violet-700">
+                  <a {...toOffer("more-named")} className="hover:underline">
+                    {m.moreNamed(moreNamed + Math.max(0, s.namedInstead.length - 3), all)}
+                  </a>
+                </li>
+              )}
+            </ul>
+            <p className="mt-3 text-base font-bold text-red-700">{m.namesFirstYou(withNames)}</p>
+          </div>
+        ) : (
+          <h3 data-attention="result-count" className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-[40px] leading-none font-extrabold tracking-tight tabular-nums">{s.named}</span>
+            <span className="text-xl font-bold text-slate-500">{noNames ? m.ofAnswersNamed(s.named, s.of) : m.ofNamingAnswers(s.named, withNames)}</span>
+          </h3>
+        )}
         {silent.length > 0 && (
           <p className="text-xs text-slate-500 mt-1">
             {m.silentNote(silent.length > 1, silent.map((e) => LABEL[e]).join(", "))}
@@ -563,7 +591,7 @@ function Result({
         </div>
         {s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
 
-        {s.namedInstead.length > 0 && (
+        {!namesFirst && s.namedInstead.length > 0 && (
           <div data-attention="result-names" className="mt-4">
             <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1.5">
               {zero ? m.namedInsteadTitle : m.othersNamed}
@@ -607,7 +635,18 @@ function Result({
             ) : (
               <>
                 <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
-                <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+                {namesFirst ? (
+                  <>
+                    <ol className="mt-2 space-y-1.5 text-sm text-slate-700 leading-relaxed list-decimal pl-5">
+                      {m.whyReasons(top!, s.linked, s.of).map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ol>
+                    <p className="text-sm text-[#1b1916] font-semibold mt-3 leading-relaxed">{m.goal30}</p>
+                  </>
+                ) : (
+                  <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+                )}
                 {/* 09.12.2026 site storm (agent-strategy, 5_verdict.md): 10 of 10 ad visitors who ran the check saw the
                     result, 1 left an email, nobody booked. When AI names someone else, the first button is a person
                     (the founder's calendar), the report by email comes second. Click logged as geo_cta_click "call-result". */}
