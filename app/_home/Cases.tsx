@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
-import type { Locale } from "@/lib/i18n/config"
+import { INTL_LOCALE, type Locale } from "@/lib/i18n/config"
 import { t } from "@/lib/i18n/messages"
 import { formatNumber } from "@/lib/i18n/format"
 import homeV2 from "@/lib/i18n/messages/homeV2"
@@ -18,70 +18,94 @@ const D = {
   freight: { customers: 2 },
 } as const
 
-// The practice's Google AI-answer impressions per week (Search Console, weeks Monday to Sunday, 1 Sep to
-// 23 Nov 2026), read off the weekly chart of the same report; the last week is its labelled 2,149. The first
-// article went out on 29 October, in week 9. Small weeks are rounded to the nearest 10.
-const WEEKS = [30, 10, 10, 30, 30, 40, 40, 30, 40, 330, 840, 2149] as const
-const FIRST_WITH_US = 8 // index of the week of the first article
-const FLAT = 30 // the eight weeks before us, their typical week
+// The practice's Google AI-answer impressions per week, from its Search Console (Performance → Generative AI
+// features, daily rows summed Monday to Sunday), read 9 Dec 2026. Kiryl 09.12.2026: two charts, each on its own
+// scale, "without us" not a line along zero and "with us" the climb. Without us: the 8 weeks before the week of
+// the first article (31 Aug to 25 Oct). With us: from the week of the first article (29 Oct) to the last full week
+// (30 Nov to 6 Dec); no week is drawn before it is over. The mid-August spike (378 and 279, before our work) is
+// outside the window and named in the source line.
+const WITHOUT = [
+  { w: "2026-08-31", v: 34 },
+  { w: "2026-09-07", v: 23 },
+  { w: "2026-09-14", v: 19 },
+  { w: "2026-09-21", v: 34 },
+  { w: "2026-09-28", v: 40 },
+  { w: "2026-10-05", v: 54 },
+  { w: "2026-10-12", v: 45 },
+  { w: "2026-10-19", v: 37 },
+] as const
+const WITH = [
+  { w: "2026-10-26", v: 46 },
+  { w: "2026-11-02", v: 335 },
+  { w: "2026-11-09", v: 849 },
+  { w: "2026-11-16", v: 2149 },
+  { w: "2026-11-23", v: 3331 },
+  { w: "2026-11-30", v: 3775 },
+] as const
 
-function WeeksChart({ locale }: { locale: Locale }) {
+function niceMax(v: number) {
+  const p = 10 ** Math.floor(Math.log10(v))
+  const steps = [1, 2, 2.5, 5, 10]
+  for (const s of steps) if (v <= s * p) return s * p
+  return 10 * p
+}
+
+function WeekChart({
+  locale,
+  label,
+  points,
+  tone,
+}: {
+  locale: Locale
+  label: string
+  points: readonly { w: string; v: number }[]
+  tone: "gray" | "violet"
+}) {
   const m = t(locale, homeV2)
   const n = (x: number) => formatNumber(locale, x)
-  const W = 640
-  const H = 260
+  const day = new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "short", timeZone: "UTC" })
+  const W = 480
+  const H = 220
   const L = 44
-  const R = W - 16
-  const T = 28
-  const B = H - 34
-  const max = 2500
-  const x = (i: number) => L + ((R - L) * i) / (WEEKS.length - 1)
+  const R = W - 18
+  const T = 24
+  const B = H - 30
+  const max = niceMax(Math.max(...points.map((p) => p.v)) * 1.1)
+  const ticks = [0, max / 2, max]
+  const x = (i: number) => L + ((R - L) * i) / (points.length - 1)
   const y = (v: number) => B - ((B - T) * v) / max
-  const path = (from: number, to: number) =>
-    WEEKS.slice(from, to + 1)
-      .map((v, k) => `${k ? "L" : "M"}${x(from + k).toFixed(1)},${y(v).toFixed(1)}`)
-      .join(" ")
-  const withUs = path(FIRST_WITH_US, WEEKS.length - 1)
-  const area = `${withUs} L${x(WEEKS.length - 1).toFixed(1)},${B} L${x(FIRST_WITH_US).toFixed(1)},${B} Z`
-  const ticks = [0, 1000, 2000]
+  const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ")
+  const area = `${line} L${x(points.length - 1).toFixed(1)},${B} L${x(0).toFixed(1)},${B} Z`
+  const color = tone === "violet" ? "#7c3aed" : "#64748b"
+  const last = points[points.length - 1]
+  const tick = (v: number) => (v >= 1000 ? `${formatNumber(locale, v / 1000, { maximumFractionDigits: 1 })}k` : n(v))
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="block w-full h-auto"
       role="img"
-      aria-label={m.chartAria(WEEKS.map((v) => n(v)).join(", "))}
+      aria-label={m.chartAria(label, points.map((p) => `${day.format(new Date(p.w))} ${n(p.v)}`).join(", "))}
     >
       {ticks.map((v) => (
         <g key={v}>
           <line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#cbd5e1" : "#eef0f3"} strokeWidth={1} />
           <text x={L - 8} y={y(v) + 4} fontSize={12} fill="#64748b" textAnchor="end">
-            {v === 0 ? "0" : `${v / 1000}k`}
+            {tick(v)}
           </text>
         </g>
       ))}
-      <rect x={x(FIRST_WITH_US)} y={T - 14} width={R - x(FIRST_WITH_US)} height={B - T + 14} fill="#f5f3ff" />
-      <line x1={x(FIRST_WITH_US)} x2={x(FIRST_WITH_US)} y1={T - 14} y2={B} stroke="#a78bfa" strokeWidth={1} strokeDasharray="4 4" />
-      <text x={(L + x(FIRST_WITH_US)) / 2} y={T} fontSize={13} fontWeight={700} fill="#64748b" textAnchor="middle">
-        {m.chartWithout}
-      </text>
-      <text x={(x(FIRST_WITH_US) + R) / 2} y={T} fontSize={13} fontWeight={700} fill="#6d28d9" textAnchor="middle">
-        {m.chartWith}
-      </text>
-      {/* Without us, had nothing changed: the flat line carried on through the weeks with us. */}
-      <line x1={x(FIRST_WITH_US)} x2={R} y1={y(FLAT)} y2={y(FLAT)} stroke="#94a3b8" strokeWidth={2} strokeDasharray="2 5" />
-      <path d={path(0, FIRST_WITH_US)} fill="none" stroke="#94a3b8" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
-      <path d={area} fill="#7c3aed" fillOpacity={0.12} />
-      <path d={withUs} fill="none" stroke="#7c3aed" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
-      {WEEKS.map((v, i) => (
-        <circle key={i} cx={x(i)} cy={y(v)} r={i >= FIRST_WITH_US ? 4.5 : 3} fill={i >= FIRST_WITH_US ? "#7c3aed" : "#94a3b8"} stroke="#fff" strokeWidth={1.5} />
+      <path d={area} fill={color} fillOpacity={tone === "violet" ? 0.14 : 0.08} />
+      <path d={line} fill="none" stroke={color} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+      {points.map((p, i) => (
+        <circle key={p.w} cx={x(i)} cy={y(p.v)} r={4} fill={color} stroke="#fff" strokeWidth={1.5} />
       ))}
-      <text x={x(WEEKS.length - 1) - 8} y={y(WEEKS[WEEKS.length - 1]) + 4} fontSize={15} fontWeight={800} fill="#1b1916" textAnchor="end">
-        {n(WEEKS[WEEKS.length - 1])}
+      <text x={x(points.length - 1) - 8} y={y(last.v) - 9} fontSize={15} fontWeight={800} fill="#1b1916" textAnchor="end">
+        {n(last.v)}
       </text>
-      {WEEKS.map((_, i) =>
-        i % 2 === 0 || i === WEEKS.length - 1 ? (
-          <text key={i} x={x(i)} y={B + 20} fontSize={12} fill="#64748b" textAnchor="middle">
-            {m.chartWeek(i + 1)}
+      {points.map((p, i) =>
+        i === 0 || i === points.length - 1 || (points.length > 6 && i % 3 === 0) || (points.length <= 6 && i % 2 === 0) ? (
+          <text key={p.w} x={x(i)} y={B + 20} fontSize={12} fill="#64748b" textAnchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}>
+            {day.format(new Date(p.w))}
           </text>
         ) : null,
       )}
@@ -118,8 +142,20 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
               {m.orthoCap} · {n(D.ortho.before)} → {n(D.ortho.after)}
             </p>
           </div>
-          <div className="mt-4">
-            <WeeksChart locale={locale} />
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {[
+              { key: "without", head: m.chartWithout, weeks: WITHOUT.length, points: WITHOUT, tone: "gray" as const },
+              { key: "with", head: m.chartWith, weeks: WITH.length, points: WITH, tone: "violet" as const },
+            ].map((c) => (
+              <div key={c.key} className={`rounded-xl p-4 ${c.tone === "violet" ? "bg-violet-50" : "bg-[#f8f7f6]"}`}>
+                <p className={`text-sm font-bold ${c.tone === "violet" ? "text-violet-700" : "text-slate-600"}`}>
+                  {c.head} · {m.chartWeeks(c.weeks)}
+                </p>
+                <div className="mt-2">
+                  <WeekChart locale={locale} label={`${c.head}, ${m.chartWeeks(c.weeks)}`} points={c.points} tone={c.tone} />
+                </div>
+              </div>
+            ))}
           </div>
           <p className="mt-2 text-xs text-slate-500">{m.chartSource}</p>
         </div>
