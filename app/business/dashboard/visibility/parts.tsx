@@ -1993,6 +1993,9 @@ export function ReportSections({
   if (!latest || !full) return null
   const fromDay0 = full !== latest
   const you = site.business || site.domain
+  // Only the first report of an account without the plan (the forecast is passed only then), and only when
+  // someone is named instead.
+  const namesFirst = latest.kind !== "weekly" && Boolean(forecast) && (full.summary.named_instead?.length ?? 0) > 0
   return (
     <>
       {latest.kind === "weekly" ? (
@@ -2003,10 +2006,19 @@ export function ReportSections({
             <WhereNamed rows={latest.rows} engines={latest.engines} samples={latest.samples} asked={latest.finishedAt} title="Questions in this check" />
           )}
         </>
+      ) : namesFirst ? (
+        <>
+          {/* 09.12.2026 site storm (6_atoms.md F5): an account without the plan reads its first report from the top
+              down; people spent 4 s on the count and 83 s on the plan. So who is named instead and the plan come
+              first, the count after them. */}
+          <NamedInstead summary={full.summary} you={you} />
+          {forecast}
+          <Hero report={latest} />
+        </>
       ) : (
         <Hero report={latest} />
       )}
-      {forecast}
+      {!namesFirst && forecast}
       {fromDay0 && (
         <p className="text-xs font-semibold text-slate-600 px-1">
           From {readOnly ? "the" : "your"} day-0 report · {fmtDate(full.finishedAt)} · {full.rows.length} questions × {full.engines.length} assistants,{" "}
@@ -2016,10 +2028,14 @@ export function ReportSections({
       {fromDay0 && showBase && <Hero report={full} />}
       {/* One column below xl: without it the column takes the width of the longest line and the cards
           run off a phone's screen. */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-        <NamedInstead summary={full.summary} you={you} />
+      {namesFirst ? (
         <Sources summary={full.summary} />
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <NamedInstead summary={full.summary} you={you} />
+          <Sources summary={full.summary} />
+        </div>
+      )}
       <ShareOfVoice voice={full.voice} engines={full.engines} you={you} named={full.summary.named_instead} />
       <WhereNamed rows={full.rows} engines={full.engines} samples={full.samples} asked={full.finishedAt} />
       <MethodNote questions={full.rows.length} engines={full.engines.length} samples={full.samples} />
