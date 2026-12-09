@@ -103,7 +103,7 @@ function WeekChart({
         {n(last.v)}
       </text>
       {points.map((p, i) =>
-        i === 0 || i === points.length - 1 || (points.length > 6 && i % 3 === 0) || (points.length <= 6 && i % 2 === 0) ? (
+        i === points.length - 1 || (i % (points.length > 6 ? 3 : 2) === 0 && points.length - 1 - i >= (points.length > 6 ? 3 : 2)) ? (
           <text key={p.w} x={x(i)} y={B + 20} fontSize={12} fill="#64748b" textAnchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}>
             {day.format(new Date(p.w))}
           </text>
