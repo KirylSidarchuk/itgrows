@@ -129,7 +129,7 @@ export default defineMessages(en, {
   ru: {
     tagline: "Мы добиваемся, чтобы бизнес называли ChatGPT, Claude, Gemini и Perplexity, и пересчитываем раз в две недели.",
     foundedBy: "Основатель",
-    founderName: "Кирилл Сидарчук",
+    founderName: "Кирилл Сидорчук",
     doNotSell: "Не продавать и не передавать мои данные",
     doNotSellDone: "Отказ сохранён",
     titles: {
