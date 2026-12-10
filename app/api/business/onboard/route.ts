@@ -24,7 +24,7 @@ interface Audit {
   site: string
   unreachable?: boolean
   robots?: { bots: { bot: string; verdict: string }[] }
-  liveFetch?: { bot: string; blocked: boolean }[]
+  liveFetch?: { bot: string; blocked: boolean; status?: number; hostFilter?: boolean }[]
   surface?: { urlCount: number; isFloor: boolean; read?: boolean }
   llmsTxt?: boolean
   pageRead?: boolean
@@ -109,15 +109,20 @@ Rules for the topics:
 
 function findings(a: Audit): string[] {
   const out: string[] = []
+  // "AI crawlers can open your pages: yes/no" (GEO 12, 10.12.2026): robots.txt does not close the site to the
+  // crawler, and the server answers 200 when we visit under its name. A host's own filter answers our test only.
   const blocked = [
-    ...(a.robots?.bots ?? []).filter((b) => b.verdict === "blocked").map((b) => b.bot),
-    ...(a.liveFetch ?? []).filter((b) => b.blocked).map((b) => b.bot),
+    ...new Set([
+      ...(a.robots?.bots ?? []).filter((b) => b.verdict === "blocked").map((b) => b.bot),
+      ...(a.liveFetch ?? []).filter((b) => b.blocked || (!b.hostFilter && b.status !== undefined && b.status !== 200)).map((b) => b.bot),
+    ]),
   ]
+  const tested = (a.liveFetch ?? []).map((b) => b.bot)
 
   if (blocked.length) {
-    out.push(`<strong style="color:#b91c1c">Your site is turning away ${esc(blocked.join(", "))}.</strong> Nothing else matters until that changes, and it is usually one setting.`)
+    out.push(`<strong style="color:#b91c1c">AI crawlers can open your pages: no.</strong> Your site turns away ${esc(blocked.join(", "))}. Nothing else matters until that changes, and it is usually one setting.`)
   } else {
-    out.push(`GPTBot, ClaudeBot and PerplexityBot are all allowed in, and your server answers them properly. Plenty of sites block them at the CDN without knowing — yours does not.`)
+    out.push(`<strong>AI crawlers can open your pages: yes.</strong> ${esc(tested.join(", "))} are allowed in robots.txt, and your server answers each of them with the page. Plenty of sites block them at the CDN without knowing. Yours does not.`)
   }
 
   const n = a.surface?.urlCount ?? 0

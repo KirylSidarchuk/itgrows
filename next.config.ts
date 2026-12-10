@@ -22,6 +22,20 @@ const nextConfig: NextConfig = {
       // Temporary (307) on purpose: the old address was a draft shared by link.
       { source: "/game", destination: "https://youmoir.com/", permanent: false },
       { source: "/game/:path*", destination: "https://youmoir.com/:path*", permanent: false },
+      // GEO 12 (10.12.2026): bingbot got 404 on two old MagiScan 3D articles at /blog/<slug>, and the old
+      // /blog/sites/magiscan-app/<slug> pages answer 500. The MagiScan blog lives on magiscan.app now; the two
+      // known ones go straight to their new address, the rest to magiscan.app/blog/<slug>, which redirects on.
+      {
+        source: "/blog/text-to-3d-model-ai-tools-revolutionizing-creation-in-2026-fxkax4",
+        destination: "https://magiscan.app/blog/soro/text-to-3d-model-ai-tools-revolutionizing-creation-in-2026-ubyj96.html",
+        permanent: true,
+      },
+      {
+        source: "/blog/how-to-create-3d-models-from-photos-in-2026-a-comprehensive-guide-e49fe8",
+        destination: "https://magiscan.app/blog/soro/how-to-create-3d-models-from-photos-in-2026-a-comprehensive-guide-ulr0zt.html",
+        permanent: true,
+      },
+      { source: "/blog/sites/magiscan-app/:slug", destination: "https://magiscan.app/blog/:slug", permanent: true },
       // Ad clicks are for the LinkedIn/X product, which left "/" for /personal on 22 Oct 2026.
       { source: "/", has: [{ type: "query", key: "gclid" }], destination: "/personal", permanent: false },
       { source: "/", has: [{ type: "query", key: "gbraid" }], destination: "/personal", permanent: false },

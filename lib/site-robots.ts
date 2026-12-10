@@ -63,6 +63,12 @@ const AI_CRAWLERS = [
 // in every group, so crawlers may fetch the images and nothing else under /api/.
 const ALLOW = ["/", "/blog/", "/blog/*", "/api/blog/image/"]
 
+// GEO 12 (10.12.2026): OAI-SearchBot spent its visits on the React Server Component payloads of our pages
+// (/business/blog/<slug>.rsc 367 times against 66 for the HTML), which carry the same text as the HTML. The
+// answer engines get the HTML; only their groups close the payloads. Googlebot reads the "*" group and keeps
+// them, since it renders pages. "/blog/*.rsc$" outranks "Allow: /blog/*" (longer rule wins, RFC 9309).
+const AI_SKIP = ["/*.rsc$", "/blog/*.rsc$", "/*?_rsc="]
+
 export function robotsRules(): MetadataRoute.Robots {
   return {
     rules: [
@@ -70,7 +76,7 @@ export function robotsRules(): MetadataRoute.Robots {
       ...AI_CRAWLERS.map((userAgent) => ({
         userAgent,
         allow: ALLOW,
-        disallow: PRIVATE,
+        disallow: [...PRIVATE, ...AI_SKIP],
       })),
     ],
     sitemap: "https://www.itgrows.ai/sitemap.xml",

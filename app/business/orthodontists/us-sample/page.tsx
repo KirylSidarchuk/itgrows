@@ -268,7 +268,7 @@ export default function UsSamplePage() {
         </section>
 
         <p className="text-center">
-          <a href="/business" className={btnDark}>
+          <a href="/" className={btnDark}>
             Back to ItGrows for businesses
           </a>
         </p>

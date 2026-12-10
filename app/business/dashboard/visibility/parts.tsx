@@ -1079,7 +1079,24 @@ export function WhereNamed({
 
 // ── can the crawlers read the site ────────────────────────────────────────────────────────────
 
-const BOT_OWNER: Record<string, string> = { GPTBot: "OpenAI's crawler", ClaudeBot: "Anthropic's crawler", PerplexityBot: "Perplexity's crawler" }
+const BOT_OWNER: Record<string, string> = {
+  GPTBot: "OpenAI's crawler",
+  "OAI-SearchBot": "ChatGPT search",
+  "ChatGPT-User": "ChatGPT opening a page for an answer",
+  ClaudeBot: "Anthropic's crawler",
+  PerplexityBot: "Perplexity's crawler",
+  Bingbot: "Bing, read by ChatGPT search",
+}
+
+/** The bots that can't open the site: Disallow: / for them in robots.txt, or an answer other than 200 when we
+ *  visited under their name. A host's own filter (hostFilter) answers our test, not the crawler, so it is left out.
+ *  Empty = "AI crawlers can open your pages: yes" (GEO 12, 10.12.2026). */
+export function closedTo(audit: Audit): string[] {
+  const out = new Set<string>()
+  for (const b of audit.robots.bots) if (b.verdict === "blocked") out.add(b.bot)
+  for (const l of audit.liveFetch) if (!l.hostFilter && l.status !== 200) out.add(l.bot)
+  return [...out]
+}
 
 export function Crawlers({ audit }: { audit: Audit | "failed" | undefined }) {
   return (
@@ -1095,11 +1112,20 @@ export function Crawlers({ audit }: { audit: Audit | "failed" | undefined }) {
         <p className="text-sm text-slate-600 mt-3">We couldn&apos;t run the crawler check just now. It runs again next time you open this page.</p>
       ) : audit.unreachable ? (
         <p className="text-sm text-red-700 mt-3">
-          Your site refused us as a browser and as three crawlers. That is almost always bot protection, and it stops the AI
+          Your site refused us as a browser and as six crawlers. That is almost always bot protection, and it stops the AI
           crawlers the same way.
         </p>
       ) : (
-        // Full width on the page: the crawlers and the numbers side by side on a wide screen.
+        <>
+        {(() => {
+          const closed = closedTo(audit)
+          return (
+            <p data-attention="report-crawlers-open" className={`mt-3 text-sm font-semibold ${closed.length ? "text-red-700" : "text-green-700"}`}>
+              AI crawlers can open your pages: {closed.length ? `no, not ${closed.join(", ")}` : "yes"}
+            </p>
+          )
+        })()}
+        {/* Full width on the page: the crawlers and the numbers side by side on a wide screen. */}
         <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4 items-start">
           <ul className="space-y-2">
             {audit.robots.bots.map((b) => {
@@ -1177,6 +1203,7 @@ export function Crawlers({ audit }: { audit: Audit | "failed" | undefined }) {
             <dd className="font-semibold text-right">{audit.llmsTxt ? "Yes" : "No"}</dd>
           </dl>
         </div>
+        </>
       )}
     </section>
   )
@@ -1275,7 +1302,7 @@ export function planSteps(site: SiteReport, audit: Audit | "failed" | undefined,
       tag: "Fix",
       title: "Let AI crawlers past your bot protection",
       we: "We find what turns the crawlers away and fix it, with you or your developer.",
-      why: "Your site gave our check no answer at all, neither as a browser nor as GPTBot, ClaudeBot or PerplexityBot. That is usually bot protection (or the site was down at that moment), and bot protection stops AI crawlers the same way.",
+      why: "Your site gave our check no answer at all, neither as a browser nor as GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot or Bingbot. That is usually bot protection (or the site was down at that moment), and bot protection stops AI crawlers the same way.",
       change: "The assistants' crawlers can read your pages again; the crawler check on this page shows it.",
       you: hostingYou,
     })
@@ -1490,6 +1517,21 @@ export function planSteps(site: SiteReport, audit: Audit | "failed" | undefined,
     }
   }
 
+  // GEO 12 (10.12.2026): the profile in ChatGPT Business Hub (OpenAI, since 10 Nov 2026). It keeps the facts ChatGPT
+  // shows right; OpenAI's help says it does not guarantee more visibility, so it is optional and comes last,
+  // and it is never sold as a way into the answers (No 81). Set by hand: launch.py set <domain> step:chatgpt-hub.
+  const hub: Step = {
+    id: "chatgpt-hub",
+    kind: "place",
+    tag: "Profile",
+    title: "Your profile in ChatGPT Business Hub",
+    we: "We write the profile: your hours, address and services, the same as on your site and on Google.",
+    why: "OpenAI lets a business claim its profile in ChatGPT. By OpenAI's own help, a profile does not change your visibility: it does not guarantee you are named, and ChatGPT still recommends on its own, from your site and what others write about you. What it does is keep the facts ChatGPT shows about you correct.",
+    change: "When someone opens your business in ChatGPT, the hours, address and services are the right ones.",
+    you: "Signing in to ChatGPT Business Hub to claim the profile (it has to be your own login), and approving the text.",
+    optional: true,
+  }
+
   // Ordered by impact; the crawler-check steps are left out while the check is still running.
   return [
     ...crawlers,
@@ -1501,6 +1543,7 @@ export function planSteps(site: SiteReport, audit: Audit | "failed" | undefined,
     ...(tech.schema ? [tech.schema] : []),
     ...media,
     ...(tech.llms ? [tech.llms] : []),
+    hub,
   ]
 }
 

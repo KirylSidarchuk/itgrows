@@ -24,7 +24,7 @@ const en = {
   submit: "Check crawlers →",
   refusedTitle: (site: string) => `${site} refused every request we made`,
   refusedBody:
-    "We tried as a browser and as three crawlers and got nothing back. That is almost always bot protection, and it stops AI crawlers the same way.",
+    "We tried as a browser and as six crawlers and got nothing back. That is almost always bot protection, and it stops AI crawlers the same way.",
   closesTitle: (max: number, checked: number, bots: string) => `Your robots.txt closes ${max} of the ${checked} pages we checked to ${bots}`,
   rulesLine: (rules: string[]) =>
     `Rule${rules.length > 1 ? "s" : ""}: ${rules.map((r) => `“${r}”`).join(", ")}. Rules match prefixes, so a rule meant for one page closes every path that starts the same way.`,
@@ -65,7 +65,7 @@ export default defineMessages(en, {
     submit: "Crawler prüfen →",
     refusedTitle: (site) => `${site} hat jede unserer Anfragen abgewiesen`,
     refusedBody:
-      "Wir haben es als Browser und als drei Crawler versucht und keine Antwort erhalten. Das ist fast immer ein Bot-Schutz, und der hält KI-Crawler genauso ab.",
+      "Wir haben es als Browser und als sechs Crawler versucht und keine Antwort erhalten. Das ist fast immer ein Bot-Schutz, und der hält KI-Crawler genauso ab.",
     closesTitle: (max, checked, bots) => `Ihre robots.txt sperrt ${max} von ${checked} geprüften Seiten für ${bots}`,
     rulesLine: (rules) =>
       `${rules.length > 1 ? "Regeln" : "Regel"}: ${rules.map((r) => `„${r}“`).join(", ")}. Regeln wirken als Präfix: Eine Regel für eine einzelne Seite sperrt jeden Pfad, der genauso beginnt.`,
@@ -104,7 +104,7 @@ export default defineMessages(en, {
     submit: "Tester les robots →",
     refusedTitle: (site) => `${site} a refusé toutes nos requêtes`,
     refusedBody:
-      "Nous nous sommes présentés comme un navigateur puis comme trois robots, sans obtenir de réponse. C’est presque toujours une protection anti-bots, et elle arrête les robots d’IA de la même façon.",
+      "Nous nous sommes présentés comme un navigateur puis comme six robots, sans obtenir de réponse. C’est presque toujours une protection anti-bots, et elle arrête les robots d’IA de la même façon.",
     closesTitle: (max, checked, bots) => `Votre robots.txt ferme ${max} des ${checked} pages vérifiées à ${bots}`,
     rulesLine: (rules) =>
       `${rules.length > 1 ? "Règles" : "Règle"} : ${rules.map((r) => `« ${r} »`).join(", ")}. Les règles fonctionnent par préfixe : une règle prévue pour une page ferme tous les chemins qui commencent de la même façon.`,
@@ -143,7 +143,7 @@ export default defineMessages(en, {
     submit: "Comprobar rastreadores →",
     refusedTitle: (site) => `${site} rechazó todas nuestras solicitudes`,
     refusedBody:
-      "Lo intentamos como navegador y como tres rastreadores distintos y no obtuvimos respuesta. Casi siempre se trata de una protección contra bots, y frena igual a los rastreadores de IA.",
+      "Lo intentamos como navegador y como seis rastreadores distintos y no obtuvimos respuesta. Casi siempre se trata de una protección contra bots, y frena igual a los rastreadores de IA.",
     closesTitle: (max, checked, bots) => `Su robots.txt cierra ${max} de las ${checked} páginas comprobadas a ${bots}`,
     rulesLine: (rules) =>
       `${rules.length > 1 ? "Reglas" : "Regla"}: ${rules.map((r) => `«${r}»`).join(", ")}. Las reglas funcionan por prefijo, así que una regla pensada para una página cierra todas las rutas que empiezan igual.`,
@@ -182,7 +182,7 @@ export default defineMessages(en, {
     submit: "Запустить проверку →",
     refusedTitle: (site) => `${site} отклонил все наши запросы`,
     refusedBody:
-      "Мы пробовали как браузер и как три разных краулера — и не получили ответа. Почти всегда это защита от ботов, и она точно так же останавливает ИИ-краулеров.",
+      "Мы пробовали как браузер и как шесть разных краулеров — и не получили ответа. Почти всегда это защита от ботов, и она точно так же останавливает ИИ-краулеров.",
     closesTitle: (max, checked, bots) =>
       `Ваш robots.txt закрывает для ${bots} ${max} из ${plural("ru", checked, { one: `${checked} проверенной страницы`, other: `${checked} проверенных страниц` })}`,
     rulesLine: (rules) =>
