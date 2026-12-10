@@ -41,6 +41,18 @@ const nextConfig: NextConfig = {
         destination: "https://magiscan.app/blog/soro/mobile-3d-scanner-comparison-choosing-the-best-device-for-your-2026-needs-rj336f.html",
         permanent: true,
       },
+      // Site audit 10.12.2026: two more old MagiScan articles that Bing and Google still hold as 404 here; their
+      // rewritten copies are live on magiscan.app (200).
+      {
+        source: "/blog/how-to-scan-objects-into-3d-a-2026-guide-to-digitalizing-reality-with-magiscan-s7jod7",
+        destination: "https://magiscan.app/blog/soro/how-to-scan-objects-into-3d-a-2026-guide-to-digitalizing-reality-with-magiscan-qqyj04.html",
+        permanent: true,
+      },
+      {
+        source: "/blog/image-to-3d-model-ai-conversion-revolutionizing-digital-asset-creation-in-2026-erxut7",
+        destination: "https://magiscan.app/blog/soro/image-to-3d-model-ai-conversion-revolutionizing-digital-asset-creation-in-2026-3uplmb.html",
+        permanent: true,
+      },
       { source: "/blog/sites/magiscan-app/:slug", destination: "https://magiscan.app/blog/:slug", permanent: true },
       // Ad clicks are for the LinkedIn/X product, which left "/" for /personal on 22 Oct 2026.
       { source: "/", has: [{ type: "query", key: "gclid" }], destination: "/personal", permanent: false },
