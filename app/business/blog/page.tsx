@@ -5,6 +5,7 @@ import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
 import { desc, eq, and, isNull } from "drizzle-orm"
 import CompanyLine from "@/components/CompanyLine"
+import { OG_GEO } from "@/lib/entity"
 
 // revalidate 0 rather than a static build: a prerendered page never executes on request, so the
 // crawler telemetry below would record nothing — which is how the first attempt at measuring this
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     description: "How ChatGPT, Claude, Gemini and Perplexity find, read and cite a business, from our own measurements.",
     url: "https://www.itgrows.ai/business/blog",
     type: "website",
+    images: [OG_GEO],
   },
 }
 

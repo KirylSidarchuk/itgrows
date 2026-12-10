@@ -9,7 +9,7 @@ import CompanyLine from "@/components/CompanyLine"
 export const metadata: Metadata = {
   title: "A daily Reddit plan for your product | ItGrows",
   description:
-    "Give us your site and your goal. Every morning: 3–5 things to do on Reddit, with the thread, the reason and the reply written. You post from your own account; we check what happened.",
+    "Every morning: 3–5 things to do on Reddit for your product, with the thread, the reason and the reply written. You post from your account; we check the result.",
   alternates: { canonical: "https://www.itgrows.ai/reddit" },
   openGraph: {
     title: "A daily Reddit plan for your product",

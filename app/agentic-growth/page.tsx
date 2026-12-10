@@ -19,7 +19,7 @@ const URL = BASE + PATH
 
 const TITLE = "Agentic-Led Growth: get your business chosen by AI agents | ItGrows"
 const DESCRIPTION =
-  "AI assistants now find, compare and recommend businesses, and start to book and buy for people. We make your business the one they find, understand and choose, and measure it every week."
+  "AI assistants now find, compare and recommend businesses, and start to book and buy for people. We make yours the one they choose, and measure it every week."
 
 export const metadata: Metadata = {
   title: TITLE,

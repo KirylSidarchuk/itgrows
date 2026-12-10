@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   title: "Which orthodontists does AI name in Austin and Denver? | ItGrows",
   description:
     "A sample report from 30 real AI answers about orthodontists and family dentists in Austin and Denver: method, results and how much the assistants disagree.",
-  alternates: { canonical: PATH },
+  alternates: { canonical: `https://www.itgrows.ai${PATH}` },
   openGraph: {
     title: "Which orthodontists do AI assistants name in Austin and Denver?",
     description: "30 AI answers, 89 practices, 61 of them named by only one assistant.",
-    url: PATH,
+    url: `https://www.itgrows.ai${PATH}`,
     locale: "en_US",
     type: "article",
   },

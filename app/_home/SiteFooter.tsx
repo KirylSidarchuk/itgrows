@@ -31,6 +31,7 @@ const COLUMNS: { title: keyof M["titles"]; links: { href: string; en?: string; l
       { href: "/business/sample-report", label: "sample" },
       { href: "/business/how-we-measure-ai-visibility", label: "method" },
       { href: "/business/geo-for-apps", label: "apps" },
+      { href: "/agentic-growth", label: "agents" },
       { href: "/business/blog", label: "guides" },
     ],
   },

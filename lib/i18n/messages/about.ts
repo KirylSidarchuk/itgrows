@@ -53,7 +53,7 @@ export default defineMessages(en, {
   de: {
     metaTitle: "Über ItGrows: KI-Sichtbarkeit für Unternehmen",
     metaDescription:
-      "ItGrows sorgt dafür, dass ChatGPT, Claude, Gemini und Perplexity Ihr Unternehmen nennen: KI-Sichtbarkeit (GEO), für Sie erledigt, alle vier Assistenten alle zwei Wochen erneut gefragt.",
+      "ItGrows sorgt dafür, dass ChatGPT, Claude, Gemini und Perplexity Ihr Unternehmen nennen: KI-Sichtbarkeit (GEO) für Sie erledigt, alle zwei Wochen neu gemessen.",
     orgDescription:
       "ItGrows ist ein Dienst für KI-Sichtbarkeit (Generative Engine Optimization, GEO), der dafür sorgt, dass Unternehmen genannt werden, wenn ihre Kunden ChatGPT, Claude, Gemini und Perplexity fragen: Er veröffentlicht Antwortseiten auf der eigenen Website des Unternehmens, macht die Website für KI-Crawler und Suchindizes lesbar und stellt die Fragen der Kunden alle zwei Wochen erneut allen vier Assistenten.",
 
@@ -81,7 +81,7 @@ export default defineMessages(en, {
   fr: {
     metaTitle: "À propos d’ItGrows : la visibilité IA des entreprises",
     metaDescription:
-      "ItGrows fait mentionner les entreprises par ChatGPT, Claude, Gemini et Perplexity : la visibilité dans l’IA (GEO) clés en main, les quatre assistants réinterrogés toutes les deux semaines.",
+      "ItGrows fait citer votre entreprise par ChatGPT, Claude, Gemini et Perplexity : la visibilité dans l’IA (GEO) clés en main, mesurée toutes les deux semaines.",
     orgDescription:
       "ItGrows est un service de visibilité dans l’IA (generative engine optimization, GEO) qui fait mentionner les entreprises quand leurs clients interrogent ChatGPT, Claude, Gemini et Perplexity : il publie des pages de réponse sur le propre site de l’entreprise, rend le site lisible pour les robots d’IA et les index de recherche, et repose les questions des clients aux quatre assistants toutes les deux semaines.",
 
@@ -109,7 +109,7 @@ export default defineMessages(en, {
   es: {
     metaTitle: "Sobre ItGrows: visibilidad en IA para empresas",
     metaDescription:
-      "ItGrows consigue que ChatGPT, Claude, Gemini y Perplexity mencionen a su empresa: visibilidad en IA (GEO) hecha por nosotros, con los cuatro asistentes consultados de nuevo cada dos semanas.",
+      "ItGrows consigue que ChatGPT, Claude, Gemini y Perplexity mencionen a su empresa: visibilidad en IA (GEO) hecha por nosotros y medida cada dos semanas.",
     orgDescription:
       "ItGrows es un servicio de visibilidad en IA (generative engine optimization, GEO) que consigue que mencionen a las empresas cuando sus clientes preguntan a ChatGPT, Claude, Gemini y Perplexity: publica páginas de respuesta en el propio sitio web de la empresa, hace que el sitio sea legible para los rastreadores de IA y los índices de búsqueda, y vuelve a plantear las preguntas de los clientes a los cuatro asistentes cada dos semanas.",
 
@@ -137,7 +137,7 @@ export default defineMessages(en, {
   ru: {
     metaTitle: "О компании ItGrows: видимость в ИИ для бизнеса",
     metaDescription:
-      "ItGrows добивается, чтобы ChatGPT, Claude, Gemini и Perplexity называли ваш бизнес: видимость в ИИ (GEO) под ключ, все четыре ассистента опрашиваются заново раз в две недели.",
+      "ItGrows добивается, чтобы ChatGPT, Claude, Gemini и Perplexity называли ваш бизнес: видимость в ИИ (GEO) под ключ, замер у всех четырёх раз в две недели.",
     orgDescription:
       "ItGrows — сервис видимости в ИИ (generative engine optimization, GEO), который добивается, чтобы бизнес называли, когда его клиенты спрашивают ChatGPT, Claude, Gemini и Perplexity: публикует страницы-ответы на собственном сайте компании, делает сайт доступным для ИИ-краулеров и поисковых индексов и раз в две недели заново задаёт вопросы клиентов всем четырём ассистентам.",
 
