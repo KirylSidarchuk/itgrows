@@ -48,6 +48,21 @@ export const GUIDE_SLUGS = {
   "old-saas": "how-a-saas-company-becomes-visible-to-ai-assistants-mvb1etnl",
   "old-consultants": "how-consultants-get-cited-by-chatgpt-mvfbq6ll",
   "old-professional-services": "generative-engine-optimization-for-professional-services-firms-mvi6lhw7",
+  // Guides published after the topics were set (site audit 10 Dec 2026): outside every topic they had one or two
+  // internal links (from /business/blog). Keys are ours, not plan keys.
+  aeo: "what-is-answer-engine-optimization",
+  "seo-still": "does-seo-still-matter-for-ai-search",
+  quote: "how-to-write-content-that-ai-assistants-quote",
+  "ai-written": "do-ai-assistants-cite-ai-written-content",
+  training: "chatgpt-training-data-or-live-search",
+  "own-or-mentions": "own-site-or-mentions-on-other-sites-for-ai-answers",
+  "sources-nov": "where-ai-assistants-get-their-recommendations-november-2026",
+  "how-often": "how-often-chatgpt-recommends-small-businesses",
+  "worth-it": "is-generative-engine-optimization-worth-it-for-small-businesses",
+  "vs-profound": "itgrows-vs-profound",
+  "vs-peec": "itgrows-vs-peec-ai",
+  "vs-otterly": "itgrows-vs-otterly-ai",
+  "vs-ranketta": "itgrows-vs-ranketta",
   "de-pillar": "wie-kommt-mein-unternehmen-in-chatgpt-antworten",
   "de-why-not": "warum-empfiehlt-chatgpt-meine-konkurrenz",
   "de-geo-seo": "geo-vs-seo-unterschied",
@@ -60,6 +75,14 @@ export const GUIDE_SLUGS = {
   "de-agency": "geo-agentur-auswaehlen",
   "de-arzt": "wie-arztpraxen-von-chatgpt-empfohlen-werden",
   "de-kanzlei": "kanzleien-steuerberater-in-ki-antworten",
+  // German guides published later (site audit 10 Dec 2026). geo-agentur-oder-tracking-tool and
+  // lohnt-sich-geo-fuer-kleine-unternehmen were served with <html lang="en">; each is the German version of
+  // the English guide paired with it in GUIDE_PAIRS (same question).
+  "de-aeo": "was-ist-answer-engine-optimization",
+  "de-ai-written": "zitieren-ki-assistenten-ki-texte",
+  "de-training": "chatgpt-trainingsdaten-und-websuche",
+  "de-worth-it": "lohnt-sich-geo-fuer-kleine-unternehmen",
+  "de-agency-or-tool": "geo-agentur-oder-tracking-tool",
 } as const
 
 export type GuideKey = keyof typeof GUIDE_SLUGS
@@ -128,14 +151,17 @@ const TOPICS: Record<GuideLang, readonly (readonly string[])[]> = {
     // Crawlers and the site itself
     slugs(["blocking", "user-agents", "allow-gptbot", "cloudflare", "logs", "discovery", "block-or-not", "js", "schema", "llms-txt"]),
     // Measuring, prices, agencies and tools
-    slugs(["check", "measure", "cost", "agency", "agency-or-tool", "tools"]),
+    slugs(["check", "measure", "cost", "agency", "agency-or-tool", "tools", "vs-profound", "vs-peec", "vs-otterly", "vs-ranketta"]),
+    // What assistants quote and where they get it, and whether it pays (added 10 Dec 2026)
+    slugs(["aeo", "seo-still", "quote", "ai-written", "training", "own-or-mentions", "sources-nov", "how-often", "worth-it"]),
     // Industries
     slugs(["local", "apps", "b2b", "law", "old-saas", "old-consultants", "old-professional-services"]),
   ],
   de: [
     slugs(["de-pillar", "de-geo-seo", "de-why-not", "de-dauer"]),
     slugs(["de-bing", "de-crawler", "de-llms"]),
-    slugs(["de-check", "de-cost", "de-agency"]),
+    slugs(["de-check", "de-cost", "de-agency", "de-agency-or-tool"]),
+    slugs(["de-aeo", "de-ai-written", "de-training", "de-worth-it"]),
     slugs(["de-arzt", "de-kanzlei"]),
   ],
 }
@@ -155,6 +181,11 @@ export const GUIDE_PAIRS: readonly (readonly [en: string, de: string])[] = (
     ["law", "de-kanzlei"],
     ["how-long", "de-dauer"],
     ["llms-txt", "de-llms"],
+    ["aeo", "de-aeo"],
+    ["ai-written", "de-ai-written"],
+    ["training", "de-training"],
+    ["worth-it", "de-worth-it"],
+    ["agency-or-tool", "de-agency-or-tool"],
   ] as const satisfies readonly (readonly [GuideKey, GuideKey])[]
 ).map(([en, de]) => [GUIDE_SLUGS[en], GUIDE_SLUGS[de]] as const)
 
