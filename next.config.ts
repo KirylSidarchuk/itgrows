@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
         destination: "https://magiscan.app/blog/soro/how-to-create-3d-models-from-photos-in-2026-a-comprehensive-guide-ulr0zt.html",
         permanent: true,
       },
+      // Site audit 10.12.2026: Bing Site Explorer still lists this old MagiScan article as 404; its copy is live on magiscan.app.
+      {
+        source: "/blog/mobile-3d-scanner-comparison-choosing-the-best-device-for-your-2026-needs-rj336f",
+        destination: "https://magiscan.app/blog/soro/mobile-3d-scanner-comparison-choosing-the-best-device-for-your-2026-needs-rj336f.html",
+        permanent: true,
+      },
       { source: "/blog/sites/magiscan-app/:slug", destination: "https://magiscan.app/blog/:slug", permanent: true },
       // Ad clicks are for the LinkedIn/X product, which left "/" for /personal on 22 Oct 2026.
       { source: "/", has: [{ type: "query", key: "gclid" }], destination: "/personal", permanent: false },
