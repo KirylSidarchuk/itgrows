@@ -83,17 +83,12 @@ export const GUIDE_SLUGS = {
   "de-training": "chatgpt-trainingsdaten-und-websuche",
   "de-worth-it": "lohnt-sich-geo-fuer-kleine-unternehmen",
   "de-agency-or-tool": "geo-agentur-oder-tracking-tool",
+  // Published 10 Dec 2026 13:00 UTC and served with <html lang="en"> (it was in no list); the German version of
+  // own-or-mentions. Its language now comes from the database (GUIDE_HEADER below); the key is for the pair and topic.
+  "de-own-or-mentions": "eigene-website-oder-erwaehnungen-ki-antworten",
 } as const
 
 export type GuideKey = keyof typeof GUIDE_SLUGS
-
-/** German guides of own_geo_plan.json that are not live yet (26 Oct 2026); the writer publishes them
- *  under these slugs. Listed so they are German at the edge from their first day. */
-const PLANNED_GERMAN_GUIDES = [
-  "was-ist-answer-engine-optimization",
-  "zitieren-ki-assistenten-ki-texte",
-  "chatgpt-trainingsdaten-und-websuche",
-] as const
 
 /** Our own rankings ("best …" lists with ItGrows first, said at the top of each) per language, in this
  *  order. Slugs of the live articles in /sitemap.xml (25 Nov 2026; the last three English ones added
@@ -116,14 +111,20 @@ export const RANKINGS: Record<GuideLang, readonly string[]> = {
   de: ["beste-geo-agenturen-deutschland", "tools-die-zeigen-ob-chatgpt-ihre-marke-erwaehnt"],
 }
 
-/** Slugs of the German guides (plan keys de-*, live or planned) and the German rankings. middleware.ts serves these as German,
- *  so app/layout.tsx renders <html lang="de">; it has no database, so a German guide missing here
- *  gets <html lang="en"> (the article's own wrapper and meta still say de): add new German plan keys. */
+/** The language of a guide is the article's own (blog_posts.lang), not a list kept by hand (site audit 10 Dec 2026:
+ *  a hand-kept list missed every German guide published after it, which went out with <html lang="en">).
+ *  middleware.ts names the guide of a /business/blog/<slug> request in this request header; app/layout.tsx reads
+ *  that guide's language from the database (lib/guide-lang.ts) and renders <html lang> from it. */
+export const GUIDE_HEADER = "x-itg-guide"
+
+/** Slugs of the German guides known when the code was written (keys de-*) and the German rankings. Only a
+ *  fallback now: middleware.ts marks a guide German (language header, Content-Language: de) when it is here or in
+ *  the list of German guides it loads from the database (app/api/blog/german-guides), which it uses as soon as
+ *  that list has arrived. A new German guide needs no entry here. */
 export const GERMAN_GUIDE_SLUGS: ReadonlySet<string> = new Set([
   ...Object.entries(GUIDE_SLUGS)
     .filter(([key]) => key.startsWith("de-"))
     .map(([, slug]) => slug),
-  ...PLANNED_GERMAN_GUIDES,
   ...RANKINGS.de,
 ])
 
@@ -161,7 +162,7 @@ const TOPICS: Record<GuideLang, readonly (readonly string[])[]> = {
     slugs(["de-pillar", "de-geo-seo", "de-why-not", "de-dauer"]),
     slugs(["de-bing", "de-crawler", "de-llms"]),
     slugs(["de-check", "de-cost", "de-agency", "de-agency-or-tool"]),
-    slugs(["de-aeo", "de-ai-written", "de-training", "de-worth-it"]),
+    slugs(["de-aeo", "de-ai-written", "de-training", "de-own-or-mentions", "de-worth-it"]),
     slugs(["de-arzt", "de-kanzlei"]),
   ],
 }
@@ -186,6 +187,7 @@ export const GUIDE_PAIRS: readonly (readonly [en: string, de: string])[] = (
     ["training", "de-training"],
     ["worth-it", "de-worth-it"],
     ["agency-or-tool", "de-agency-or-tool"],
+    ["own-or-mentions", "de-own-or-mentions"],
   ] as const satisfies readonly (readonly [GuideKey, GuideKey])[]
 ).map(([en, de]) => [GUIDE_SLUGS[en], GUIDE_SLUGS[de]] as const)
 

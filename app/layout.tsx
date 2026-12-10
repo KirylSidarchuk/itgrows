@@ -9,6 +9,7 @@ import ConsentedTrackers from "@/components/consent/ConsentedTrackers"
 import ExitWheel from "@/components/geo/ExitWheel"
 import { exitWheelOn } from "@/lib/geo-promo"
 import { getLocale } from "@/lib/i18n/server"
+import { guidePageLang } from "@/lib/guide-lang"
 import "./globals.css";
 import { EARLIER_VISIT_SCRIPT } from "@/lib/geo-price-earlier-visit";
 import { PRICE_TEST } from "@/lib/geo-pricing";
@@ -118,12 +119,15 @@ const GOOGLE_TAG_INIT = `
 // Content-Language and og:locale. Reading the request makes a route render per request; /personal,
 // /company, /privacy and /terms read nothing of it, so they say dynamic = "force-static": they stay
 // prerendered, and there the header is empty, so "en".
+// A guide (/business/blog/<slug>) takes the article's own language from the database (lib/guide-lang.ts,
+// 10 Dec 2026): a German guide published after the hand-kept list in lib/geo-guides.ts was served with
+// <html lang="en">. If the guide is not found or the database fails, the language header decides, as before.
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const lang = await getLocale()
+  const lang = (await guidePageLang()) ?? (await getLocale())
   return (
     <html
       lang={lang}

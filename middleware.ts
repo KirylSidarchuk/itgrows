@@ -2,7 +2,7 @@ import { auth } from "@/auth"
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
 import { localeMiddleware } from "@/lib/i18n/middleware"
 import { LOCALE_HEADER } from "@/lib/i18n/config"
-import { GERMAN_GUIDE_SLUGS } from "@/lib/geo-guides"
+import { GERMAN_GUIDE_SLUGS, GUIDE_HEADER } from "@/lib/geo-guides"
 import { decidePrice, isPricedPath, priceCookieOptions, priceRequestHeaders } from "@/lib/geo-price-visitor"
 import { MD_NEGOTIATED_HEADER, wantsMarkdown } from "@/lib/md-negotiation"
 
@@ -45,16 +45,46 @@ const requireLogin = auth((req) => {
 // prefixed address outside the GEO pages. /de/business/blog/<slug> is unchanged: 307 to the article.
 const DE_GUIDES = /^\/de\/business\/blog\/?$/
 
-// A guide in German (its slug in lib/geo-guides.ts; no database at the edge) gets the language header
-// "de" and Content-Language: de, so app/layout.tsx renders <html lang="de">. Every other guide is
+// A guide in German gets the language header "de" and Content-Language: de. Every other guide is
 // English: a client-sent language header is dropped, as lib/i18n/middleware.ts does. No cookie and
 // no redirect: reading a German article does not choose the visitor's language for the GEO pages.
+// Every guide is named in GUIDE_HEADER, so app/layout.tsx takes <html lang> from the article itself
+// (blog_posts.lang), right from a German guide's first request.
 // "<slug>.md" (the markdown alternate, a rewrite in next.config.ts) is left alone.
 const GUIDE = /^\/business\/blog\/([a-z0-9-]+)\/?$/
 
+// German guides from the database (site audit 10 Dec 2026: a German guide published after the hand-kept list
+// GERMAN_GUIDE_SLUGS went out without Content-Language). No database here: the list comes from
+// app/api/blog/german-guides (cached at the CDN), is kept for 5 minutes and refreshed in the background, so no
+// request waits for it. Until it arrives, or if the route fails, GERMAN_GUIDE_SLUGS alone decides.
+const GERMAN_TTL_MS = 5 * 60 * 1000
+let germanFromDb: ReadonlySet<string> = new Set()
+let germanCheckedAt = 0
+let germanLoading: Promise<void> | null = null
+
+function refreshGermanGuides(origin: string): Promise<void> {
+  germanLoading ??= fetch(`${origin}/api/blog/german-guides`, { headers: { accept: "application/json" } })
+    .then(async (r) => {
+      if (!r.ok) return
+      const body = (await r.json()) as { de?: unknown }
+      if (Array.isArray(body.de)) germanFromDb = new Set(body.de.filter((s): s is string => typeof s === "string"))
+    })
+    .catch(() => {})
+    .finally(() => {
+      germanCheckedAt = Date.now()
+      germanLoading = null
+    })
+  return germanLoading
+}
+
+function isGermanGuide(slug: string): boolean {
+  return GERMAN_GUIDE_SLUGS.has(slug) || germanFromDb.has(slug)
+}
+
 function guide(forwarded: Headers, slug: string): NextResponse {
   const headers = new Headers(forwarded)
-  if (!GERMAN_GUIDE_SLUGS.has(slug)) {
+  headers.set(GUIDE_HEADER, slug)
+  if (!isGermanGuide(slug)) {
     headers.delete(LOCALE_HEADER)
     return NextResponse.next({ request: { headers } })
   }
@@ -83,6 +113,8 @@ const BLOG_POST = /^\/blog\/[a-z0-9-]+\/?$/
 
 function respond(req: NextRequest, forwarded: Headers): NextResponse {
   const { pathname } = req.nextUrl
+  // Only guide() names a guide; a client-sent one is dropped everywhere.
+  forwarded.delete(GUIDE_HEADER)
   if (pathname.startsWith("/business/blog/")) {
     const slug = GUIDE.exec(pathname)?.[1]
     return slug ? guide(forwarded, slug) : NextResponse.next()
@@ -135,6 +167,9 @@ export default async function middleware(req: NextRequest, event: NextFetchEvent
     const res = NextResponse.redirect(url, 308)
     res.headers.set("Cache-Control", "private, no-store")
     return res
+  }
+  if (pathname.startsWith("/business/blog/") && Date.now() - germanCheckedAt > GERMAN_TTL_MS) {
+    event.waitUntil(refreshGermanGuides(req.nextUrl.origin))
   }
   const article = ARTICLE.exec(pathname)
   const markdown = wantsMarkdown(req.headers.get("accept"))

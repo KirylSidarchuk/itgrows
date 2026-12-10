@@ -237,9 +237,8 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
   return (
     <PriceScope>
     <div lang={lang} className="min-h-screen bg-[#f3f2f1] text-[#1b1916]">
-      {/* app/layout.tsx sets <html lang="de"> only for the German slugs in lib/geo-guides.ts (no database
-          in middleware.ts); this tells search engines (Bing reads it) the page's real language in every
-          case. React moves it into <head>. */}
+      {/* app/layout.tsx takes <html lang> from this article's blog_posts.lang too (lib/guide-lang.ts); this
+          tells search engines (Bing reads it) the page's language once more. React moves it into <head>. */}
       <meta httpEquiv="content-language" content={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />

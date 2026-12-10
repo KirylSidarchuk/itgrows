@@ -416,6 +416,16 @@ async function main() {
     assert.equal(r.next, true)
     assert.equal(r.locale, null)
   })
+  await check("every guide is named in x-itg-guide (app/layout.tsx takes its language from the database), a client-sent one is dropped", async () => {
+    const named = async (p: string, extra: Record<string, string> = {}) => {
+      const req = new NextRequest(`${SITE}${p}`, { headers: { "user-agent": BROWSER, "accept-language": "en-US,en;q=0.9", ...extra } })
+      const res = (await mw.default(req, { waitUntil() {} } as never)) as Response
+      return res.headers.get("x-middleware-request-x-itg-guide")
+    }
+    assert.equal(await named("/business/blog/geo-vs-seo"), "geo-vs-seo")
+    assert.equal(await named("/business/blog/eigene-website-oder-erwaehnungen-ki-antworten"), "eigene-website-oder-erwaehnungen-ki-antworten")
+    assert.equal(await named("/about", { "x-itg-guide": "geo-agentur-auswaehlen" }), null)
+  })
   await check("/de/business/blog/<German guide> -> 307 to the unprefixed guide (unchanged)", async () => {
     const r = await call("/de/business/blog/geo-agentur-auswaehlen", { lang: "de" })
     assert.equal(r.status, 307)
