@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation"
 import { noteCrawler } from "@/lib/crawler-log"
+import { articleHref } from "@/lib/entry-attribution"
 import Link from "next/link"
 import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
@@ -307,13 +308,13 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
             <p className="text-slate-600 text-sm sm:text-base mb-6 max-w-lg mx-auto leading-relaxed">{ui.ctaText}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href={ui.links.check}
+                href={articleHref(ui.links.check, slug)}
                 className="inline-block rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-8 py-3.5 text-sm font-semibold shadow-lg shadow-violet-600/30 transition-colors"
               >
                 {ui.ctaCheck}
               </Link>
               <Link
-                href={ui.links.crawlers}
+                href={articleHref(ui.links.crawlers, slug)}
                 className="inline-block rounded-xl border border-black/10 bg-white hover:bg-[#f8f7f6] px-8 py-3.5 text-sm font-semibold transition-colors"
               >
                 {ui.ctaCrawlers}

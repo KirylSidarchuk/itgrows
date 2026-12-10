@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect, useCallback, useId } from "react"
+import { entryProps } from "@/lib/entry-attribution"
 import AiAnswers, { goToReportForm, REPORT_FORM_ID, type TeaserView } from "./AiAnswers"
 import OpenAnswersBar from "./OpenAnswersBar"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
@@ -73,7 +74,7 @@ const INVALID_ADDRESS = "That does not look like a public website address."
 
 function track(event: string, props?: Record<string, unknown>) {
   try {
-    navigator.sendBeacon("/api/track", JSON.stringify({ event, path: "/business", props, anon_id: localStorage.getItem("itg_anon") }))
+    navigator.sendBeacon("/api/track", JSON.stringify({ event, path: "/business", props: { ...entryProps(), ...props }, anon_id: localStorage.getItem("itg_anon") }))
   } catch {
     // Analytics never gets in the way.
   }

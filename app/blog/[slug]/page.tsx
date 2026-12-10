@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation"
 import { noteCrawler } from "@/lib/crawler-log"
+import { articleHref } from "@/lib/entry-attribution"
 import Link from "next/link"
 import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
@@ -133,7 +134,7 @@ function ReadNext({ current, related, prices }: { current: BlogRow; related: Blo
               yours to quote. {prices.month.label} a month plus a one-time {prices.setup.label} setup;
               the setup is included with 3 months or a year.
             </p>
-            <Link href="/" className="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-5 py-2.5 text-sm font-semibold transition-colors">
+            <Link href={articleHref("/", current.slug)} className="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-5 py-2.5 text-sm font-semibold transition-colors">
               See how it works →
             </Link>
           </>
@@ -145,7 +146,7 @@ function ReadNext({ current, related, prices }: { current: BlogRow; related: Blo
               quoting somebody. We measured our own logs: AI crawlers read our sites roughly 370
               times more often than Google does.
             </p>
-            <Link href="/" className="inline-flex items-center gap-2 text-violet-600 hover:text-violet-500 font-semibold text-sm transition-colors">
+            <Link href={articleHref("/", current.slug)} className="inline-flex items-center gap-2 text-violet-600 hover:text-violet-500 font-semibold text-sm transition-colors">
               Why assistants name some companies and not others →
             </Link>
           </>

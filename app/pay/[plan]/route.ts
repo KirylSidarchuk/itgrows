@@ -44,17 +44,21 @@ const PLANS = {
 } as const
 type Plan = (typeof PLANS)[keyof typeof PLANS]
 
-type Visit = { ua: string; q: URLSearchParams; refHost: string; ip: string }
+type Visit = { ua: string; q: URLSearchParams; refHost: string; refPath?: string; ip: string }
 
 function visit(req: NextRequest): Visit {
   let refHost = ""
+  let refPath = ""
   try {
-    refHost = new URL(req.headers.get("referer") ?? "").hostname
+    const r = new URL(req.headers.get("referer") ?? "")
+    refHost = r.hostname
+    if (/(^|\.)itgrows\.ai$/.test(refHost)) refPath = r.pathname   // our own page: which article or page sent them
   } catch {}
   return {
     ua: req.headers.get("user-agent") ?? "",
     q: req.nextUrl.searchParams,
     refHost,
+    refPath,
     ip: req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "",
   }
 }
@@ -225,6 +229,9 @@ async function noteOpen(plan: string, v: Visit, robot: string | null, via: strin
       ...(robot ? { robot } : {}),
       ...(via ? { via } : {}),
       utm: (v.q.get("utm_source") ?? "").slice(0, 40),
+      ...(v.q.get("utm_medium") ? { utm_medium: (v.q.get("utm_medium") ?? "").slice(0, 40) } : {}),
+      ...(v.q.get("utm_content") ? { utm_content: (v.q.get("utm_content") ?? "").slice(0, 120) } : {}),
+      ...(v.refPath ? { ref_path: v.refPath.slice(0, 200) } : {}),
       ref: v.refHost.slice(0, 80),
       ua: v.ua.slice(0, 160),
     }

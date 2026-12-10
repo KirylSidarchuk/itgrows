@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 import { consentedAnonId, hasConsent } from "@/components/consent/consent"
+import { notePage } from "@/lib/entry-attribution"
 
 // Stable anonymous id (localStorage) so pre-login and post-login events stitch into one journey.
 // Created only after the visitor accepts cookies; before that, events are sent without it.
@@ -95,6 +96,7 @@ export default function Analytics() {
   const pathname = usePathname()
 
   useEffect(() => {
+    notePage(pathname)
     const entry = firstOfVisit()
     send("page_view", entry
       ? { entry: true, referrer: referrerHost(), ...campaign() }

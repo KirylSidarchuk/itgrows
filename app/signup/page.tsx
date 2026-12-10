@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect, Suspense } from "react"
+import { entryProps } from "@/lib/entry-attribution"
 import { useRouter, useSearchParams } from "next/navigation"
 import { signIn } from "next-auth/react"
 import Link from "next/link"
@@ -41,7 +42,7 @@ function SignupForm() {
   // quick check to an account can be followed.
   const funnel = { from: searchParams.get("from") ?? undefined, site: aiSite || undefined }
   const sgTrack = (event: string, props?: Record<string, unknown>) => {
-    try { navigator.sendBeacon("/api/track", JSON.stringify({ event, path: "/signup", props: { ...funnel, ...props }, anon_id: localStorage.getItem("itg_anon") })) } catch {}
+    try { navigator.sendBeacon("/api/track", JSON.stringify({ event, path: "/signup", props: { ...entryProps(), ...funnel, ...props }, anon_id: localStorage.getItem("itg_anon") })) } catch {}
   }
   useEffect(() => {
     sgTrack("signup_view", { plan: planParam ?? undefined })
