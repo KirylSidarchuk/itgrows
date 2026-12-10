@@ -3,6 +3,8 @@ import { defineMessages } from "../messages"
 // app/_home/SiteFooter.tsx: the footer of the public pages. Column titles and link labels by key;
 // the addresses stay in the component. Since 30 Oct 2026 the last line is the growth guarantee's
 // footnote (growthGuarantee.ts footnote, linked to /terms#growth-guarantee), in place of the old disclaimer.
+// "guides" (10 Dec 2026): two main guides and our two main rankings; German pages link the German ones, French,
+// Spanish and Russian pages the English ones, and their labels say so.
 
 const en = {
   tagline: "We get businesses named by ChatGPT, Claude, Gemini and Perplexity, and recount every two weeks.",
@@ -15,6 +17,7 @@ const en = {
     tools: "Tools",
     linkedin: "LinkedIn & X",
     company: "Company",
+    guides: "Guides & rankings",
   },
   links: {
     check: "Check your site",
@@ -33,6 +36,10 @@ const en = {
     about: "About",
     privacy: "Privacy",
     terms: "Terms",
+    guidePillar: "Get named by ChatGPT",
+    guideGeo: "What is GEO",
+    rankingAgencies: "Best GEO agencies 2026",
+    rankingCheckers: "Best AI visibility checkers",
   },
 }
 
@@ -48,6 +55,7 @@ export default defineMessages(en, {
       tools: "Tools",
       linkedin: "LinkedIn & X",
       company: "Unternehmen",
+      guides: "Ratgeber & Rankings",
     },
     links: {
       check: "Website prüfen",
@@ -66,6 +74,10 @@ export default defineMessages(en, {
       about: "Über uns",
       privacy: "Datenschutz",
       terms: "Nutzungsbedingungen",
+      guidePillar: "In ChatGPT genannt werden",
+      guideGeo: "GEO und SEO",
+      rankingAgencies: "Beste GEO-Agenturen in Deutschland",
+      rankingCheckers: "Tools für ChatGPT-Erwähnungen",
     },
   },
   fr: {
@@ -79,6 +91,7 @@ export default defineMessages(en, {
       tools: "Outils",
       linkedin: "LinkedIn et X",
       company: "Entreprise",
+      guides: "Guides et classements",
     },
     links: {
       check: "Vérifier votre site",
@@ -97,6 +110,10 @@ export default defineMessages(en, {
       about: "À propos",
       privacy: "Confidentialité",
       terms: "Conditions",
+      guidePillar: "Être cité par ChatGPT (en anglais)",
+      guideGeo: "Qu’est-ce que le GEO (en anglais)",
+      rankingAgencies: "Meilleures agences GEO 2026 (en anglais)",
+      rankingCheckers: "Meilleurs tests de visibilité IA (en anglais)",
     },
   },
   es: {
@@ -110,6 +127,7 @@ export default defineMessages(en, {
       tools: "Herramientas",
       linkedin: "LinkedIn y X",
       company: "Empresa",
+      guides: "Guías y rankings",
     },
     links: {
       check: "Comprobar su sitio",
@@ -128,6 +146,10 @@ export default defineMessages(en, {
       about: "Quiénes somos",
       privacy: "Privacidad",
       terms: "Términos",
+      guidePillar: "Aparecer en ChatGPT (en inglés)",
+      guideGeo: "Qué es el GEO (en inglés)",
+      rankingAgencies: "Mejores agencias GEO 2026 (en inglés)",
+      rankingCheckers: "Mejores comprobadores de visibilidad en IA (en inglés)",
     },
   },
   ru: {
@@ -141,6 +163,7 @@ export default defineMessages(en, {
       tools: "Инструменты",
       linkedin: "LinkedIn и X",
       company: "Компания",
+      guides: "Гайды и рейтинги",
     },
     links: {
       check: "Проверить сайт",
@@ -159,6 +182,10 @@ export default defineMessages(en, {
       about: "О нас",
       privacy: "Конфиденциальность",
       terms: "Условия",
+      guidePillar: "Как попасть в ответы ChatGPT (на английском)",
+      guideGeo: "Что такое GEO (на английском)",
+      rankingAgencies: "Лучшие GEO-агентства 2026 (на английском)",
+      rankingCheckers: "Лучшие сервисы проверки видимости в ИИ (на английском)",
     },
   },
 })

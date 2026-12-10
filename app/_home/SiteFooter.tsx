@@ -5,6 +5,7 @@ import siteFooter from "@/lib/i18n/messages/siteFooter"
 import { localePath } from "@/lib/i18n/paths"
 import { rich } from "@/lib/i18n/rich"
 import { getLocale } from "@/lib/i18n/server"
+import { GUIDE_SLUGS, RANKINGS } from "@/lib/geo-guides"
 import CompanyLine from "@/components/CompanyLine"
 import DoNotSellLink from "@/components/consent/DoNotSellLink"
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher"
@@ -22,7 +23,12 @@ type M = (typeof siteFooter)["en"]
 // `en`: the address in English when it differs: the pricing page /pricing exists in English only (26 Nov 2026),
 // so the other languages keep the pricing block of their own home page. The method and the apps pages are
 // English only too; their labels say so in the other languages.
-const COLUMNS: { title: keyof M["titles"]; links: { href: string; en?: string; label: keyof M["links"] }[] }[] = [
+// `de`: the address on German pages when it differs: "guides" links the German guide and ranking there.
+// "guides" (10 Dec 2026, site audit): since the 09.12.2026 rebuild the home page linked no guide and no ranking
+// (decision №93 kept the page itself; links in the footer are allowed). Two main guides and our two main rankings
+// (lib/geo-guides.ts): the first of RANKINGS in each language.
+const G = "/business/blog/"
+const COLUMNS: { title: keyof M["titles"]; links: { href: string; en?: string; de?: string; label: keyof M["links"] }[] }[] = [
   {
     title: "geo",
     links: [
@@ -40,6 +46,15 @@ const COLUMNS: { title: keyof M["titles"]; links: { href: string; en?: string; l
     links: [
       { href: "/business/ai-visibility-checker", label: "visibilityChecker" },
       { href: "/business/ai-crawler-checker", label: "crawlerChecker" },
+    ],
+  },
+  {
+    title: "guides",
+    links: [
+      { href: G + GUIDE_SLUGS.pillar, de: G + GUIDE_SLUGS["de-pillar"], label: "guidePillar" },
+      { href: G + GUIDE_SLUGS["what-is-geo"], de: G + GUIDE_SLUGS["de-geo-seo"], label: "guideGeo" },
+      { href: G + RANKINGS.en[0], de: G + RANKINGS.de[0], label: "rankingAgencies" },
+      { href: G + RANKINGS.en[1], de: G + RANKINGS.de[1], label: "rankingCheckers" },
     ],
   },
   {
@@ -69,7 +84,7 @@ export default async function SiteFooter({ langSwitch = false }: { langSwitch?: 
   return (
     <footer className="bg-[#1b1916] text-slate-400 px-4 sm:px-6 pt-14 pb-8">
       <div className="max-w-6xl mx-auto">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div className="max-w-xs">
             <Link href={localePath(locale, "/")} className="inline-flex items-center gap-2 text-lg font-bold text-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,14 +98,14 @@ export default async function SiteFooter({ langSwitch = false }: { langSwitch?: 
               </div>
             )}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 lg:contents">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 lg:contents">
             {COLUMNS.map((c) => (
               <nav key={c.title} aria-label={m.titles[c.title]}>
                 <p className="text-[11px] uppercase tracking-[0.14em] font-bold text-slate-500">{m.titles[c.title]}</p>
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {c.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={localePath(locale, locale === "en" && l.en ? l.en : l.href)} className="hover:text-white transition-colors">{m.links[l.label]}</Link>
+                      <Link href={localePath(locale, (locale === "en" && l.en) || (locale === "de" && l.de) || l.href)} className="hover:text-white transition-colors">{m.links[l.label]}</Link>
                     </li>
                   ))}
                 </ul>
