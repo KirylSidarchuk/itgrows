@@ -3,7 +3,7 @@ import { noteCrawler } from "@/lib/crawler-log"
 import Link from "next/link"
 import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
-import { and, desc, eq, isNull, ne, or, sql } from "drizzle-orm"
+import { and, asc, desc, eq, gt, isNull, lt, ne, or, sql } from "drizzle-orm"
 import type { GeoPrices } from "@/lib/geo-pricing"
 import { priceArticleText } from "@/lib/geo-price-article"
 import { visitorPrice } from "@/lib/geo-price-server"
@@ -173,27 +173,33 @@ export default async function BlogPostPage({
   // keywords would be better; the table has no index for it, so recency is the cheap honest
   // version rather than a slow clever one. Only live posts (a merged one would just redirect) in
   // this post's language.
+  // Then the post published just before this one and the one just after (10 Dec 2026): with the two
+  // newest only, every post linked to the same two and an older post kept one internal link, from
+  // /blog (90 of 108 older posts; Search Console saw no article among its internal link targets).
+  // Neighbours in time give every post two lasting links and a chain through the whole blog.
   const lang = post?.lang ?? "en"
-  const related = post
-    ? await db
-        .select({
-          slug: blogPosts.slug,
-          title: blogPosts.title,
-          siteSlug: blogPosts.siteSlug,
-          keyword: blogPosts.keyword,
-        })
-        .from(blogPosts)
-        .where(
-          and(
-            eq(blogPosts.siteSlug, post.siteSlug ?? "itgrows"),
-            ne(blogPosts.slug, slug),
-            isNull(blogPosts.redirectTo),
-            sql`coalesce(${blogPosts.lang}, 'en') = ${lang}`,
-          ),
-        )
-        .orderBy(desc(blogPosts.publishedAt))
-        .limit(2)
-    : []
+  const relatedCols = {
+    slug: blogPosts.slug,
+    title: blogPosts.title,
+    siteSlug: blogPosts.siteSlug,
+    keyword: blogPosts.keyword,
+  }
+  const sameBlog = post
+    ? and(
+        eq(blogPosts.siteSlug, post.siteSlug ?? "itgrows"),
+        ne(blogPosts.slug, slug),
+        isNull(blogPosts.redirectTo),
+        sql`coalesce(${blogPosts.lang}, 'en') = ${lang}`,
+      )
+    : undefined
+  const [newest, older, newer] = post
+    ? await Promise.all([
+        db.select(relatedCols).from(blogPosts).where(sameBlog).orderBy(desc(blogPosts.publishedAt)).limit(2),
+        db.select(relatedCols).from(blogPosts).where(and(sameBlog, lt(blogPosts.publishedAt, post.publishedAt))).orderBy(desc(blogPosts.publishedAt)).limit(1),
+        db.select(relatedCols).from(blogPosts).where(and(sameBlog, gt(blogPosts.publishedAt, post.publishedAt))).orderBy(asc(blogPosts.publishedAt)).limit(1),
+      ])
+    : [[], [], []]
+  const related = [...newest, ...older, ...newer].filter((r, i, all) => all.findIndex((x) => x.slug === r.slug) === i)
 
   if (!post) {
     notFound()
@@ -233,6 +239,18 @@ export default async function BlogPostPage({
       : {}),
   }
 
+  // Home > blog > this post (10 Dec 2026: Search Console saw breadcrumbs on 4 pages, none on the posts).
+  const blogBase = post.siteSlug === "itgrows-business" ? "/business/blog" : "/blog"
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ItGrows", item: "https://www.itgrows.ai/" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `https://www.itgrows.ai${blogBase}` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `https://www.itgrows.ai/blog/${slug}` },
+    ],
+  }
+
   const faqItems = extractFaq(content)
 
   const faqSchema = faqItems.length > 0
@@ -263,6 +281,10 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script

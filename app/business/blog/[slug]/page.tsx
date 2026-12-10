@@ -7,7 +7,7 @@ import { and, desc, eq, isNull, ne, sql } from "drizzle-orm"
 import sanitizeHtml from "sanitize-html"
 import type { Metadata } from "next"
 import AboutItGrows from "@/components/geo/AboutItGrows"
-import { liveGuides } from "@/components/geo/guide-data"
+import { liveGuides, rankingGuides } from "@/components/geo/guide-data"
 import { guideAlternates, keepReadingCandidates } from "@/lib/geo-guides"
 import CompanyLine from "@/components/CompanyLine"
 import { priceArticleText } from "@/lib/geo-price-article"
@@ -37,6 +37,8 @@ const UI = {
     ctaCheck: "Check my AI visibility →",
     ctaCrawlers: "Am I blocking AI crawlers?",
     keepReading: "Keep reading",
+    rankings: "Our rankings",
+    crumbBlog: "AI visibility guides",
     home: "ItGrows for Business",
     // Our site in the post's language (the GEO site is translated: /de, 2f44505).
     links: { home: "/", all: "/business/blog", check: "/business/ai-visibility-checker", crawlers: "/business/ai-crawler-checker" },
@@ -53,6 +55,8 @@ const UI = {
     ctaCheck: "Meine KI-Sichtbarkeit prüfen →",
     ctaCrawlers: "Sperre ich KI-Crawler aus?",
     keepReading: "Weiterlesen",
+    rankings: "Unsere Rankings",
+    crumbBlog: "Ratgeber KI-Sichtbarkeit",
     home: "ItGrows für Unternehmen",
     links: { home: "/de", all: "/business/blog#de", check: "/de/business/ai-visibility-checker", crawlers: "/de/business/ai-crawler-checker" },
   },
@@ -169,6 +173,9 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
           .orderBy(desc(blogPosts.publishedAt))
           .limit(8)
   const related = [...picked, ...newest.filter((r) => !picked.some((p) => p.slug === r.slug))].slice(0, 4)
+  // Our rankings of this language (lib/geo-guides.ts RANKINGS), 10 Dec 2026: since the 09.12.2026 home rebuild
+  // they were linked only from /business/blog. Not the guide itself and not one already in "Keep reading".
+  const rankings = (await rankingGuides(guideLang)).filter((r) => r.slug !== slug && !related.some((x) => x.slug === r.slug))
 
   // This visitor's price (the price test, lib/geo-pricing.ts) in the article's own price sentences, its
   // FAQ data included; the stored text and the markdown alternate stay as they are (lib/geo-price-article.ts).
@@ -197,6 +204,17 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
     ...(post.coverImageUrl ? { image: `${BASE}/api/blog/image/${post.id}` } : {}),
   }
 
+  // Home > guides > this guide (10 Dec 2026: Search Console saw breadcrumbs on 4 pages, none on the guides).
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "ItGrows", item: `${BASE}${ui.links.home}` },
+      { "@type": "ListItem", position: 2, name: ui.crumbBlog, item: `${BASE}/business/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${BASE}/business/blog/${slug}` },
+    ],
+  }
+
   const faqItems = extractFaq(content)
 
   const faqSchema =
@@ -223,6 +241,7 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
           case. React moves it into <head>. */}
       <meta httpEquiv="content-language" content={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
@@ -316,6 +335,21 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
                   </Link>
                 ))}
               </div>
+            </div>
+          )}
+
+          {rankings.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">{ui.rankings}</h2>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                {rankings.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/business/blog/${r.slug}`} className="text-violet-700 hover:underline leading-snug">
+                      {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

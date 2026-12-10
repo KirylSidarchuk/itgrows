@@ -73,9 +73,11 @@ const PLANNED_GERMAN_GUIDES = [
 ] as const
 
 /** Our own rankings ("best …" lists with ItGrows first, said at the top of each) per language, in this
- *  order: the home page links them under its main guides. Slugs of the live articles in /sitemap.xml
- *  (25 Nov 2026). The German ones are German at the edge too (GERMAN_GUIDE_SLUGS below): they were
- *  missing there and were served with <html lang="en">. */
+ *  order. Slugs of the live articles in /sitemap.xml (25 Nov 2026; the last three English ones added
+ *  10 Dec 2026). Since the 09.12.2026 home rebuild the home page no longer links them; the "Our rankings"
+ *  list on every /blog post (components/geo/AiVisibilityGuides.tsx) and every /business/blog guide does.
+ *  The German ones are German at the edge too (GERMAN_GUIDE_SLUGS below): they were missing there and
+ *  were served with <html lang="en">. */
 export const RANKINGS: Record<GuideLang, readonly string[]> = {
   en: [
     "best-geo-agencies-2026",
@@ -84,6 +86,9 @@ export const RANKINGS: Record<GuideLang, readonly string[]> = {
     "best-geo-agencies-for-small-businesses",
     "best-geo-agencies-for-law-firms",
     "best-geo-agencies-for-dental-practices",
+    "best-geo-agencies-for-b2b-saas",
+    "best-geo-agencies-for-home-services",
+    "best-ai-visibility-tools-for-ecommerce",
   ],
   de: ["beste-geo-agenturen-deutschland", "tools-die-zeigen-ob-chatgpt-ihre-marke-erwaehnt"],
 }
