@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/blog/sites/magiscan-app/:slug", destination: "https://magiscan.app/blog/:slug", permanent: true },
+      // 11.12.2026: a click of the AI-visibility campaign that Google sends to "/" (not to the ad's /business, as on
+      // 11 Dec, 12:44) goes to /business with its query, not to the LinkedIn/X product below.
+      { source: "/", has: [{ type: "query", key: "gad_campaignid", value: "24383134719" }], destination: "/business", permanent: false },
       // Ad clicks are for the LinkedIn/X product, which left "/" for /personal on 22 Oct 2026.
       { source: "/", has: [{ type: "query", key: "gclid" }], destination: "/personal", permanent: false },
       { source: "/", has: [{ type: "query", key: "gbraid" }], destination: "/personal", permanent: false },

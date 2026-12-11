@@ -50,7 +50,6 @@ import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
 // the footer never carry "reveal".
 
 const BASE = "https://www.itgrows.ai"
-const OPENAI_CLAIM_HELP = "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
 
 // The page is rendered per request: /de, /fr, /es and /ru are this same page, told apart by the
 // language middleware.ts puts on the request (lib/i18n). What used to be cached for an hour with the
@@ -93,7 +92,7 @@ export default async function Home() {
     { q: m.faqFastQ, a: m.faqFastA },
     { q: m.faqCostQ, a: m.faqCostA(labels.month, labels.setup, labels.quarter) },
     { q: m.faqWorkQ, a: `${m.faqWorkPre} ${g.line} ${m.faqWorkPost}` },
-    { q: m.faqClaimQ, a: m.faqClaimA, source: OPENAI_CLAIM_HELP },
+    { q: m.faqClaimQ, a: m.faqClaimA },
   ]
   // 09.12.2026 copy and design pass: the page shows four (homeV2.faq); the FAQPage data keeps every question.
   const FAQ_ALL = [...v.faq, ...FAQ_TOP.map(({ q, a }) => ({ q, a })), ...FAQ.filter((f) => !FAQ_TOP.some((x) => x.q === f.q))].filter(
@@ -262,8 +261,10 @@ export default async function Home() {
                     {f.a}
                     {i === v.faq.length - 1 && (
                       <>
-                        {" "}
-                        <a href={OPENAI_CLAIM_HELP} target="_blank" rel="noopener" className="underline hover:text-[#1b1916]">
+                        {/* 11.12.2026 (coordinator, ad funnel): no link out to OpenAI's setup help. An ad visitor clicked
+                            the call link, then left through that help page two minutes later. The profile is a small part
+                            of the job, so the answer says so and offers the call instead. */}
+                        <a href={callUrl("home-faq-claim")} target="_blank" rel="noopener" className="mt-3 block text-violet-700 font-semibold hover:underline">
                           {v.faqSource}
                         </a>
                       </>
