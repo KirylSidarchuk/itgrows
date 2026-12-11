@@ -293,6 +293,8 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
                 allowedAttributes: {
                   ...sanitizeHtml.defaults.allowedAttributes,
                   img: ["src", "alt", "class"],
+                  // rel keeps "sponsored" on links to partners (Hikoo, 11 Dec 2026) and "noopener" on external links
+                  a: ["href", "name", "target", "rel"],
                   "*": ["class"],
                 },
               }),
