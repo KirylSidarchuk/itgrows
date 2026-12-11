@@ -177,6 +177,11 @@ async function openCheckout(plan: string, p: Plan, v: Visit, via: "button" | nul
 //     Sec-Fetch-Mode, which every one of them has sent on https navigations since Chrome 76 (2019), tagged link or not:
 //     most likely a script wearing Chrome's agent string (the tagged links are public: the home page, llms.txt, the
 //     agent tools). Also the button page: if a real browser ever lands here, it costs one click, not a loop.
+//   agent (quoted): the agent string itself starts with a quote mark ("Mozilla/5.0 …), a script that pasted it from a
+//     config file with the quotes; no browser sends that. 10–11.12.2026: five Telegram notes for /pay/998 and /pay/1497,
+//     each time a new address, no page view, no payment;
+//   old-ios: iPhone OS 13_2_3 with Version/13.0.3 (iOS of 2019), the stock agent string of link scanners; 10–11.12.2026
+//     six opens, new address each time, no page view, no payment. A person on such a phone gets the button page.
 function robotReason(req: NextRequest, v: Visit): string | null {
   const { ua, q, refHost } = v
   if (
@@ -185,9 +190,11 @@ function robotReason(req: NextRequest, v: Visit): string | null {
     /(?<!cu)bot|crawl|spider|slurp|preview|scanner|python|curl|wget|headless|httpclient|okhttp|go-http|facebookexternalhit|whatsapp|axios|node-fetch|undici|aiohttp|httpx|libwww|java\//i.test(ua)
   )
     return "agent"
+  if (/^\s*["']/.test(ua)) return "agent"
   const purpose = `${req.headers.get("sec-purpose") ?? ""} ${req.headers.get("purpose") ?? ""} ${req.headers.get("x-purpose") ?? ""}`
   if (/prefetch|prerender|preview/i.test(purpose)) return "prefetch"
   if (/Chrome\/\d/.test(ua) && !req.headers.get("sec-fetch-mode")) return "no-fetch-metadata"
+  if (/iPhone OS 13_2_3 /.test(ua) && /Version\/13\.0\.3 /.test(ua)) return "old-ios"
   if (!q.get("utm_source") && /(^|\.)itgrows\.ai$/i.test(refHost)) return "own-page-untagged"
   return null
 }
