@@ -24,6 +24,7 @@ import { t } from "@/lib/i18n/messages"
 import { localizedMetadata } from "@/lib/i18n/metadata"
 import { MAIN_BUTTON } from "@/components/geo/motion"
 import AiLogos from "@/components/geo/AiLogos"
+import AnswerExample from "./_home/AnswerExample"
 import HeaderCta from "@/components/geo/HeaderCta"
 import homeV2 from "@/lib/i18n/messages/homeV2"
 import { absoluteUrl, localePath } from "@/lib/i18n/paths"
@@ -202,7 +203,7 @@ export default async function Home() {
           </div>
         </nav>
 
-        {/* Block 1, the first screen: the question, the four tools, one line with the price, the check. */}
+        {/* Block 1, the first screen: the question, the four tools, a real ChatGPT answer that names someone else (12.12), the check, one line with the price. */}
         <section id="geo-check" className="relative px-4 sm:px-6 pt-7 sm:pt-14 pb-12 sm:pb-16 scroll-mt-16 bg-gradient-to-b from-violet-50/70 to-transparent">
           <div className="max-w-[640px] mx-auto text-center">
             <h1 className="text-[30px] leading-[36px] sm:text-[52px] sm:leading-[60px] font-extrabold tracking-tight">
@@ -211,8 +212,9 @@ export default async function Home() {
               })}
             </h1>
             <AiLogos className="mt-4" />
-            <p className="mt-4 mb-6 text-base sm:text-lg leading-6 sm:leading-7 text-slate-600">{v.sub(labels.month)}</p>
+            <AnswerExample asks={v.exAsks} missing={v.exMissing} note={v.exNote} />
             <AuditForm />
+            <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(labels.month)}</p>
             <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
                 {v.proof}
