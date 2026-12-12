@@ -211,7 +211,7 @@ export default async function Home() {
                 g: (c) => <span className="text-violet-700">{c}</span>,
               })}
             </h1>
-            <AiLogos className="mt-4" />
+            <AiLogos className="mt-3 sm:mt-4" />
             <AnswerExample asks={v.exAsks} missing={v.exMissing} note={v.exNote} />
             <AuditForm />
             <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(labels.month)}</p>

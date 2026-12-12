@@ -31,19 +31,19 @@ function highlight(text: string) {
 
 export default function AnswerExample({ asks, missing, note }: { asks: string; missing: string; note: string }) {
   return (
-    <figure className="mt-5 mb-5 text-left rounded-2xl border border-slate-200 bg-white shadow-sm p-3.5 sm:p-5" aria-label={note}>
+    <figure className="mt-3 mb-3.5 sm:mt-5 sm:mb-5 text-left rounded-2xl border border-slate-200 bg-white shadow-sm px-3 py-2.5 sm:p-5" aria-label={note}>
       <div className="flex justify-end">
         <p className="max-w-[85%] rounded-2xl rounded-br-md bg-slate-100 px-3 py-2 text-[13px] sm:text-sm text-slate-800">
           <span className="block text-[11px] text-slate-500">{asks}</span>
           {QUESTION}
         </p>
       </div>
-      <blockquote className="mt-2.5 flex gap-2.5 text-[13px] leading-5 sm:text-[15px] sm:leading-6 text-slate-800">
+      <blockquote className="mt-2 flex gap-2.5 text-[13px] leading-5 sm:text-[15px] sm:leading-6 text-slate-800">
         <span aria-hidden className="mt-0.5 h-6 w-6 shrink-0 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center">AI</span>
         <span>{highlight(ANSWER)}</span>
       </blockquote>
-      <p className="mt-3 rounded-lg bg-rose-50 px-3 py-1.5 text-[13px] sm:text-sm font-semibold text-rose-700">✕ {missing}</p>
-      <figcaption className="mt-2 text-[11px] text-slate-400">{note}</figcaption>
+      <p className="mt-2 sm:mt-3 rounded-lg bg-rose-50 px-3 py-1 sm:py-1.5 text-[13px] sm:text-sm font-semibold text-rose-700">✕ {missing}</p>
+      <figcaption className="mt-1 sm:mt-2 text-[11px] text-slate-400">{note}</figcaption>
     </figure>
   )
 }
