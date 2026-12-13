@@ -8,9 +8,15 @@ const rows = (r: unknown): Row[] => (Array.isArray(r) ? (r as Row[]) : ((r as { 
 
 export async function GET(req: NextRequest) {
   const session = await auth()
-  if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-
   const { searchParams } = new URL(req.url)
+  if (!session?.user?.id) {
+    // 13.12: the "Reconnect LinkedIn" email links here. Opened on a phone where the customer is not
+    // signed in, this used to answer a bare {"error":"Unauthorized"} page (Wasim, token expired 05.12).
+    // Send them to sign in instead; the cabinet then starts the reconnect itself (?reconnect=linkedin).
+    const back = searchParams.get("type") === "company" ? "/cabinet?reconnect=linkedin-company" : "/cabinet?reconnect=linkedin"
+    return NextResponse.redirect(`${process.env.NEXTAUTH_URL}/login?callbackUrl=${encodeURIComponent(back)}`)
+  }
+
   const type = searchParams.get("type") === "company" ? "company" : "personal"
 
   // Re-running this flow is destructive: LinkedIn issues one token per app+member, so a second

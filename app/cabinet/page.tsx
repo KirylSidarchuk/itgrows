@@ -1213,6 +1213,7 @@ function LinkedInPageContent() {
 
   const connected = searchParams.get("connected")
   const alreadyConnected = searchParams.get("already_connected")
+  const reconnect = searchParams.get("reconnect")
 
   // Replacing a live connection is irreversible the moment LinkedIn is authorised: it revokes the
   // old token there and then. Finishing the flow replaces it; abandoning it halfway leaves the
@@ -1302,6 +1303,13 @@ function LinkedInPageContent() {
     } catch { /* malformed handoff — ignore */ }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // 13.12: a signed-out customer who opened "Reconnect LinkedIn" comes back here after signing in;
+  // carry on to LinkedIn. The connect route itself declines when the current token still works.
+  useEffect(() => {
+    if (reconnect === "linkedin") window.location.replace("/api/linkedin/connect?type=personal")
+    else if (reconnect === "linkedin-company") window.location.replace("/api/linkedin/connect?type=company")
+  }, [reconnect])
 
   useEffect(() => {
     if (connected === "1") {
