@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { linkedinAccounts, linkedinPosts, linkedinBriefs, users } from "@/lib/db/schema"
-import { eq, and, inArray, isNull } from "drizzle-orm"
+import { eq, and, inArray, isNull, sql } from "drizzle-orm"
 import { checkGenerateRateLimit } from "@/lib/rate-limit"
 import { hasAccess } from "@/lib/access"
 import { buildLinkedInPrompt, buildPostHashtags } from "@/lib/linkedin-generate"
@@ -40,12 +40,15 @@ interface GenerateLinkedInRequest {
 }
 
 export async function POST(req: NextRequest) {
+  let failUserId: string | null = null
+  const started = Date.now()
   try {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
     const userId = session.user.id
+    failUserId = userId
 
     // Check subscription or trial
     const [user] = await db.select({ subscriptionPlan: users.subscriptionPlan, subscriptionStatus: users.subscriptionStatus, trialEndsAt: users.trialEndsAt, cancelAtPeriodEnd: users.cancelAtPeriodEnd, subscriptionEndDate: users.subscriptionEndDate })
@@ -312,6 +315,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ posts: insertedPosts, count: insertedPosts.length })
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error"
+    // 13.12: a customer clicked "Generate" and got nothing; the error left no trace. Record it.
+    if (failUserId) {
+      await db.execute(sql`INSERT INTO analytics_events (user_id, event, path, props) VALUES (${failUserId}, linkedin_generate_fail, /api/linkedin/generate, ${JSON.stringify({ error: message.slice(0, 300), ms: Date.now() - started })}::jsonb)`).catch(() => {})
+    }
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }
