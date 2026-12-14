@@ -98,7 +98,7 @@ function guide(forwarded: Headers, slug: string): NextResponse {
 // dental practices exists in German alone. Marked German like a German guide: the language header and
 // Content-Language, no cookie, no redirect. /de/business/kieferorthopaedie is sent here by lib/i18n/middleware.ts
 // (307 to the unprefixed address, as for every page that is not localized).
-const GERMAN_PAGES = /^\/business\/(kieferorthopaedie|kieferorthopaedie\/beispielbericht|partner)\/?$/
+const GERMAN_PAGES = /^\/business\/(kieferorthopaedie|kieferorthopaedie\/beispielbericht|aesthetische-chirurgie|partner)\/?$/
 
 function germanPage(forwarded: Headers): NextResponse {
   const headers = new Headers(forwarded)
@@ -215,6 +215,7 @@ export const config = {
     // A German-only page: marked German (GERMAN_PAGES above).
     "/business/kieferorthopaedie",
     "/business/kieferorthopaedie/beispielbericht",
+    "/business/aesthetische-chirurgie",
     "/business/partner",
     "/about",
     "/login",
