@@ -56,10 +56,10 @@ export default function ImpressumPage() {
           <section>
             <h2 className="font-bold">Datenschutz und Nutzungsbedingungen</h2>
             <p className="mt-1">
-              <a className="underline" href="/privacy">
+              <a className="underline" href="/business/datenschutz">
                 Datenschutzerklärung
-              </a>{" "}
-              und{" "}
+              </a>
+              ;{" "}
               <a className="underline" href="/terms">
                 Nutzungsbedingungen
               </a>{" "}

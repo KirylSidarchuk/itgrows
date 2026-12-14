@@ -219,7 +219,7 @@ export default function CookieBanner() {
                 {de ? (
                   rich(c.short, {
                     link: (chunk) => (
-                      <Link href="/privacy#cookies" className="underline text-violet-400 hover:text-violet-300 transition-colors">
+                      <Link href="/business/datenschutz#cookies" className="underline text-violet-400 hover:text-violet-300 transition-colors">
                         {chunk}
                       </Link>
                     ),

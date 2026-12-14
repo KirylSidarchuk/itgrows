@@ -54,7 +54,7 @@ export default async function ToolShell({ children, guaranteeFootnote = false }:
           {locale === "de" && (
             <p className="mt-2">
               <Link href="/business/impressum" className="hover:text-[#1b1916]">Impressum</Link> ·{" "}
-              <Link href="/privacy" className="hover:text-[#1b1916]">Datenschutz</Link> ·{" "}
+              <Link href="/business/datenschutz" className="hover:text-[#1b1916]">Datenschutz</Link> ·{" "}
               <Link href="/terms" className="hover:text-[#1b1916]">Nutzungsbedingungen</Link>
             </p>
           )}
