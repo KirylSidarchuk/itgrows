@@ -50,6 +50,14 @@ export default async function ToolShell({ children, guaranteeFootnote = false }:
           {/* The pricing page is English only (26 Nov 2026); the other languages keep the pricing block of their home page. */}
           <Link href={locale === "en" ? "/pricing" : localePath(locale, "/#geo-pricing")} className="hover:text-[#1b1916]">{m.pricing}</Link> ·{" "}
           <Link href="/business/blog" className="hover:text-[#1b1916]">{m.guides}</Link>
+          {/* German pages: Impressum and privacy one click away (§ 5 DDG, 14 Dec 2026). */}
+          {locale === "de" && (
+            <p className="mt-2">
+              <Link href="/business/impressum" className="hover:text-[#1b1916]">Impressum</Link> ·{" "}
+              <Link href="/privacy" className="hover:text-[#1b1916]">Datenschutz</Link> ·{" "}
+              <Link href="/terms" className="hover:text-[#1b1916]">Nutzungsbedingungen</Link>
+            </p>
+          )}
           <CompanyLine className="mt-2" />
           {guaranteeFootnote && (
             <p className="mt-3 text-xs text-slate-600">

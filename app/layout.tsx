@@ -101,12 +101,22 @@ const GOOGLE_TAG_INIT = `
   gtag('set', 'url_passthrough', true);
   gtag('js', new Date());
   gtag('config', ID);
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  (document.head || document.documentElement).appendChild(s);
+  // German pages (<html lang="de">, 14 Dec 2026, TTDSG section 25): gtag.js itself loads only after "Accept",
+  // not just with consent denied. Everywhere else it loads at once, as before.
+  var loaded = false;
+  function loadTag() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  var german = false;
+  try { german = document.documentElement.lang === 'de'; } catch (e) {}
+  if (!german || choice === 'accepted') loadTag();
   w.itgGoogleTag = {
-    load: function () { gtag('consent', 'update', consent(true)); },
+    load: function () { gtag('consent', 'update', consent(true)); loadTag(); },
     discard: function () { gtag('consent', 'update', consent(false)); }
   };
 })();
