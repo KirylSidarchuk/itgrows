@@ -76,7 +76,11 @@ export default function CookieBanner() {
   const settingsOpen = useSettingsOpen()
   const [details, setDetails] = useState(false)
   const [analyticsOn, setAnalyticsOn] = useState<boolean | null>(null)
-  const c = t(usePageLocale(), ns)
+  const pageLocale = usePageLocale()
+  const c = t(pageLocale, ns)
+  // German pages (14 Dec 2026, the Google Ads test for German practices): the wide banner speaks German too,
+  // with the phone banner's words. Other languages keep the production banner's English, as before.
+  const de = pageLocale === "de"
   const pathname = usePathname()
   const geo = isGeoPage(pathname)
   const authPage = /^\/(?:(?:de|fr|es|ru)\/)?(?:login|signup)\/?$/.test(pathname ?? "")
@@ -212,8 +216,20 @@ export default function CookieBanner() {
           {!showSettings ? (
             <div className="max-w-6xl mx-auto hidden sm:flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-slate-200 leading-relaxed">
-                {BANNER_TEXT}{" "}
-                {policyLink}
+                {de ? (
+                  rich(c.short, {
+                    link: (chunk) => (
+                      <Link href="/privacy#cookies" className="underline text-violet-400 hover:text-violet-300 transition-colors">
+                        {chunk}
+                      </Link>
+                    ),
+                  })
+                ) : (
+                  <>
+                    {BANNER_TEXT}{" "}
+                    {policyLink}
+                  </>
+                )}
               </p>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <button
@@ -221,21 +237,21 @@ export default function CookieBanner() {
                   onClick={() => setDetails(true)}
                   className="px-1 py-2 text-sm text-slate-300 underline hover:text-white transition-colors"
                 >
-                  Cookie settings
+                  {de ? c.settings : "Cookie settings"}
                 </button>
                 <button
                   type="button"
                   onClick={() => done("declined")}
                   className="px-4 py-2 text-sm rounded border border-slate-600 bg-transparent text-slate-200 hover:bg-slate-700 transition-colors"
                 >
-                  Decline
+                  {de ? c.decline : "Decline"}
                 </button>
                 <button
                   type="button"
                   onClick={() => done("accepted")}
                   className="px-4 py-2 text-sm rounded bg-violet-600 text-white hover:bg-violet-500 transition-colors font-medium"
                 >
-                  Accept all
+                  {de ? c.accept : "Accept all"}
                 </button>
               </div>
             </div>
