@@ -6,6 +6,7 @@ import ContactForm from "./business/ContactForm"
 import { callUrl } from "@/lib/booking"
 import Cases from "./_home/Cases"
 import HashForward from "./_home/HashForward"
+import ProductHuntBanner from "./_home/ProductHuntBanner"
 import PaidBanner from "./_home/PaidBanner"
 import SignIn from "./_home/SignIn"
 import SiteFooter from "./_home/SiteFooter"
@@ -182,6 +183,7 @@ export default async function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <HashForward />
         <PaidBanner />
+        <ProductHuntBanner en={locale === "en"} />
 
         <nav className="border-b border-black/10 px-4 sm:px-6 py-3 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
           <div className="max-w-[1040px] mx-auto flex items-center justify-between gap-4 h-10">
