@@ -166,7 +166,7 @@ function weeklyEmail(first: string, domain: string, business: string, s: WeeklyS
 ${lines.length ? `<p style="margin-bottom:4px"><strong>What changed</strong></p><ul style="margin-top:0;padding-left:18px">${lines.map((l) => `<li>${l}</li>`).join("")}</ul>` : "<p>No changes since the last check.</p>"}
 <p style="color:#555;font-size:13px">One check is noise; the average of the last 4 checks is the signal.</p>
 ${button("See details →", `${REPORT}?site=${encodeURIComponent(domain)}`)}`,
-    `<p style="font-size:12px;color:#999;margin-top:24px">You get this every two weeks because you follow ${esc(domain)} on ItGrows. <a href="${unsub}" style="color:#999">Unsubscribe</a></p>`
+    `<p style="font-size:12px;color:#999;margin-top:24px">You get this after each check because you follow ${esc(domain)} on ItGrows. <a href="${unsub}" style="color:#999">Unsubscribe</a></p>`
   )
   return { subject, html }
 }
