@@ -244,6 +244,24 @@ async function noteOpen(plan: string, v: Visit, robot: string | null, via: strin
     }
     const mine = rows(await db.execute(sql`INSERT INTO analytics_events (event, path, props) VALUES ('pay_open', ${`/pay/${plan}`}, ${JSON.stringify(props)}::jsonb) RETURNING id`))[0]?.id
     if (robot) return false
+    // A link scanner opens every payment link in a message at once (16.12.2026: /pay/1497 and /pay/998 from one
+    // address 0.09 s apart, a plain desktop Chrome agent, nothing else from that address). A person opens one link
+    // and reads the page. So wait a moment, and if the same address opened another plan within 3 seconds of this
+    // open, mark this row a scanner and stay quiet. Not for the click on the robot page (via): that is a person.
+    if (!via && mine) {
+      await new Promise((r) => setTimeout(r, 4000))
+      const twin = rows(
+        await db.execute(sql`
+          SELECT o.id FROM analytics_events o, analytics_events m
+          WHERE m.id = ${mine} AND o.event = 'pay_open' AND o.props->>'ip' = ${h} AND o.props->>'plan' <> ${plan}
+            AND o.props->>'via' IS NULL AND abs(extract(epoch FROM o.created_at - m.created_at)) <= 3
+          LIMIT 1`),
+      )[0]?.id
+      if (twin) {
+        await db.execute(sql`UPDATE analytics_events SET props = props || '{"robot":"scanner"}'::jsonb WHERE id = ${mine}`)
+        return false
+      }
+    }
     const first = rows(
       await db.execute(sql`
         SELECT id FROM analytics_events
