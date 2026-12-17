@@ -29,11 +29,13 @@ export const OG_PERSONAL = { url: "https://www.itgrows.ai/og-image.png", width: 
 // there was no other profile (OMR Reviews, Clutch, Product Hunt, SaaSHub: 404; Wikidata: no item); add each one
 // here once it exists and opens. No postal address here: ItGrows is run by Magiscan Inc. (components/CompanyLine.tsx).
 // 30 Nov 2026: our G2 profile (seller ItGrows, SEO Services), found live on g2.com search.
+// 17 Dec 2026: our public facts repository on GitHub (decision VOS No 167, test until 14 Jan 2027).
 // 10 Dec 2026: our Clutch profile, "Profile status: Published" in the vendor dashboard, opens without signing in.
 export const ORGANIZATION_SAME_AS = [
   "https://www.linkedin.com/company/itgrowsai/",
   "https://www.g2.com/products/itgrows/reviews",
   "https://clutch.co/profile/itgrows",
+  "https://github.com/KirylSidarchuk/itgrows-ai-visibility",
 ] as const
 
 export const ORGANIZATION = {

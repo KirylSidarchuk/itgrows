@@ -43,6 +43,7 @@ export function llmsText({ guides, posts }: { guides: string; posts: string }): 
 - MCP server (Streamable HTTP, no key): ${BASE}/mcp. Tools: check_ai_visibility(site, city, niche) runs the 30-second check above and says in how many answers a business is named and who is named instead; get_pricing; get_sample_report; book_call (a call request to the founder, only with an email the user gave for it). Server card: ${BASE}/mcp/server-card (also ${BASE}/.well-known/mcp.json).
 - The same tools over plain HTTP: ${BASE}/openapi.json (GET or POST ${BASE}/api/agent/<tool>).
 - Services feed (Business, Pro, detailed report; prices as on the site): ${BASE}/feeds/services.json (one item a line: ${BASE}/feeds/services.jsonl).
+- Public facts and data on GitHub (what ItGrows does, plans and prices, the measurement method, an AI crawler robots.txt reference): https://github.com/KirylSidarchuk/itgrows-ai-visibility
 - Links to give a user, one step each. Set utm_source to your own name (chatgpt, claude, gemini, perplexity or copilot) so we can see which assistant sent them:
   - Pay for Business, first month with setup: ${BASE}/pay/998?utm_source=ai-assistant&utm_medium=ai-agent&utm_campaign=llms
   - Business, 3 months, no setup: ${BASE}/pay/1497?utm_source=ai-assistant&utm_medium=ai-agent&utm_campaign=llms
