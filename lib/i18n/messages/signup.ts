@@ -17,7 +17,7 @@ const en = {
   metaDescription: "AI visibility for companies, and LinkedIn and X posts for founders.",
 
   // Heading, by variant
-  planTitle: "Start the AI visibility plan",
+  planTitle: "Start with the AI Visibility Audit",
   planLead: (audit: string, sprint: string) =>
     `First your account, then your site: the audit and the sprint are built from its report. The AI Visibility Audit is ${audit}; the 90-Day Sprint is ${sprint}.`,
   // From the quick check with its site: the account opens the check's other answers
@@ -25,7 +25,7 @@ const en = {
   answersLead: "No card needed. Right after sign-up: the other 4 answers and everyone named instead of you. In a few minutes: 20 questions across ChatGPT, Claude, Gemini and Perplexity. The full report is included with an account.",
   // From the quick check without a site
   reportTitle: (site: string) => (site ? `Your detailed AI report for ${site}` : "Your detailed AI report"),
-  reportLead: "No card needed. We put 20 buyer questions to ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead of you, the sites they quote, and our plan for your site. The full report is included with an account.",
+  reportLead: "No card needed. We put 20 buyer questions to ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead of you and the sites they quote. The full report is included with an account.",
   // LinkedIn/X trial: <b> is bold. The other languages call only the quick check and the detailed
   // report free (owner's rule for the translated site), never the account or the trial: they name the
   // trial and "no card".
@@ -88,13 +88,13 @@ export default defineMessages(en, {
   de: {
     metaDescription: "KI-Sichtbarkeit für Unternehmen sowie LinkedIn- und X-Posts für Gründer.",
 
-    planTitle: "Den KI-Sichtbarkeitsplan starten",
+    planTitle: "Mit dem Audit der KI-Sichtbarkeit starten",
     planLead: (audit, sprint) =>
       `Zuerst Ihr Konto, dann Ihre Website: Audit und Sprint bauen auf dem Bericht zu Ihrer Website auf. Das Audit der KI-Sichtbarkeit kostet ${audit}, der 90-Tage-Sprint ${sprint}.`,
     answersTitle: (site) => `Alle 5 Antworten für ${site} öffnen`,
     answersLead: "Keine Kreditkarte nötig. Direkt nach der Registrierung: die übrigen 4 Antworten und alle, die statt Ihnen genannt werden. Nach wenigen Minuten: 20 Fragen an ChatGPT, Claude, Gemini und Perplexity. Der vollständige Bericht ist mit einem Konto inklusive.",
     reportTitle: (site) => (site ? `Ihr ausführlicher KI-Bericht für ${site}` : "Ihr ausführlicher KI-Bericht"),
-    reportLead: "Keine Kreditkarte nötig. Wir stellen ChatGPT, Claude, Gemini und Perplexity 20 Fragen, wie Ihre Kunden sie stellen: jede Antwort, wer statt Ihnen genannt wird, welche Websites zitiert werden, und unser Maßnahmenplan für Ihre Website. Der vollständige Bericht ist mit einem Konto inklusive.",
+    reportLead: "Keine Karte nötig. Wir stellen ChatGPT, Claude, Gemini und Perplexity 20 Kundenfragen: jede Antwort, wer statt Ihnen genannt wird und welche Websites sie zitieren. Der vollständige Bericht ist mit einem Konto inklusive.",
     handoffTitle: "Nur noch ein Schritt — sichern Sie sich Ihre Posts",
     handoffLead: (n) =>
       `${n > 1 ? `Ihre ${n} Posts sind` : "Ihr Post ist"} gespeichert. Legen Sie ein Konto an und starten Sie Ihre <b>14-tägige Testphase</b> — keine Kreditkarte erforderlich.`,
@@ -146,13 +146,13 @@ export default defineMessages(en, {
   fr: {
     metaDescription: "La visibilité dans l’IA pour les entreprises, et des posts LinkedIn et X pour les fondateurs.",
 
-    planTitle: "Démarrer l’abonnement visibilité IA",
+    planTitle: "Commencer par l’audit de visibilité IA",
     planLead: (audit, sprint) =>
       `D’abord votre compte, puis votre site : l’audit et le sprint partent de son rapport. L’audit de visibilité IA coûte ${audit} ; le Sprint de 90 jours ${sprint}.`,
     answersTitle: (site) => `Ouvrir les 5 réponses pour ${site}`,
     answersLead: "Aucune carte bancaire requise. Dès l’inscription : les 4 autres réponses et toutes les entreprises mentionnées à votre place. Quelques minutes plus tard : 20 questions posées à ChatGPT, Claude, Gemini et Perplexity. Le rapport complet est inclus avec un compte.",
     reportTitle: (site) => (site ? `Votre rapport IA détaillé pour ${site}` : "Votre rapport IA détaillé"),
-    reportLead: "Aucune carte bancaire requise. Nous posons 20 questions de clients à ChatGPT, Claude, Gemini et Perplexity : chaque réponse, qui est mentionné à votre place, les sites cités et notre plan d’action pour votre site. Le rapport complet est inclus avec un compte.",
+    reportLead: "Aucune carte requise. Nous posons 20 questions de clients à ChatGPT, Claude, Gemini et Perplexity : chaque réponse, qui est cité à votre place et les sites qu’ils citent. Le rapport complet est inclus avec un compte.",
     handoffTitle: "Plus qu’une étape — récupérez vos posts",
     handoffLead: (n) =>
       `${n > 1 ? `Vos ${n} posts sont enregistrés` : "Votre post est enregistré"}. Créez un compte et commencez votre <b>essai de 14 jours</b> — aucune carte bancaire requise.`,
@@ -204,13 +204,13 @@ export default defineMessages(en, {
   es: {
     metaDescription: "Visibilidad en IA para empresas y publicaciones de LinkedIn y X para fundadores.",
 
-    planTitle: "Empezar el plan de visibilidad en IA",
+    planTitle: "Empezar con la auditoría de visibilidad en IA",
     planLead: (audit, sprint) =>
       `Primero su cuenta, después su sitio: la auditoría y el sprint parten de su informe. La auditoría de visibilidad en IA cuesta ${audit}; el Sprint de 90 días, ${sprint}.`,
     answersTitle: (site) => `Abrir las 5 respuestas de ${site}`,
     answersLead: "No necesita tarjeta. Justo después de registrarse: las otras 4 respuestas y todos los mencionados en su lugar. En unos minutos: 20 preguntas a ChatGPT, Claude, Gemini y Perplexity. El informe completo está incluido con una cuenta.",
     reportTitle: (site) => (site ? `Su informe detallado de IA para ${site}` : "Su informe detallado de IA"),
-    reportLead: "No necesita tarjeta. Planteamos 20 preguntas de clientes a ChatGPT, Claude, Gemini y Perplexity: cada respuesta, a quién mencionan en su lugar, qué sitios citan y nuestro plan de acción para su sitio. El informe completo está incluido con una cuenta.",
+    reportLead: "No hace falta tarjeta. Hacemos 20 preguntas de clientes a ChatGPT, Claude, Gemini y Perplexity: cada respuesta, a quién mencionan en su lugar y los sitios que citan. El informe completo está incluido con una cuenta.",
     handoffTitle: "Solo falta un paso: recupere sus publicaciones",
     handoffLead: (n) =>
       `${n > 1 ? `Sus ${n} publicaciones están guardadas` : "Su publicación está guardada"}. Cree una cuenta y empiece su <b>prueba de 14 días</b>; no necesita tarjeta de crédito.`,
@@ -262,13 +262,13 @@ export default defineMessages(en, {
   ru: {
     metaDescription: "Видимость в ИИ для компаний, а также посты в LinkedIn и X для основателей.",
 
-    planTitle: "Оформить подписку на видимость в ИИ",
+    planTitle: "Начать с аудита видимости в ИИ",
     planLead: (audit, sprint) =>
       `Сначала аккаунт, затем ваш сайт: аудит и спринт строятся на его отчёте. Аудит видимости в ИИ стоит ${audit}, спринт на 90 дней ${sprint}.`,
     answersTitle: (site) => `Открыть все 5 ответов по ${site}`,
     answersLead: "Карта не нужна. Сразу после регистрации — остальные 4 ответа и все, кого называют вместо вас. Через несколько минут — 20 вопросов к ChatGPT, Claude, Gemini и Perplexity. Полный отчёт входит в аккаунт.",
     reportTitle: (site) => (site ? `Ваш подробный отчёт о видимости в ИИ для ${site}` : "Ваш подробный отчёт о видимости в ИИ"),
-    reportLead: "Карта не нужна. Мы задаём ChatGPT, Claude, Gemini и Perplexity 20 вопросов ваших клиентов: каждый ответ, кого называют вместо вас, какие сайты цитируют и наш план действий для вашего сайта. Полный отчёт входит в аккаунт.",
+    reportLead: "Карта не нужна. Мы задаём ChatGPT, Claude, Gemini и Perplexity 20 вопросов покупателей: каждый ответ, кого называют вместо вас и какие сайты цитируют. Полный отчёт входит в аккаунт.",
     handoffTitle: "Остался один шаг — заберите свои посты",
     handoffLead: (n) =>
       `${n > 1 ? `Ваши посты сохранены: ${n}` : "Ваш пост сохранён"}. Создайте аккаунт и начните <b>14-дневный пробный период</b> — банковская карта не нужна.`,

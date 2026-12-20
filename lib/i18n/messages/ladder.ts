@@ -2,7 +2,7 @@ import { defineMessages } from "../messages"
 
 // The pricing ladder (VOS decisions 204 and 205; Kiryl, 21 Dec 2026: «Да, ставим», «и на сайте под это меняй»):
 // app/business/PricingPlans.tsx on "/" and /pricing. Prices come in from lib/geo-pricing.ts (ladderLabels), never
-// written here. The sprint's $3,900 test is for calls only and never appears on a page. Words the site does not use:
+// written here. Words the site does not use:
 // free, guaranteed spot, refund promises beyond what /terms says.
 
 const en = {

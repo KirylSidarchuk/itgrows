@@ -640,7 +640,7 @@ export async function notifyOwner(text: string) {
 }
 
 // ── The ladder's Stripe products and prices (lib/geo-pricing.ts LADDER; VOS 204/205, 21 Dec 2026) ─────────────────
-// Metadata plan "geo_ladder" on every Checkout of /pay/audit, /pay/sprint, /pay/sprint-2, /pay/sprint-3900(-2) and
+// Metadata plan "geo_ladder" on every Checkout of /pay/audit, /pay/sprint, /pay/sprint-2 and
 // /pay/support: the webhook tells Kiryl and, for the audit, makes the sprint credit. No account is opened by itself:
 // the work starts with Kiryl's email (the contract with the dated work list), as for Pro before.
 export const GEO_LADDER = "geo_ladder"
@@ -735,8 +735,6 @@ export function ladderPaidLine(session: Stripe.Checkout.Session, credit: string 
     audit: "аудит",
     sprint: "спринт, платёж 1 из 2",
     "sprint-2": "спринт, платёж 2 из 2",
-    "sprint-3900": "спринт $3 900 (тест звонков), платёж 1 из 2",
-    "sprint-3900-2": "спринт $3 900 (тест звонков), платёж 2 из 2",
     support: "поддержка, первый месяц",
   }
   return `💰 itgrows оплачено: ${what[m.step] ?? m.step} ${amount} — ${email}${site ? ` — ${site}` : ""}${credit ? `\nЗачёт в спринт: промокод ${credit} (на ${LADDER.audit.creditDays} дней)` : ""}`

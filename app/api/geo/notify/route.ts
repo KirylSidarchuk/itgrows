@@ -1,3 +1,4 @@
+import { LADDER_USD } from "@/lib/geo-pricing"
 import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { db } from "@/lib/db"
@@ -141,7 +142,7 @@ function leadEmail(
 <p style="margin-bottom:4px"><strong>Three fixes</strong></p>
 <ol style="margin-top:0;padding-left:20px">${fixes.map((f) => `<li>${f}</li>`).join("")}</ol>
 <p>Every answer is in your <a href="${href}" style="color:#7c3aed;font-weight:600">report</a>.</p>
-<p>Want to know which fix to do first? Just reply yes.</p>
+<p>Want to know which fix to do first? Just reply yes. The full 90-day plan, why AI names others and a 30-minute review come with our <a href="${APP}/pay/audit?utm_source=report-email&lang=en&site=${encodeURIComponent(domain)}" style="color:#7c3aed;font-weight:600">AI Visibility Audit</a> (${LADDER_USD.audit}).</p>
 <p>Kiryl<br><span style="color:#888">Founder, ItGrows</span></p>
 ${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}
 </div>`

@@ -14,7 +14,7 @@ import { ORGANIZATION } from "@/lib/entity"
 import { noteCrawler } from "@/lib/crawler-log"
 import { geoIncluded } from "./business/GeoSections"
 import PricingPlans from "./business/PricingPlans"
-import { LADDER, SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
+import { LADDER, SAMPLE_PATH, ladderLabels, LADDER_PAY } from "@/lib/geo-pricing"
 import { visitorPrice } from "@/lib/geo-price-server"
 import PriceScope from "@/components/geo/PriceScope"
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher"
@@ -156,9 +156,14 @@ export default async function Home() {
   // accent, one main button (MAIN_BUTTON, always to the check). No scroll reveal: a fast scroller saw empty blocks.
   const section = "px-4 sm:px-6 py-14 sm:py-24 scroll-mt-16"
   const h2 = "text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center"
+  // 21.12.2026 (VOS 204/205): the main button pays for the audit, the second books a call; the check stays on the first screen.
+  const auditHref = `${LADDER_PAY.audit}?utm_source=site-home&lang=${locale}`
   const mainCta = (
-    <p className="mt-10 text-center">
-      <a href="#geo-check" className={MAIN_BUTTON}>{v.cta}</a>
+    <p className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+      <a href={auditHref} className={MAIN_BUTTON}>{v.ctaAudit(L.audit)}</a>
+      <a href={callUrl("home-cta")} target="_blank" rel="noopener" className="inline-block rounded-xl border border-black/15 bg-white px-6 py-3.5 text-base font-bold hover:bg-black/5">
+        {v.ctaCall}
+      </a>
     </p>
   )
   return (
@@ -202,6 +207,10 @@ export default async function Home() {
             <AnswerExample asks={v.exAsks} missing={v.exMissing} note={v.exNote} />
             <AuditForm />
             <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(L.audit)}</p>
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold">
+              <a href={auditHref} className="text-violet-700 hover:underline">{v.ctaAudit(L.audit)} →</a>
+              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="text-slate-600 hover:text-violet-700 hover:underline">{v.ctaCall} →</a>
+            </p>
             <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
                 {v.proof}
@@ -219,7 +228,7 @@ export default async function Home() {
             <h2 className={h2}>{v.stepsH2}</h2>
             <p className="mt-3 text-center text-base sm:text-lg text-slate-600">{v.stepsSub}</p>
             {/* ChatGPT review 09.12 (decision №93): one numbered process, 01 → 02 → 03, not three loose cards. */}
-            <ol className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-3 md:gap-0 md:rounded-2xl md:bg-white md:border md:border-black/10 md:divide-x md:divide-black/10">
+            <ol className="mt-6 sm:mt-10 grid gap-4 md:grid-cols-4 md:gap-0 md:rounded-2xl md:bg-white md:border md:border-black/10 md:divide-x md:divide-black/10">
               {v.steps.map((s, i) => (
                 <li key={s.t} className="rounded-2xl md:rounded-none bg-white md:bg-transparent border md:border-0 border-black/10 p-6 sm:p-7">
                   <p className="text-sm font-extrabold tabular-nums text-violet-600">{`0${i + 1}`}</p>

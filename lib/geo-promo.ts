@@ -47,7 +47,7 @@ import { usd, yearMonthCents, type GeoInterval, type GeoPrices } from "@/lib/geo
 export const PROMO_WHEEL: { enabled: boolean; validDays: number; honourWon: boolean; exitIntent: boolean } = {
   enabled: false, // 06.12.2026 (Kiryl «делай всё на своё усмотрение»): the page says one public price for everyone; a discount wheel read as a cheap trick to lawyers and doctors (funnel review)
   validDays: 7,
-  honourWon: true,
+  honourWon: false, // 21.12.2026: the ladder replaced the plan the rewards were for (VOS 204/205)
   /** The wheel on the website when a visitor moves to leave (needs `enabled` too). */
   exitIntent: true,
 }

@@ -16,7 +16,7 @@ const en = {
 
   badge: "Sample report",
   h1: (domain: string) => `A real report: ${domain}`,
-  intro: "An app-store-optimisation agency (our own company). This is what the detailed report shows for your site. Here every question was asked 3 times, as on the plan every two weeks; your report asks each question once.",
+  intro: "An app-store-optimisation agency (our own company). This is what the AI Visibility Audit shows: every question asked 3 times, who is named instead, why, and the 90-day plan. The report included with an account shows the answers and who is named instead.",
   checked: (date: string, questions: number, assistants: number, asks: number) =>
     `Checked ${date} · ${questions} questions × ${assistants} assistants, ${asks === 1 ? "each asked once" : `${asks} asks each`}`,
   checkMySite: "Check my site",
@@ -25,8 +25,7 @@ const en = {
   unavailableHint: "Try again in a few minutes, or run the quick check on your own site.",
 
   sameTitle: "Get this report for your site",
-  honesty:
-    "Every business named in your place, the sites the assistants quote, and our plan to get you in. Then we do the work.",
+  honesty: "Every business named in your place, the sites the assistants quote, and the audit's 90-day plan. Then, in the sprint, we do the work.",
 }
 
 export default defineMessages(en, {
@@ -35,7 +34,7 @@ export default defineMessages(en, {
 
     badge: "Beispielbericht",
     h1: (domain) => `Ein echter Bericht: ${domain}`,
-    intro: "Eine Agentur für App-Store-Optimierung (unser eigenes Unternehmen). So sieht der ausführliche Bericht für Ihre Website aus. Hier wurde jede Frage dreimal gestellt, wie im Plan alle zwei Wochen; Ihr Bericht stellt jede Frage einmal.",
+    intro: "Eine Agentur für App-Store-Optimierung (unser eigenes Unternehmen). So sieht das Audit der KI-Sichtbarkeit aus: jede Frage dreimal gestellt, wer statt Ihnen genannt wird, warum, und der 90-Tage-Plan. Der Bericht mit einem Konto zeigt die Antworten und wer statt Ihnen genannt wird.",
     checked: (date, questions, assistants, asks) =>
       `Geprüft am ${date} · ${questions} ${plural("de", questions, { one: "Frage", other: "Fragen" })} × ${assistants} ${plural("de", assistants, { one: "Assistent", other: "Assistenten" })}, je ${asks} ${plural("de", asks, { one: "Durchlauf", other: "Durchläufe" })}`,
     checkMySite: "Website prüfen",
@@ -44,8 +43,7 @@ export default defineMessages(en, {
     unavailableHint: "Versuchen Sie es in ein paar Minuten erneut, oder machen Sie den Schnellcheck für Ihre eigene Website.",
 
     sameTitle: "Holen Sie sich diesen Bericht für Ihre Website",
-    honesty:
-      "Jedes Unternehmen, das an Ihrer Stelle genannt wird, die Websites, die die Assistenten zitieren, und unser Maßnahmenplan, mit dem wir Sie in die Antworten bringen. Dann erledigen wir die Arbeit.",
+    honesty: "Jedes Unternehmen, das an Ihrer Stelle genannt wird, die Websites, die die Assistenten zitieren, und der 90-Tage-Plan des Audits. Im Sprint machen wir dann die Arbeit.",
   },
 
   fr: {
@@ -53,7 +51,7 @@ export default defineMessages(en, {
 
     badge: "Exemple de rapport",
     h1: (domain) => `Un vrai rapport : ${domain}`,
-    intro: "Une agence d’optimisation pour les stores d’applications (notre propre entreprise). Voici ce que le rapport détaillé montre pour votre site. Ici, chaque question a été posée 3 fois, comme avec l’abonnement toutes les deux semaines ; votre rapport pose chaque question une fois.",
+    intro: "Une agence d’optimisation pour les stores d’applications (notre propre entreprise). Voici ce que montre l’audit de visibilité IA : chaque question posée 3 fois, qui est cité à votre place, pourquoi, et le plan sur 90 jours. Le rapport inclus avec un compte montre les réponses et qui est cité à votre place.",
     checked: (date, questions, assistants, asks) =>
       `Vérifié le ${date} · ${questions} ${plural("fr", questions, { one: "question", other: "questions" })} × ${assistants} ${plural("fr", assistants, { one: "assistant", other: "assistants" })}, ${asks} ${plural("fr", asks, { one: "requête", other: "requêtes" })} par question`,
     checkMySite: "Vérifier mon site",
@@ -62,8 +60,7 @@ export default defineMessages(en, {
     unavailableHint: "Réessayez dans quelques minutes, ou lancez la vérification rapide sur votre propre site.",
 
     sameTitle: "Obtenez ce rapport pour votre site",
-    honesty:
-      "Chaque entreprise mentionnée à votre place, les sites que citent les assistants et notre plan d’action pour vous faire entrer dans les réponses. Ensuite, nous faisons le travail.",
+    honesty: "Chaque entreprise citée à votre place, les sites que citent les assistants, et le plan sur 90 jours de l’audit. Puis, pendant le sprint, nous faisons le travail.",
   },
 
   es: {
@@ -71,7 +68,7 @@ export default defineMessages(en, {
 
     badge: "Informe de ejemplo",
     h1: (domain) => `Un informe real: ${domain}`,
-    intro: "Una agencia de optimización para tiendas de aplicaciones (nuestra propia empresa). Esto es lo que muestra el informe detallado de su sitio. Aquí cada pregunta se hizo 3 veces, como con el plan cada dos semanas; su informe hace cada pregunta una vez.",
+    intro: "Una agencia de optimización para tiendas de aplicaciones (nuestra propia empresa). Esto es lo que muestra la auditoría de visibilidad en IA: cada pregunta hecha 3 veces, a quién mencionan en su lugar, por qué, y el plan de 90 días. El informe incluido con una cuenta muestra las respuestas y a quién mencionan en su lugar.",
     checked: (date, questions, assistants, asks) =>
       `Comprobado el ${date} · ${questions} ${plural("es", questions, { one: "pregunta", other: "preguntas" })} × ${assistants} ${plural("es", assistants, { one: "asistente", other: "asistentes" })}, ${asks} ${plural("es", asks, { one: "consulta", other: "consultas" })} por pregunta`,
     checkMySite: "Comprobar mi sitio",
@@ -80,8 +77,7 @@ export default defineMessages(en, {
     unavailableHint: "Vuelva a intentarlo en unos minutos o haga la comprobación rápida de su propio sitio.",
 
     sameTitle: "Consiga este informe para su sitio",
-    honesty:
-      "Cada empresa mencionada en su lugar, los sitios que citan los asistentes y nuestro plan de acción para que le mencionen. Después hacemos el trabajo.",
+    honesty: "Cada empresa mencionada en su lugar, los sitios que citan los asistentes y el plan de 90 días de la auditoría. Después, en el sprint, hacemos el trabajo.",
   },
 
   ru: {
@@ -89,7 +85,7 @@ export default defineMessages(en, {
 
     badge: "Пример отчёта",
     h1: (domain) => `Настоящий отчёт: ${domain}`,
-    intro: "Агентство по оптимизации приложений в магазинах (наша собственная компания). Вот что подробный отчёт показывает для вашего сайта. Здесь каждый вопрос задан 3 раза, как по подписке раз в две недели; ваш отчёт задаёт каждый вопрос один раз.",
+    intro: "Агентство по оптимизации приложений в магазинах (наша собственная компания). Так выглядит аудит видимости в ИИ: каждый вопрос задан 3 раза, кого называют вместо вас, почему, и план на 90 дней. Отчёт, который входит в аккаунт, показывает ответы и кого называют вместо вас.",
     checked: (date, questions, assistants, asks) =>
       `Проверено ${date} · ${plural("ru", questions, { one: `${questions} вопрос`, few: `${questions} вопроса`, many: `${questions} вопросов`, other: `${questions} вопроса` })} × ${plural("ru", assistants, { one: `${assistants} ассистент`, few: `${assistants} ассистента`, many: `${assistants} ассистентов`, other: `${assistants} ассистента` })}, ${plural("ru", asks, { one: `по ${asks} запросу`, few: `по ${asks} запроса`, many: `по ${asks} запросов`, other: `по ${asks} запроса` })} на каждый`,
     checkMySite: "Проверить мой сайт",
@@ -98,7 +94,6 @@ export default defineMessages(en, {
     unavailableHint: "Попробуйте через несколько минут или запустите быструю проверку своего сайта.",
 
     sameTitle: "Получите такой отчёт по своему сайту",
-    honesty:
-      "Каждая компания, которую называют вместо вас, сайты, которые цитируют ассистенты, и наш план действий, чтобы называли вас. А дальше работу делаем мы.",
+    honesty: "Каждая компания, которую называют вместо вас, сайты, которые цитируют ассистенты, и план аудита на 90 дней. Дальше, в спринте, работу делаем мы.",
   },
 })

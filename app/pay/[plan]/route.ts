@@ -16,8 +16,6 @@ import { sql } from "drizzle-orm"
 //   /pay/audit         — AI Visibility Audit, $750 once;
 //   /pay/sprint        — 90-Day Sprint, payment 1 of 2, $1,475 (the site's price $2,950);
 //   /pay/sprint-2      — 90-Day Sprint, payment 2 of 2, $1,475, sent for day 45;
-//   /pay/sprint-3900   — the $3,900 sprint tested on calls only, payment 1 of 2, $1,950 (never linked from a page);
-//   /pay/sprint-3900-2 — the same, payment 2 of 2, $1,950;
 //   /pay/support       — Support after the sprint, $1,000 a month (3 months minimum, in the contract and /terms).
 // Metadata plan "geo_ladder": the webhook tells Kiryl (and makes the audit's sprint credit); no account opens by itself.
 // A link opened with utm_source starting "qa-" (our own checks) makes a session but no Telegram message.

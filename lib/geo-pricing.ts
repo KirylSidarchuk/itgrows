@@ -242,19 +242,14 @@ export const SAMPLE_PATH = "/business/sample-report"
 //   2. the 90-Day Sprint, $2,950: setup and site fixes, up to 12 articles a month, directories, measurements on day
 //      0, 45 and 90, a report. Paid 50/50: $1,475 at the start (/pay/sprint) and $1,475 on day 45 (/pay/sprint-2);
 //   3. Support after the sprint, $1,000 a month, 3 months minimum (/pay/support).
-// $3,900 for the sprint is tested on calls only (/pay/sprint-3900, /pay/sprint-3900-2: 2 x $1,950) and is never
-// written on a page. Partners get 50% of these prices, agreed on a call; no partner price on the site.
-// Clients and subscriptions from before (the $99 and $499 plans, /pay/998 /1497 /2000 /3000) keep their prices:
-// GEO_PRICES and PRO_PRICES above stay for them and for the cabinet of a paying account.
-// Rollback to the previous public prices: git tag prices-499-pro1000-before-ladder-2112.
+// $2,950 for the sprint everywhere, on the site and on calls (Kiryl, 21 Dec 2026; no other sprint price).
 
-export type LadderStep = "audit" | "sprint" | "sprint-2" | "sprint-3900" | "sprint-3900-2" | "support"
+export type LadderStep = "audit" | "sprint" | "sprint-2" | "support"
 
 export const LADDER = {
   audit: { cents: 75000, creditDays: 30 },
   sprint: { cents: 295000, installmentCents: 147500, secondPaymentDay: 45, days: 90, articlesPerMonth: 12 },
   /** Calls only (VOS 204): never on a page, llms.txt or the agent tools. */
-  sprintCallTest: { cents: 390000, installmentCents: 195000 },
   support: { cents: 100000, minMonths: 3 },
 } as const
 
@@ -264,14 +259,12 @@ export const LADDER_LINKS: Record<LadderStep, { cents: number; lookupKey: string
   audit: { cents: LADDER.audit.cents, lookupKey: "itgrows_audit_750", recurring: false },
   sprint: { cents: LADDER.sprint.installmentCents, lookupKey: "itgrows_sprint_installment_1475", recurring: false, part: 1 },
   "sprint-2": { cents: LADDER.sprint.installmentCents, lookupKey: "itgrows_sprint_installment_1475", recurring: false, part: 2 },
-  "sprint-3900": { cents: LADDER.sprintCallTest.installmentCents, lookupKey: "itgrows_sprint_installment_1950", recurring: false, part: 1 },
-  "sprint-3900-2": { cents: LADDER.sprintCallTest.installmentCents, lookupKey: "itgrows_sprint_installment_1950", recurring: false, part: 2 },
   support: { cents: LADDER.support.cents, lookupKey: "itgrows_support_1000_monthly", recurring: true },
 }
 
 export const isLadderStep = (v: unknown): v is LadderStep => typeof v === "string" && v in LADDER_LINKS
 
-/** The public payment links of the ladder (the sprint's second half and the $3,900 test are sent, not shown). */
+/** The public payment links of the ladder (the sprint's second half is sent, not shown). */
 export const LADDER_PAY = { audit: "/pay/audit", sprint: "/pay/sprint", support: "/pay/support" } as const
 
 /** The ladder's prices for a page in one language: "$750", "$2,950", "$1,475", "$1,000" in English. */

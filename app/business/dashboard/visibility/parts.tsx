@@ -20,7 +20,7 @@
 import { callUrl } from "@/lib/booking"
 import { createContext, useContext, useEffect, useState } from "react"
 import { ENGINE_ICONS } from "../../engine-icons"
-import { YEAR_DISCOUNT, type GeoInterval, type GeoPrices, LADDER, LADDER_USD } from "@/lib/geo-pricing"
+import { YEAR_DISCOUNT, type GeoInterval, type GeoPrices, LADDER, LADDER_USD, LADDER_PAY } from "@/lib/geo-pricing"
 import { usePlanPrices } from "@/components/geo/PriceProvider"
 import { listQuestions } from "@/lib/geo-list-question"
 import { useT } from "@/components/i18n/LocaleProvider"
@@ -1873,8 +1873,8 @@ export function YourPlan({
             {client
               ? `What we do for ${site.domain}, most important first. Each step says where it stands, why and what it should change; the check every two weeks shows whether it did.`
               : sample
-                ? `What we would do for ${site.domain}, most important first: why, from the report, and what it should change.`
-                : `What we do for ${site.domain} on the plan, most important first: why, from your report, and what it should change.`}
+                ? `What the audit's 90-day plan looks like for ${site.domain}, most important first: why, from the report, and what it should change.`
+                : `Who AI names instead of ${site.domain}, from your report. The plan of what to change comes with the audit.`}
           </p>
           {/* The offer comes right under the summary, not after every step. */}
           {!client && (
@@ -1933,11 +1933,21 @@ export function YourPlan({
                   Book 30 minutes with Kiryl, the founder
                 </a>
               </div>
-              {!sample && <ReportRewards site={site.domain} prices={p} planHref={planHref} />}
+              {/* 21.12.2026 (Kiryl): the free report gives the numbers; the 90-day plan, the "why" and the review come with
+                  the audit. The launch-rewards wheel (old prices) is not offered any more. */}
             </div>
           )}
           {steps.length === 0 && <p className="text-sm text-slate-600 mt-4">Nothing in this report stands out as urgent.</p>}
-          {items.length > 0 && (
+          {mode === "offer" && steps.length > 0 && (
+            <p className="mt-4 text-sm text-slate-700 leading-relaxed">
+              The 90-day plan for {site.domain}, step by step with why each step matters, comes with the AI Visibility Audit ({LADDER_USD.audit}),
+              together with 240 answers and a 30-minute review.{" "}
+              <a href={`${LADDER_PAY.audit}?utm_source=report&lang=en&site=${encodeURIComponent(site.domain)}`} className="font-semibold text-violet-700 hover:underline">
+                Order the audit →
+              </a>
+            </p>
+          )}
+          {mode !== "offer" && items.length > 0 && (
             <ol className="mt-4 space-y-3">
               {items.map((it, i) =>
                 "articles" in it ? (
@@ -1975,9 +1985,9 @@ export function YourPlan({
               Your articles →
             </a>
           ) : (
-            steps.length > 0 && (
+            sample && steps.length > 0 && (
               <a href={planHref} className="mt-4 inline-block text-sm font-semibold text-violet-700 hover:underline">
-                {sample ? "See the plan →" : "Start the plan →"}
+                See prices →
               </a>
             )
           )}

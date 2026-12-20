@@ -138,7 +138,7 @@ const en = {
     },
     {
       q: "Do you give us a guide to do it ourselves, or do the work?",
-      a: "We do the work. The detailed report is the diagnosis and our plan: where you stand in all four assistants, who is named instead of you, and what we'll do to get you in. On the plan we carry it out: answer pages on your domain, crawler and indexing fixes, your profiles on the sites the assistants quote, and a recount every two weeks. From you: approving articles, and the few logins only you can give.",
+      a: "We do the work. The detailed report shows where you stand in all four assistants and who is named instead of you; the AI Visibility Audit adds why, and a 90-day plan to get you in. In the 90-Day Sprint we carry it out: answer pages on your domain, crawler and indexing fixes, your profiles on the sites the assistants quote, and measurements on day 0, 45 and 90. From you: approving articles, and the few logins only you can give.",
     },
     {
       q: "Which assistants do you cover?",
@@ -293,7 +293,7 @@ export default defineMessages(en, {
       },
       {
         q: "Geben Sie uns eine Anleitung zum Selbermachen, oder erledigen Sie die Arbeit?",
-        a: "Wir erledigen die Arbeit. Der ausführliche Bericht ist die Diagnose und unser Maßnahmenplan: wo Sie in allen vier Assistenten stehen, wer statt Ihnen genannt wird und was wir tun, um Sie in die Antworten zu bringen. Im Plan setzen wir ihn um: Antwortseiten auf Ihrer Domain, Korrekturen bei Crawler-Zugriff und Indexierung, Ihre Profile auf den Websites, die die Assistenten zitieren, und alle zwei Wochen eine neue Zählung. Von Ihnen: Artikel freigeben und die wenigen Zugänge, die nur Sie geben können.",
+        a: "Wir erledigen die Arbeit. Der ausführliche Bericht zeigt, wo Sie in allen vier Assistenten stehen und wer statt Ihnen genannt wird; das Audit der KI-Sichtbarkeit ergänzt das Warum und einen 90-Tage-Plan, der Sie in die Antworten bringt. Im 90-Tage-Sprint setzen wir ihn um: Antwortseiten auf Ihrer Domain, Korrekturen bei Crawler-Zugriff und Indexierung, Ihre Profile auf den Websites, die die Assistenten zitieren, und Messungen an Tag 0, 45 und 90. Von Ihnen: Artikel freigeben und die wenigen Zugänge, die nur Sie geben können.",
       },
       {
         q: "Welche Assistenten decken Sie ab?",
@@ -447,7 +447,7 @@ export default defineMessages(en, {
       },
       {
         q: "Nous donnez-vous un guide pour le faire nous-mêmes, ou faites-vous le travail ?",
-        a: "Nous faisons le travail. Le rapport détaillé est le diagnostic et notre plan d’action : où vous en êtes dans les quatre assistants, qui est mentionné à votre place et ce que nous ferons pour vous faire entrer dans les réponses. Avec l’abonnement, nous l’exécutons : pages de réponse sur votre domaine, corrections de l’accès des robots et de l’indexation, vos profils sur les sites que citent les assistants, et un nouveau décompte toutes les deux semaines. De votre côté : valider les articles, et les quelques accès que vous seul pouvez donner.",
+        a: "Nous faisons le travail. Le rapport détaillé montre où vous en êtes dans les quatre assistants et qui est mentionné à votre place ; l’audit de visibilité IA y ajoute le pourquoi et un plan sur 90 jours pour vous faire entrer dans les réponses. Pendant le Sprint de 90 jours, nous l’exécutons : pages de réponse sur votre domaine, corrections de l’accès des robots et de l’indexation, vos profils sur les sites que citent les assistants, et des mesures aux jours 0, 45 et 90. De votre côté : valider les articles, et les quelques accès que vous seul pouvez donner.",
       },
       {
         q: "Quels assistants couvrez-vous ?",
@@ -601,7 +601,7 @@ export default defineMessages(en, {
       },
       {
         q: "¿Nos dan una guía para hacerlo nosotros mismos o hacen ustedes el trabajo?",
-        a: "Hacemos el trabajo. El informe detallado es el diagnóstico y nuestro plan de acción: dónde está usted en los cuatro asistentes, a quién mencionan en su lugar y qué haremos para que le mencionen. Con el plan lo ejecutamos: páginas de respuesta en su dominio, correcciones del acceso de rastreadores y de la indexación, sus perfiles en los sitios que citan los asistentes y un nuevo recuento cada dos semanas. Por su parte: aprobar artículos y los pocos accesos que solo usted puede dar.",
+        a: "Hacemos el trabajo. El informe detallado muestra dónde está usted en los cuatro asistentes y a quién mencionan en su lugar; la auditoría de visibilidad en IA añade el porqué y un plan de 90 días para que le mencionen. En el Sprint de 90 días lo ejecutamos: páginas de respuesta en su dominio, correcciones del acceso de rastreadores y de la indexación, sus perfiles en los sitios que citan los asistentes y mediciones los días 0, 45 y 90. Por su parte: aprobar artículos y los pocos accesos que solo usted puede dar.",
       },
       {
         q: "¿Qué asistentes cubren?",
@@ -755,7 +755,7 @@ export default defineMessages(en, {
       },
       {
         q: "Вы даёте инструкцию, чтобы мы всё сделали сами, или делаете работу?",
-        a: "Работу делаем мы. Подробный отчёт — это диагноз и наш план действий: где вы находитесь во всех четырёх ассистентах, кого называют вместо вас и что мы сделаем, чтобы называли вас. По подписке мы его выполняем: страницы-ответы на вашем домене, исправление доступа краулеров и индексации, ваши профили на сайтах, которые цитируют ассистенты, и новый подсчёт раз в две недели. От вас — одобрять статьи и дать те немногие доступы, которые можете дать только вы.",
+        a: "Работу делаем мы. Подробный отчёт показывает, где вы находитесь во всех четырёх ассистентах и кого называют вместо вас; аудит видимости в ИИ добавляет, почему так, и план на 90 дней, чтобы называли вас. В спринте на 90 дней мы его выполняем: страницы-ответы на вашем домене, исправление доступа краулеров и индексации, ваши профили на сайтах, которые цитируют ассистенты, и замеры на 0-й, 45-й и 90-й день. От вас — одобрять статьи и дать те немногие доступы, которые можете дать только вы.",
       },
       {
         q: "С какими ассистентами вы работаете?",

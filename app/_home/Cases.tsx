@@ -5,25 +5,26 @@ import { t } from "@/lib/i18n/messages"
 import { formatNumber } from "@/lib/i18n/format"
 import homeV2 from "@/lib/i18n/messages/homeV2"
 
-// Real results on "/", right under the check. Kiryl 09.12.2026 (decision №93): all five cases, no "our product"
-// tag, and a "without us / with us over 12 weeks" chart like the cabinet's. Every figure is from the GEO Results
-// Update of 25 Nov 2026 (Google Search Console and Bing Webmaster Tools to 23 Nov 2026, our own count of 80
-// answers). The conditions (which sites are ours, the practice shown without its name, how the 80 answers are
-// counted) are on the method page, linked under the cards.
+// Real results on "/", right under the check. Kiryl 09.12.2026 (decision №93): a "without us / with us" chart like the
+// cabinet's. 21.12.2026 (coordinator, Kiryl «Да, ставь»; «кейсов на сайте чем больше тем лучше»; firma-ausland and our own
+// site are not shown): two big cards with charts (the orthopedic practice, MagiScan) and three small ones. Every figure is
+// from the data of 19.12.2026 (~/Downloads/gsc_shots/data: series_2026-12.json from Google Search Console by day to
+// 19.12, bing_citations_2026-12.json from Bing Webmaster Tools AI Performance, assistant_mentions_2026-12.json from our
+// own counts of 80 answers in geo_runs). Comparison windows: the practice 01.10–28.10 against 16.11–13.12, MagiScan
+// 28.09–25.10 against 16.11–13.12; no week is drawn before it is over (the week of 14.12 is not). The clinics are shown
+// without their names and without a link. The conditions are on the method page, linked under the cards.
 const D = {
-  ortho: { before: 181, after: 3928 },
-  firma: { before: 8, after: 17 },
-  magiscan: { before: 6, after: 15 },
+  ortho: { before: 176, after: 13148, answers: [12, 28], copilot: [0, 250] },
+  magiscan: { before: 9828, after: 48517, clicks: [505, 1056], answers: [6, 28] },
+  plastic: { answers: [10, 27] },
+  freight: { answers: [18, 28], customers: 2 },
   appslift: { growth: 1.08 },
-  freight: { customers: 2 },
 } as const
 
-// The practice's Google AI-answer impressions per week, from its Search Console (Performance → Generative AI
-// features, daily rows summed Monday to Sunday), read 9 Dec 2026. Kiryl 09.12.2026: two charts, each on its own
-// scale, "without us" not a line along zero and "with us" the climb. Without us: the 8 weeks before the week of
-// the first article (31 Aug to 25 Oct). With us: from the week of the first article (29 Oct) to the last full week
-// (30 Nov to 6 Dec); no week is drawn before it is over. The mid-August spike (378 and 279, before our work) is
-// outside the window and named in the source line.
+// The practice's Google AI-answer impressions per week (Search Console → Generative AI features, daily rows summed
+// Monday to Sunday). Without us: the 8 weeks before the week of the first article (31 Aug to 25 Oct). With us: from the
+// week of the first article (29 Oct) to the last full week (7 to 13 Dec). The mid-August spike (378 and 279, before our
+// work) is outside the window and named in the source line.
 const WITHOUT = [
   { w: "2026-08-31", v: 34 },
   { w: "2026-09-07", v: 23 },
@@ -41,6 +42,28 @@ const WITH = [
   { w: "2026-11-16", v: 2149 },
   { w: "2026-11-23", v: 3331 },
   { w: "2026-11-30", v: 3775 },
+  { w: "2026-12-07", v: 3893 },
+] as const
+// MagiScan's Google impressions per week (Search Console, web search). Without us: 31 Aug to 25 Oct. With us: from the
+// week the blog was rebuilt (26 Oct) to the week of 7 Dec.
+const MS_WITHOUT = [
+  { w: "2026-08-31", v: 2911 },
+  { w: "2026-09-07", v: 2966 },
+  { w: "2026-09-14", v: 2821 },
+  { w: "2026-09-21", v: 3009 },
+  { w: "2026-09-28", v: 2578 },
+  { w: "2026-10-05", v: 2143 },
+  { w: "2026-10-12", v: 2301 },
+  { w: "2026-10-19", v: 2806 },
+] as const
+const MS_WITH = [
+  { w: "2026-10-26", v: 3520 },
+  { w: "2026-11-02", v: 4658 },
+  { w: "2026-11-09", v: 5982 },
+  { w: "2026-11-16", v: 5742 },
+  { w: "2026-11-23", v: 10619 },
+  { w: "2026-11-30", v: 15068 },
+  { w: "2026-12-07", v: 17088 },
 ] as const
 
 function niceMax(v: number) {
@@ -113,60 +136,137 @@ function WeekChart({
   )
 }
 
+type Pts = readonly { w: string; v: number }[]
+
+function BigCase({
+  locale,
+  name,
+  title,
+  times,
+  cap,
+  stats,
+  without,
+  withUs,
+  source,
+  tag,
+}: {
+  locale: Locale
+  name: string
+  title: string
+  times: string
+  cap: string
+  stats: string[]
+  without: Pts
+  withUs: Pts
+  source: string
+  tag: string
+}) {
+  const m = t(locale, homeV2)
+  return (
+    <div className="rounded-2xl bg-white border border-black/10 p-5 sm:p-6 flex flex-col" data-case={tag}>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <p className="text-sm font-semibold text-slate-600">{name}</p>
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight">{title}</p>
+        </div>
+        <p className="text-sm text-slate-600 sm:text-right">
+          <span className="text-[32px] leading-none font-extrabold tabular-nums text-violet-700">{times}</span>
+          <br />
+          {cap}
+        </p>
+      </div>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700">
+        {stats.map((x) => (
+          <li key={x} className="tabular-nums">
+            <span className="text-violet-600">●</span> {x}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {[
+          { key: "without", head: m.chartWithout, points: without, tone: "gray" as const },
+          { key: "with", head: m.chartWith, points: withUs, tone: "violet" as const },
+        ].map((c) => (
+          <div key={c.key} className={`rounded-xl p-4 ${c.tone === "violet" ? "bg-violet-50" : "bg-[#f8f7f6]"}`}>
+            <p className={`text-sm font-bold ${c.tone === "violet" ? "text-violet-700" : "text-slate-600"}`}>
+              {c.head} · {m.chartWeeks(c.points.length)}
+            </p>
+            <div className="mt-2">
+              <WeekChart locale={locale} label={`${title}, ${c.head}, ${m.chartWeeks(c.points.length)}`} points={c.points} tone={c.tone} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-slate-500">{source}</p>
+    </div>
+  )
+}
+
 export default function Cases({ locale, id, cta }: { locale: Locale; id?: string; cta?: ReactNode }) {
   const m = t(locale, homeV2)
   const n = (x: number) => formatNumber(locale, x)
-  const times = formatNumber(locale, D.ortho.after / D.ortho.before, { maximumFractionDigits: 1 })
+  const arrow = (a: readonly number[]) => `${n(a[0])} → ${n(a[1])}`
+  // Kiryl's mock-up: "74×" for the practice (13,148 / 176 = 74.7, shown whole), one decimal for MagiScan (4.9).
+  const orthoTimes = `${formatNumber(locale, Math.floor(D.ortho.after / D.ortho.before))}×`
+  const msTimes = `${formatNumber(locale, D.magiscan.after / D.magiscan.before, { maximumFractionDigits: 1 })}×`
   const pct = formatNumber(locale, D.appslift.growth, { style: "percent", maximumFractionDigits: 0, signDisplay: "always" })
   const card = "rounded-2xl bg-white border border-black/10 p-5 sm:p-6 flex flex-col"
   const big = "text-[40px] leading-none font-extrabold tabular-nums text-violet-700 whitespace-nowrap"
-  const small: { key: string; name: string; href: string; big: string; cap: string }[] = [
-    { key: "firma", name: "firma-ausland.de", href: "https://firma-ausland.de", big: `${n(D.firma.before)} → ${n(D.firma.after)}`, cap: m.firmaCap },
-    { key: "magiscan", name: "MagiScan", href: "https://magiscan.app", big: `${n(D.magiscan.before)} → ${n(D.magiscan.after)}`, cap: m.firmaCap },
+  const small: { key: string; name: string; href?: string; big: string; cap: string; note?: string }[] = [
+    { key: "plastic", name: m.plasticName, big: arrow(D.plastic.answers), cap: m.firmaCap },
+    { key: "freight", name: "FreightSizer", href: "https://freightsizer.ai", big: arrow(D.freight.answers), cap: m.firmaCap, note: `${n(D.freight.customers)} ${m.freightCap}` },
     { key: "appslift", name: "AppsLift", href: "https://appslift.com", big: pct, cap: m.orthoCap },
-    { key: "freight", name: "FreightSizer", href: "https://freightsizer.ai", big: n(D.freight.customers), cap: m.freightCap },
   ]
   return (
     <section id={id} className="px-4 sm:px-6 py-14 sm:py-24 scroll-mt-16">
       <div className="max-w-[1040px] mx-auto">
         <h2 className="text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center">{m.casesH2}</h2>
-        <div className={`${card} mt-6 sm:mt-10`} data-case="ortho">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-            <div>
-              <p className="text-sm font-semibold text-slate-600">{m.orthoName}</p>
-              <p className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight">{m.chartTitle}</p>
-            </div>
-            <p className="text-sm text-slate-600 sm:text-right">
-              <span className="text-[32px] leading-none font-extrabold tabular-nums text-violet-700">{times}×</span>
-              <br />
-              {m.orthoCap} · {n(D.ortho.before)} → {n(D.ortho.after)}
-            </p>
-          </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {[
-              { key: "without", head: m.chartWithout, weeks: WITHOUT.length, points: WITHOUT, tone: "gray" as const },
-              { key: "with", head: m.chartWith, weeks: WITH.length, points: WITH, tone: "violet" as const },
-            ].map((c) => (
-              <div key={c.key} className={`rounded-xl p-4 ${c.tone === "violet" ? "bg-violet-50" : "bg-[#f8f7f6]"}`}>
-                <p className={`text-sm font-bold ${c.tone === "violet" ? "text-violet-700" : "text-slate-600"}`}>
-                  {c.head} · {m.chartWeeks(c.weeks)}
-                </p>
-                <div className="mt-2">
-                  <WeekChart locale={locale} label={`${c.head}, ${m.chartWeeks(c.weeks)}`} points={c.points} tone={c.tone} />
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-2 text-xs text-slate-500">{m.chartSource}</p>
+        <div className="mt-6 sm:mt-10 space-y-4">
+          <BigCase
+            locale={locale}
+            tag="ortho"
+            name={m.orthoName}
+            title={m.chartTitle}
+            times={orthoTimes}
+            cap={`${m.orthoCap} · ${arrow([D.ortho.before, D.ortho.after])}`}
+            stats={[`${arrow(D.ortho.answers)} ${m.firmaCap}`, `${arrow(D.ortho.copilot)} ${m.copilotCap}`]}
+            without={WITHOUT}
+            withUs={WITH}
+            source={m.chartSource}
+          />
+          <BigCase
+            locale={locale}
+            tag="magiscan"
+            name="MagiScan"
+            title={m.msChartTitle}
+            times={msTimes}
+            cap={`${m.msCap} · ${arrow([D.magiscan.before, D.magiscan.after])}`}
+            stats={[`${arrow(D.magiscan.clicks)} ${m.msClicks}`, `${arrow(D.magiscan.answers)} ${m.firmaCap}`]}
+            without={MS_WITHOUT}
+            withUs={MS_WITH}
+            source={m.msSource}
+          />
         </div>
-        <div className="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {small.map((c) => (
-            <a key={c.key} href={c.href} target="_blank" rel="noopener" data-case={c.key} className={`${card} hover:border-violet-300`}>
-              <p className="text-sm font-semibold text-slate-600">{c.name}</p>
-              <p className={`mt-3 ${big}`}>{c.big}</p>
-              <p className="mt-3 text-base text-slate-700">{c.cap}</p>
-            </a>
-          ))}
+        <div className="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-3">
+          {small.map((c) => {
+            const body = (
+              <>
+                <p className="text-sm font-semibold text-slate-600">{c.name}</p>
+                <p className={`mt-3 ${big}`}>{c.big}</p>
+                <p className="mt-3 text-base text-slate-700">{c.cap}</p>
+                {c.note && <p className="mt-1 text-sm text-slate-500">{c.note}</p>}
+              </>
+            )
+            return c.href ? (
+              <a key={c.key} href={c.href} target="_blank" rel="noopener" data-case={c.key} className={`${card} hover:border-violet-300`}>
+                {body}
+              </a>
+            ) : (
+              <div key={c.key} data-case={c.key} className={card}>
+                {body}
+              </div>
+            )
+          })}
         </div>
         <p className="mt-5 text-center text-sm text-slate-500">
           {m.casesNote}{" "}

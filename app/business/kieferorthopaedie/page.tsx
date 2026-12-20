@@ -221,7 +221,7 @@ export default async function KieferorthopaediePage({
         </section>
 
         <section className={card} id="plan">
-          <h2 className="text-xl sm:text-2xl font-extrabold">Was der Plan enthält</h2>
+          <h2 className="text-xl sm:text-2xl font-extrabold">Was der Sprint enthält</h2>
           <p className="mt-2 text-3xl font-extrabold">
             {p.audit}
             <span className="text-base font-semibold text-slate-500"> · {lad.auditTitle}</span>
@@ -232,7 +232,7 @@ export default async function KieferorthopaediePage({
             {lad.perMonth}
           </p>
           <ul className="mt-4 text-sm space-y-2 list-disc pl-5">
-            {plan.planPoints.map((x) => (
+            {lad.sprintPoints.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>

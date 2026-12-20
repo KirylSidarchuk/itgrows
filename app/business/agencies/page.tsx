@@ -115,7 +115,7 @@ export default async function AgenciesPage() {
             {lad.perMonth}
           </p>
           <ul className="mt-4 text-sm space-y-2 list-disc pl-5">
-            {plan.planPoints.map((x) => (
+            {lad.sprintPoints.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>

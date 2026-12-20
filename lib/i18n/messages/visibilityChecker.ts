@@ -32,7 +32,7 @@ const en = {
   tipGuide: "Start with the whole path: <link>how to get your business recommended by ChatGPT, Claude, Gemini and Perplexity</link>.",
   tipCrawler: "Check that crawlers can read you: <link>AI crawler check</link> — it tests your sitemap pages against your robots.txt for each crawler.",
   tipCauses: "See the usual causes: <link>why ChatGPT names your competitors and not you</link>.",
-  tipPlan: "Or have us do it all: <link>see the plan</link>.",
+  tipPlan: "Or have us do it all: <link>see the 90-day sprint</link>.",
   faqAccount: {
     q: "Do I need an account for the check?",
     a: "Not to run it: the check takes about 30 seconds without an account. It asks ChatGPT and Perplexity five questions and shows one answer right away; to open all five, you create an account. With the account we also build the detailed report for your site (20 questions × 4 assistants): the full report is included with an account.",
@@ -79,7 +79,7 @@ export default defineMessages(en, {
     tipGuide: "Beginnen Sie mit dem ganzen Weg: <link>wie Ihr Unternehmen von ChatGPT, Claude, Gemini und Perplexity empfohlen wird</link> (Leitfaden auf Englisch).",
     tipCrawler: "Prüfen Sie, ob Crawler Sie lesen können: <link>KI-Crawler-Check</link> – er testet Ihre Sitemap-Seiten für jeden Crawler gegen Ihre robots.txt.",
     tipCauses: "Die üblichen Ursachen: <link>warum ChatGPT Ihre Wettbewerber nennt und Sie nicht</link> (auf Englisch).",
-    tipPlan: "Oder lassen Sie uns alles erledigen: <link>zum Plan</link>.",
+    tipPlan: "Oder lassen Sie uns alles erledigen: <link>zum 90-Tage-Sprint</link>.",
     faqAccount: {
       q: "Brauche ich für den Check ein Konto?",
       a: "Zum Starten nicht: Der Check läuft ohne Konto und dauert etwa 30 Sekunden. Er stellt ChatGPT und Perplexity fünf Fragen und zeigt eine Antwort sofort; um alle fünf zu öffnen, legen Sie ein Konto an. Mit dem Konto erstellen wir außerdem den ausführlichen Bericht für Ihre Website (20 Fragen × 4 Assistenten): Der vollständige Bericht ist mit einem Konto inklusive.",
@@ -124,7 +124,7 @@ export default defineMessages(en, {
     tipGuide: "Commencez par la démarche complète : <link>comment faire recommander votre entreprise par ChatGPT, Claude, Gemini et Perplexity</link> (guide en anglais).",
     tipCrawler: "Vérifiez que les robots peuvent vous lire : <link>test des robots d’IA</link> — il confronte les pages de votre sitemap à votre robots.txt, robot par robot.",
     tipCauses: "Les causes habituelles : <link>pourquoi ChatGPT mentionne vos concurrents et pas vous</link> (en anglais).",
-    tipPlan: "Ou confiez-nous tout : <link>voir l’abonnement</link>.",
+    tipPlan: "Ou confiez-nous tout : <link>voir le sprint de 90 jours</link>.",
     faqAccount: {
       q: "Faut-il un compte pour le test ?",
       a: "Pas pour le lancer : le test se fait sans compte, en 30 secondes environ. Il pose cinq questions à ChatGPT et Perplexity et affiche tout de suite une réponse ; pour ouvrir les cinq, vous créez un compte. Avec ce compte, nous établissons aussi le rapport détaillé de votre site (20 questions × 4 assistants) : le rapport complet est inclus avec un compte.",
@@ -169,7 +169,7 @@ export default defineMessages(en, {
     tipGuide: "Empiece por el camino completo: <link>cómo conseguir que ChatGPT, Claude, Gemini y Perplexity recomienden su empresa</link> (guía en inglés).",
     tipCrawler: "Compruebe que los rastreadores pueden leer su sitio: <link>comprobación de rastreadores de IA</link>; prueba las páginas de su sitemap contra su robots.txt para cada rastreador.",
     tipCauses: "Vea las causas habituales: <link>por qué ChatGPT menciona a sus competidores y no a usted</link> (en inglés).",
-    tipPlan: "O deje que lo hagamos todo nosotros: <link>vea el plan</link>.",
+    tipPlan: "O deje que lo hagamos todo nosotros: <link>vea el sprint de 90 días</link>.",
     faqAccount: {
       q: "¿Necesito una cuenta para la comprobación?",
       a: "Para hacerla, no: la comprobación funciona sin cuenta, en unos 30 segundos. Hace cinco preguntas a ChatGPT y Perplexity y muestra al momento una respuesta; para abrir las cinco, cree una cuenta. Con esa cuenta elaboramos también el informe detallado de su sitio (20 preguntas × 4 asistentes): el informe completo está incluido con una cuenta.",
@@ -214,7 +214,7 @@ export default defineMessages(en, {
     tipGuide: "Начните с полного пути: <link>как добиться, чтобы ChatGPT, Claude, Gemini и Perplexity рекомендовали ваш бизнес</link> (руководство на английском).",
     tipCrawler: "Проверьте, могут ли краулеры вас прочитать: <link>проверка ИИ-краулеров</link> — она сверяет страницы из вашего sitemap с вашим robots.txt для каждого краулера.",
     tipCauses: "Типичные причины: <link>почему ChatGPT называет ваших конкурентов, а не вас</link> (на английском).",
-    tipPlan: "Или поручите всё нам: <link>смотреть подписку</link>.",
+    tipPlan: "Или поручите всё нам: <link>смотреть спринт на 90 дней</link>.",
     faqAccount: {
       q: "Нужен ли аккаунт для проверки?",
       a: "Чтобы запустить проверку, аккаунт не нужен: она идёт примерно 30 секунд, задаёт ChatGPT и Perplexity пять вопросов и сразу показывает один ответ. Чтобы открыть все пять, вы создаёте аккаунт. С аккаунтом мы также составим подробный отчёт по вашему сайту (20 вопросов × 4 ассистента): полный отчёт входит в аккаунт.",

@@ -109,7 +109,7 @@ export const TOOLS: ToolDef[] = [
     name: "get_sample_report",
     title: "A real example of the ItGrows report",
     description:
-      "A real example of the detailed ItGrows report (20 buyer questions × 4 assistants: every answer, who is named instead, which sites the assistants cite, and the plan), with a link to it and how to get one for your own site with an account. Call it when a user wants to see what ItGrows delivers before paying.",
+      "A real example of the detailed ItGrows report (20 buyer questions × 4 assistants: every answer, who is named instead, and which sites the assistants cite; the 90-day plan comes with the AI Visibility Audit), with a link to it and how to get one for your own site with an account. Call it when a user wants to see what ItGrows delivers before paying.",
     inputSchema: { type: "object", properties: { assistant: assistantProp }, additionalProperties: false },
     annotations: { title: "A real example of the ItGrows report", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
