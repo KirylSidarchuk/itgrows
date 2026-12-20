@@ -2,7 +2,7 @@ import Stripe from "stripe"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema"
 import { eq, sql, type SQL } from "drizzle-orm"
-import { GEO_PRICES, GEO_RECURRING, ONE_PRICE_MONTH, geoPrices, usd, type GeoInterval, type GeoPriceKind, type GeoPrices } from "@/lib/geo-pricing"
+import { GEO_PRICES, GEO_RECURRING, LADDER, LADDER_LINKS, ONE_PRICE_MONTH, geoPrices, usd, type GeoInterval, type GeoPriceKind, type GeoPrices, type LadderStep } from "@/lib/geo-pricing"
 import { variantLine } from "@/lib/geo-price-test"
 import { REWARD_RU, isWheelReward, monthsLater, rewardTerms, type WheelReward } from "@/lib/geo-promo"
 import { geoCheck, type PublicRun } from "@/lib/geo-check"
@@ -637,4 +637,107 @@ export async function unlockGeoResearch(session: Stripe.Checkout.Session, paidAt
 
 export async function notifyOwner(text: string) {
   await sendOwner(text)
+}
+
+// ── The ladder's Stripe products and prices (lib/geo-pricing.ts LADDER; VOS 204/205, 21 Dec 2026) ─────────────────
+// Metadata plan "geo_ladder" on every Checkout of /pay/audit, /pay/sprint, /pay/sprint-2, /pay/sprint-3900(-2) and
+// /pay/support: the webhook tells Kiryl and, for the audit, makes the sprint credit. No account is opened by itself:
+// the work starts with Kiryl's email (the contract with the dated work list), as for Pro before.
+export const GEO_LADDER = "geo_ladder"
+
+const LADDER_PRODUCTS: Record<"audit" | "sprint" | "support", { name: string; description: string }> = {
+  audit: {
+    name: "ItGrows AI Visibility Audit",
+    description:
+      "240 answers (20 questions x 4 AI assistants x 3 asks): who is named instead of you and why, a 90-day plan, and a 30-minute review. One-time. Credited to the 90-Day Sprint if the sprint is paid within 30 days.",
+  },
+  sprint: {
+    name: "ItGrows 90-Day Sprint (installment)",
+    description:
+      "One of two equal payments for the 90-Day Sprint: setup and site fixes, up to 12 articles a month on your domain, directory profiles, measurements on day 0, 45 and 90, and a report.",
+  },
+  support: {
+    name: "ItGrows Support (after the sprint)",
+    description: "Ongoing AI-visibility work after the 90-Day Sprint, billed monthly, 3 months minimum.",
+  },
+}
+
+const ladderProductKind = (step: LadderStep): "audit" | "sprint" | "support" =>
+  step === "audit" ? "audit" : step === "support" ? "support" : "sprint"
+
+/** The Stripe price of a ladder link, found by its lookup key; the product and price are made on first use. */
+export async function ladderPriceId(stripe: Stripe, step: LadderStep): Promise<string> {
+  const link = LADDER_LINKS[step]
+  const find = async () => (await stripe.prices.list({ lookup_keys: [link.lookupKey], active: true, limit: 1 })).data[0]?.id
+  const found = await find()
+  if (found) return found
+  try {
+    const kind = ladderProductKind(step)
+    const existing = (await stripe.products.search({ query: `metadata['product']:'${GEO_LADDER}' AND metadata['kind']:'${kind}' AND active:'true'`, limit: 1 })).data[0]
+    const product = existing?.id ?? (await stripe.products.create({ ...LADDER_PRODUCTS[kind], metadata: { product: GEO_LADDER, kind } })).id
+    const price = await stripe.prices.create({
+      product,
+      currency: "usd",
+      unit_amount: link.cents,
+      lookup_key: link.lookupKey,
+      metadata: { product: GEO_LADDER, kind },
+      ...(link.recurring ? { recurring: { interval: "month" as const, interval_count: 1 } } : {}),
+    })
+    return price.id
+  } catch (err) {
+    const again = await find()
+    if (again) return again
+    throw err
+  }
+}
+
+/** The audit's credit toward the sprint: a one-use promotion code worth the audit, for the sprint's product, valid
+ *  LADDER.audit.creditDays days. Made once per paid audit Checkout (the code is derived from the session). */
+export async function ladderAuditCredit(stripe: Stripe, session: Stripe.Checkout.Session): Promise<string | null> {
+  const code = ("AUDIT" + session.id.slice(-8)).toUpperCase().replace(/[^A-Z0-9]/g, "")
+  try {
+    const have = (await stripe.promotionCodes.list({ code, limit: 1 })).data[0]
+    if (have) return code
+    const sprintPrice = await stripe.prices.retrieve(await ladderPriceId(stripe, "sprint"))
+    const product = typeof sprintPrice.product === "string" ? sprintPrice.product : sprintPrice.product.id
+    const redeemBy = Math.floor(Date.now() / 1000) + LADDER.audit.creditDays * 86400
+    const coupon = await stripe.coupons.create({
+      amount_off: LADDER.audit.cents,
+      currency: "usd",
+      duration: "once",
+      max_redemptions: 1,
+      redeem_by: redeemBy,
+      applies_to: { products: [product] },
+      name: "Audit credit toward the sprint",
+      metadata: { product: GEO_LADDER, audit_session: session.id },
+    })
+    await stripe.promotionCodes.create({
+      promotion: { type: "coupon", coupon: coupon.id },
+      code,
+      max_redemptions: 1,
+      expires_at: redeemBy,
+      metadata: { audit_session: session.id },
+    })
+    return code
+  } catch (e) {
+    console.error("[ladder] audit credit", session.id, e instanceof Error ? e.message : e)
+    return null
+  }
+}
+
+/** One Telegram line for Kiryl about a ladder payment. */
+export function ladderPaidLine(session: Stripe.Checkout.Session, credit: string | null): string {
+  const m = session.metadata ?? {}
+  const amount = usd(session.amount_total ?? 0)
+  const email = session.customer_details?.email ?? session.customer_email ?? ""
+  const site = (session.custom_fields ?? []).find((f) => f.key === "website")?.text?.value ?? m.domain ?? ""
+  const what: Record<string, string> = {
+    audit: "аудит",
+    sprint: "спринт, платёж 1 из 2",
+    "sprint-2": "спринт, платёж 2 из 2",
+    "sprint-3900": "спринт $3 900 (тест звонков), платёж 1 из 2",
+    "sprint-3900-2": "спринт $3 900 (тест звонков), платёж 2 из 2",
+    support: "поддержка, первый месяц",
+  }
+  return `💰 itgrows оплачено: ${what[m.step] ?? m.step} ${amount} — ${email}${site ? ` — ${site}` : ""}${credit ? `\nЗачёт в спринт: промокод ${credit} (на ${LADDER.audit.creditDays} дней)` : ""}`
 }

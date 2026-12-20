@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { GuaranteeFootnote, PLANNED, STORE_YOU, StatusChip, card, fmtDate, fullReport, hasApp, isStoreHost, onPlan, placeStatus, planSteps, type SiteReport } from "../visibility/parts"
-import { SAMPLE_PATH, YEAR_DISCOUNT, firstPaymentCents, setupFree, usd, type GeoPrices } from "@/lib/geo-pricing"
+import { LADDER, LADDER_PAY, LADDER_USD, SAMPLE_PATH, YEAR_DISCOUNT, firstPaymentCents, setupFree, usd, type GeoPrices } from "@/lib/geo-pricing"
 import { REWARD_INTERVAL, monthsLater, rewardTerms } from "@/lib/geo-promo"
 import { LaunchRewards, liveReward, useMinuteNow, usePromo } from "../launch-wheel"
 
@@ -41,6 +41,10 @@ import { LaunchRewards, liveReward, useMinuteNow, usePromo } from "../launch-whe
 // which cannot cancel or switch plans). Those two and the price only for a plan paid through Stripe: a plan
 // billed by invoice (site.invoiced) reads like a client we set up by hand. Such an account never gets the
 // offer here, whatever site is asked for (/api/geo/report noOffer): it sees only the sites we work on.
+//
+// Since 21 Dec 2026 (VOS 204/205) an account without a paid plan is offered the ladder here, as on the site: the AI
+// Visibility Audit (/pay/audit) and the 90-Day Sprint (/pay/sprint), with the site filled in; the old ways to pay
+// ($499 a month, 3 months, a year, the launch-rewards wheel) are no longer offered. Plans paid before keep their page.
 //
 // Since 30 Oct 2026 (owner's decision) the page sells the outcome and carries the growth guarantee's line,
 // with its "*", next to the ways to pay; its footnote with the link to /terms#growth-guarantee is the last
@@ -630,8 +634,8 @@ export default function PlanPage() {
         {site && !paidFor && <p className="text-sm text-slate-600 mt-1">{[site.business, site.domain].filter(Boolean).join(" · ")}</p>}
         {!working && !paidFor && (
           <p className="text-sm text-[#1b1916] mt-2 max-w-2xl">
-            Your report shows where the assistants name someone else. On the plan we fix that for {forSite}: we write, publish, fix and
-            re-ask every two weeks, and keep pushing until you&apos;re in the answers. {ARTICLES_YOU}
+            Your report shows where the assistants name someone else. In a 90-day sprint we fix that for {forSite}: we write, publish, fix and
+            re-ask, and keep pushing until you&apos;re in the answers. {ARTICLES_YOU}
           </p>
         )}
         {sites.length > 1 && (
@@ -731,8 +735,7 @@ export default function PlanPage() {
             <section className={card}>
               <h2 className="font-bold text-lg">Your website</h2>
               <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                Enter your website, then choose how you pay. Your full AI visibility report comes with the plan: we start building it as soon
-                as your payment goes through.
+                Enter your website, then order the audit or start the sprint.
               </p>
               <input
                 value={newSite}
@@ -764,93 +767,41 @@ export default function PlanPage() {
             </div>
             {/* The growth guarantee (owner's decision, 30 Oct 2026): the line with its "*"; its footnote is the
                 last line of the page. */}
-            <p className="mt-5 text-base sm:text-lg font-extrabold text-white">In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.*</p>
+            {/* The ladder's guarantees (VOS 204/205); the result guarantee's footnote is the last line of the page. */}
+            <p className="mt-5 text-sm text-white/85">
+              <strong className="text-white">Work and deadlines:</strong> every task and its date are in the contract. If we miss a date, that month is on us.
+            </p>
+            <p className="mt-2 text-base sm:text-lg font-extrabold text-white">If on day 90 of the sprint AI assistants don&apos;t name you more often than on day 0, the next 90 days of work are on us.*</p>
 
             {site && <LaunchNeeds key={site.domain} domain={site.domain} />}
 
             <h2 className="mt-6 font-extrabold text-xl break-all">Get {forSite} into the answers</h2>
-
-            {site && P && <LaunchRewards promo={promo} onChange={setPromo} site={site.domain} prices={P} where="plan" />}
-
-            {P ? (
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {choice(
-                  "month",
-                  tm && won === "setup_free" && !setupPaid ? (
-                    <>
-                      {P.month.label} a month + {struck(`${P.setup.label} setup`)} setup included
-                    </>
-                  ) : setupPaid ? (
-                    `${P.month.label} a month`
-                  ) : (
-                    `${P.month.label} a month + ${P.setup.label} setup`
-                  ),
-                  tm
-                    ? [
-                        <>
-                          First payment {was(tm.beforeCents, tm.afterCents)}
-                          {usd(tm.afterCents)}
-                        </>,
-                        won === "month_half"
-                          ? `Launch reward: your first month ${usd(tm.planCents)} instead of ${P.month.label}, then ${P.month.label} a month.${
-                              setupPaid ? "" : ` ${SETUP_LINE(P)}`
-                            }`
-                          : "Launch reward: no setup fee. Billed monthly.",
-                      ]
-                    : [firstPayment(P, "month"), setupPaid ? "Billed monthly." : `Billed monthly. ${SETUP_LINE(P)}`],
-                  "Start monthly",
-                )}
-                {choice(
-                  "quarter",
-                  tq ? (
-                    <>
-                      {P.quarter.label} for {struck("3")} 4 months
-                    </>
-                  ) : (
-                    `${P.quarter.label} for 3 months upfront`
-                  ),
-                  tq
-                    ? [
-                        firstPayment(P, "quarter"),
-                        <>
-                          Launch reward: the 4th month is included, {struck(P.quarter.perMonth)} {usd(Math.round(tq.planCents / 4))} a month. Next
-                          payment: {P.quarter.label} {nextOn(4)}, then every 3 months.{setupPaid ? "" : " Setup included."}
-                        </>,
-                      ]
-                    : [firstPayment(P, "quarter"), `${P.quarter.perMonth} a month, billed every 3 months.${setupPaid ? "" : " Setup included."}`],
-                  "Pay 3 months",
-                )}
-                {choice(
-                  "year",
-                  ty ? (
-                    <>
-                      {struck(P.year.label)} {usd(ty.planCents)} for your first year
-                    </>
-                  ) : (
-                    `${P.year.label} for a year`
-                  ),
-                  ty
-                    ? [
-                        <>
-                          First payment {was(ty.beforeCents, ty.afterCents)}
-                          {usd(ty.afterCents)}
-                        </>,
-                        <>
-                          Launch reward: 30% off instead of {Math.round(YEAR_DISCOUNT * 100)}%, {struck(P.year.perMonth)} {usd(ty.planCents / 12)} a
-                          month. It renews at {P.year.label} a year {nextOn(12)}.{setupPaid ? "" : " Setup included."}
-                        </>,
-                      ]
-                    : [firstPayment(P, "year"), `${P.year.perMonth} a month, ${YEAR_OFF}.${setupPaid ? "" : " Setup included."}`],
-                  "Pay a year",
-                )}
-              </div>
-            ) : (
-              <p className="mt-4 text-sm text-white/80">
-                Your prices did not load. Reload the page in a minute, or{" "}
-                <Link href="/business/dashboard/support" className="font-semibold text-violet-200 hover:text-white hover:underline">write to us</Link>.
-              </p>
-            )}
-
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <a
+                href={`${LADDER_PAY.audit}?utm_source=cabinet&lang=en${(site?.domain ?? newSite.trim()) ? `&site=${encodeURIComponent(site?.domain ?? newSite.trim())}` : ""}`}
+                className="block rounded-xl bg-white text-[#1b1916] p-5 hover:bg-violet-50"
+              >
+                <span className="block text-xs font-bold uppercase tracking-wide text-violet-700">Step 1</span>
+                <span className="block mt-1 font-extrabold text-lg">AI Visibility Audit — {LADDER_USD.audit}</span>
+                <span className="block mt-1 text-sm text-slate-600">
+                  One-time. 240 answers, who is named instead of you and why, a 90-day plan and a 30-minute review. Credited to the sprint if you start it
+                  within {LADDER.audit.creditDays} days.
+                </span>
+                <span className="block mt-3 text-sm font-semibold text-violet-700">Order the audit →</span>
+              </a>
+              <a
+                href={`${LADDER_PAY.sprint}?utm_source=cabinet&lang=en${(site?.domain ?? newSite.trim()) ? `&site=${encodeURIComponent(site?.domain ?? newSite.trim())}` : ""}`}
+                className="block rounded-xl border border-white/25 p-5 hover:bg-white/[0.06]"
+              >
+                <span className="block text-xs font-bold uppercase tracking-wide text-violet-300">Step 2</span>
+                <span className="block mt-1 font-extrabold text-lg">90-Day Sprint — {LADDER_USD.sprint}</span>
+                <span className="block mt-1 text-sm text-white/75">
+                  {LADDER_USD.sprintHalf} now and {LADDER_USD.sprintHalf} on day {LADDER.sprint.secondPaymentDay}. Site fixes, up to {LADDER.sprint.articlesPerMonth} articles a
+                  month, profiles, measurements on day 0, 45 and 90. Support after it: {LADDER_USD.support} a month.
+                </span>
+                <span className="block mt-3 text-sm font-semibold text-white">Start the sprint →</span>
+              </a>
+            </div>
             {error && <p className="text-sm text-red-300 mt-3">{error}</p>}
             <p className="mt-4 text-sm">
               <Link href={SAMPLE_PATH} className="font-semibold text-violet-200 hover:text-white hover:underline">
@@ -858,7 +809,7 @@ export default function PlanPage() {
               </Link>
             </p>
             <p className="text-xs text-white/50 mt-3">
-              Secure payment by Stripe. Cancel any time on this page once your plan is active: it stops at the end of the paid period.
+              Secure payment by Stripe. Kiryl, the founder, emails you within one business day after payment with the next steps.
             </p>
           </section>
 

@@ -5,7 +5,7 @@ import { users, linkedinAccounts } from "@/lib/db/schema"
 import { eq, sql } from "drizzle-orm"
 import { sendEmail } from "@/lib/email"
 import { subscriptionActivatedEmail, paymentFailedEmail, subscriptionCancelledEmail } from "@/lib/email-templates"
-import { GEO_PLAN, GEO_RESEARCH, geoPlanCheckoutCompleted, notifyOwner, syncGeoSubscription, unlockGeoResearch } from "@/lib/geo-business"
+import { GEO_LADDER, GEO_PLAN, GEO_RESEARCH, geoPlanCheckoutCompleted, ladderAuditCredit, ladderPaidLine, notifyOwner, syncGeoSubscription, unlockGeoResearch } from "@/lib/geo-business"
 import { sendOwner } from "@/lib/telegram"
 import { sendFirstLaunchMail } from "@/app/api/geo/launch/_mail"
 import { geoDirectFailed, geoDirectPaid } from "@/lib/geo-direct"
@@ -82,6 +82,18 @@ export async function POST(req: NextRequest) {
         // then: a one-time payment that never touches a subscription. No new one is opened.
         if (session.metadata?.plan === GEO_RESEARCH) {
           if (session.payment_status === "paid") await unlockGeoResearch(session, event.created)
+          break
+        }
+
+        // The ladder (21 Dec 2026, app/pay/[plan]/route.ts): Kiryl hears of the payment; a paid audit gets its
+        // one-use credit toward the sprint. A payment that clears later is told when it does (async_payment_succeeded).
+        if (session.metadata?.plan === GEO_LADDER) {
+          if (session.payment_status === "paid") {
+            const credit = session.metadata?.step === "audit" ? await ladderAuditCredit(stripe, session) : null
+            await notifyOwner(ladderPaidLine(session, credit))
+          } else {
+            await notifyOwner(`⏳ itgrows: оплата ${session.metadata?.step ?? ""} принята банком, ждём зачисления — ${session.customer_details?.email ?? ""}`)
+          }
           break
         }
 
@@ -205,6 +217,11 @@ export async function POST(req: NextRequest) {
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object as Stripe.Checkout.Session
         if (session.metadata?.plan === GEO_RESEARCH) await unlockGeoResearch(session, event.created)
+        if (session.metadata?.plan === GEO_LADDER) {
+          const credit = session.metadata?.step === "audit" ? await ladderAuditCredit(stripe, session) : null
+          await notifyOwner(ladderPaidLine(session, credit))
+          break
+        }
         // A fixed link paid by a method that clears later: checkout.session.completed only told Kiryl; the
         // money is in now, so lib/geo-direct.ts runs its steps (once; a subscription already made the cabinet
         // plan's is left to the geo_business events).
@@ -226,6 +243,8 @@ export async function POST(req: NextRequest) {
       case "checkout.session.async_payment_failed": {
         const session = event.data.object as Stripe.Checkout.Session
         if (session.metadata?.plan === GEO_DIRECT) await geoDirectFailed(session)
+        if (session.metadata?.plan === GEO_LADDER)
+          await notifyOwner(`⚠️ itgrows: оплата ${session.metadata?.step ?? ""} не прошла — ${session.customer_details?.email ?? ""}`)
         break
       }
 
@@ -250,6 +269,13 @@ export async function POST(req: NextRequest) {
             break
           }
           if (sub.metadata?.plan === GEO_DIRECT) break // its payment reaches Kiryl from checkout.session.completed
+          if (sub.metadata?.plan === GEO_LADDER) {
+            // Support, $1,000 a month: the first month reaches Kiryl from checkout.session.completed, renewals here.
+            const reason = (invoice as unknown as { billing_reason?: string }).billing_reason
+            if (reason !== "subscription_create")
+              await notifyOwner(`💰 itgrows поддержка: оплачен месяц $${(amount / 100).toFixed(0)} — ${sub.metadata?.domain || sub.id}`)
+            break
+          }
           const plan = itgrowsSubPlan(sub.items?.data?.[0]?.price?.id, sub.metadata?.plan)
           if (!plan) break // event for another product on this Stripe account (e.g. magiscan)
           const gclid = sub.metadata?.gclid
@@ -274,6 +300,12 @@ export async function POST(req: NextRequest) {
             const endsAt = subscription.cancel_at ? new Date(subscription.cancel_at * 1000).toISOString().slice(0, 10) : "?"
             await notifyOwner(`❌ GEO-подписка отменяется: ${subscription.metadata?.domain ?? "?"}, до ${endsAt}`)
           }
+          break
+        }
+        if (subscription.metadata?.plan === GEO_LADDER) {
+          const prev = (event.data as unknown as { previous_attributes?: { cancel_at_period_end?: boolean } }).previous_attributes
+          if (subscription.cancel_at_period_end === true && prev?.cancel_at_period_end === false)
+            await notifyOwner(`❌ itgrows поддержка отменяется: ${subscription.metadata?.domain || subscription.id}`)
           break
         }
         if (subscription.metadata?.plan === GEO_DIRECT) {
@@ -407,6 +439,10 @@ export async function POST(req: NextRequest) {
           await notifyOwner(`GEO-подписка по ссылке /pay отменена: ${subscription.metadata?.domain || subscription.id}`)
           break
         }
+        if (subscription.metadata?.plan === GEO_LADDER) {
+          await notifyOwner(`itgrows поддержка закончилась: ${subscription.metadata?.domain || subscription.id}`)
+          break
+        }
 
         // Handle LinkedIn Company Page subscription deletion
         if (subscription.metadata?.plan === "company_page" && subscription.metadata?.organizationId) {
@@ -485,7 +521,7 @@ export async function POST(req: NextRequest) {
               inv.parent?.subscription_details?.metadata ??
               inv.subscription_details?.metadata ??
               (await stripe.subscriptions.retrieve(failedSubId)).metadata
-            if (failedMeta?.plan === GEO_PLAN || failedMeta?.plan === GEO_DIRECT) {
+            if (failedMeta?.plan === GEO_PLAN || failedMeta?.plan === GEO_DIRECT || failedMeta?.plan === GEO_LADDER) {
               await notifyOwner(`⚠️ GEO: платёж не прошёл — ${failedMeta.domain || failedSubId}`)
               break
             }

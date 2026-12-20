@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import ToolShell from "../_tools/ToolShell"
 import { noteCrawler } from "@/lib/crawler-log"
-import { geoPriceLabels } from "@/lib/geo-pricing"
+import { ladderLabels } from "@/lib/geo-pricing"
+import ladderMessages from "@/lib/i18n/messages/ladder"
 import { t } from "@/lib/i18n/messages"
 import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
 import pricingPlans from "@/lib/i18n/messages/pricingPlans"
@@ -91,7 +92,9 @@ export default async function KieferorthopaediePage({
   void noteCrawler(PATH)
   const plan = t("de", pricingPlans)
   const g = t("de", growthGuarantee)
-  const p = geoPriceLabels("de")
+  // The ladder since 21 Dec 2026 (VOS 204/205, lib/geo-pricing.ts LADDER).
+  const p = ladderLabels("de")
+  const lad = t("de", ladderMessages)
 
   return (
     <ToolShell guaranteeFootnote>
@@ -220,13 +223,13 @@ export default async function KieferorthopaediePage({
         <section className={card} id="plan">
           <h2 className="text-xl sm:text-2xl font-extrabold">Was der Plan enthält</h2>
           <p className="mt-2 text-3xl font-extrabold">
-            {p.month}
-            <span className="text-base font-semibold text-slate-500">{plan.perMonth}</span>
+            {p.audit}
+            <span className="text-base font-semibold text-slate-500"> · {lad.auditTitle}</span>
           </p>
-          <p className="mt-1 text-sm text-slate-600">{plan.monthNote(p.setup)}</p>
+          <p className="mt-1 text-sm text-slate-600">{lad.oneTime}. {lad.auditCredit}</p>
           <p className="mt-1 text-sm text-slate-600">
-            3 Monate im Voraus: {p.quarter}, ohne Einrichtungsgebühr · Jährlich: {p.year} ({p.yearPerMonth}
-            {plan.perMonth}), ohne Einrichtungsgebühr
+            {lad.sprintTitle}: {p.sprint} ({lad.sprintPay(p.sprintHalf)}) · {lad.supportTitle}: {p.support}
+            {lad.perMonth}
           </p>
           <ul className="mt-4 text-sm space-y-2 list-disc pl-5">
             {plan.planPoints.map((x) => (

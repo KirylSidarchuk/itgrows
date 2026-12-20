@@ -231,3 +231,74 @@ export function drawPriceVariant(): number | null {
 /** The real, public sample report: what the free report looks like, linked before sign-up. */
 export const SAMPLE_DOMAIN = "appslift.com"
 export const SAMPLE_PATH = "/business/sample-report"
+
+// ── The ladder (VOS decisions 204 and 205; Kiryl, 21 Dec 2026: «Да, ставим», «и на сайте под это меняй») ──────
+// What the public pages sell since 21 Dec 2026, in place of Business $499 and Pro $1,000:
+//   0. the quick check on the site, as before;
+//   1. the AI Visibility Audit, $750 once, paid in full upfront: 240 answers (20 questions x 4 assistants x 3 asks),
+//      who is named instead of the client and why, a 90-day plan, a 30-minute review. Its price is credited to the
+//      sprint if the sprint is paid within 30 days (a one-use Stripe promotion code made when the audit is paid,
+//      app/api/stripe/webhook/route.ts);
+//   2. the 90-Day Sprint, $2,950: setup and site fixes, up to 12 articles a month, directories, measurements on day
+//      0, 45 and 90, a report. Paid 50/50: $1,475 at the start (/pay/sprint) and $1,475 on day 45 (/pay/sprint-2);
+//   3. Support after the sprint, $1,000 a month, 3 months minimum (/pay/support).
+// $3,900 for the sprint is tested on calls only (/pay/sprint-3900, /pay/sprint-3900-2: 2 x $1,950) and is never
+// written on a page. Partners get 50% of these prices, agreed on a call; no partner price on the site.
+// Clients and subscriptions from before (the $99 and $499 plans, /pay/998 /1497 /2000 /3000) keep their prices:
+// GEO_PRICES and PRO_PRICES above stay for them and for the cabinet of a paying account.
+// Rollback to the previous public prices: git tag prices-499-pro1000-before-ladder-2112.
+
+export type LadderStep = "audit" | "sprint" | "sprint-2" | "sprint-3900" | "sprint-3900-2" | "support"
+
+export const LADDER = {
+  audit: { cents: 75000, creditDays: 30 },
+  sprint: { cents: 295000, installmentCents: 147500, secondPaymentDay: 45, days: 90, articlesPerMonth: 12 },
+  /** Calls only (VOS 204): never on a page, llms.txt or the agent tools. */
+  sprintCallTest: { cents: 390000, installmentCents: 195000 },
+  support: { cents: 100000, minMonths: 3 },
+} as const
+
+/** Each payment link of the ladder: what Stripe charges and how. Its Stripe price is found by lookup key and made
+ *  on first use (lib/geo-business.ts ladderPriceId). */
+export const LADDER_LINKS: Record<LadderStep, { cents: number; lookupKey: string; recurring: boolean; part?: 1 | 2 }> = {
+  audit: { cents: LADDER.audit.cents, lookupKey: "itgrows_audit_750", recurring: false },
+  sprint: { cents: LADDER.sprint.installmentCents, lookupKey: "itgrows_sprint_installment_1475", recurring: false, part: 1 },
+  "sprint-2": { cents: LADDER.sprint.installmentCents, lookupKey: "itgrows_sprint_installment_1475", recurring: false, part: 2 },
+  "sprint-3900": { cents: LADDER.sprintCallTest.installmentCents, lookupKey: "itgrows_sprint_installment_1950", recurring: false, part: 1 },
+  "sprint-3900-2": { cents: LADDER.sprintCallTest.installmentCents, lookupKey: "itgrows_sprint_installment_1950", recurring: false, part: 2 },
+  support: { cents: LADDER.support.cents, lookupKey: "itgrows_support_1000_monthly", recurring: true },
+}
+
+export const isLadderStep = (v: unknown): v is LadderStep => typeof v === "string" && v in LADDER_LINKS
+
+/** The public payment links of the ladder (the sprint's second half and the $3,900 test are sent, not shown). */
+export const LADDER_PAY = { audit: "/pay/audit", sprint: "/pay/sprint", support: "/pay/support" } as const
+
+/** The ladder's prices for a page in one language: "$750", "$2,950", "$1,475", "$1,000" in English. */
+export function ladderLabels(locale: Locale) {
+  const f = (cents: number) => formatUsd(locale, cents)
+  return {
+    audit: f(LADDER.audit.cents),
+    sprint: f(LADDER.sprint.cents),
+    sprintHalf: f(LADDER.sprint.installmentCents),
+    support: f(LADDER.support.cents),
+  }
+}
+
+/** The same in English for text that is English only (llms.txt, JSON-LD, the agent tools, /terms). */
+export const LADDER_USD = {
+  audit: usd(LADDER.audit.cents),
+  sprint: usd(LADDER.sprint.cents),
+  sprintHalf: usd(LADDER.sprint.installmentCents),
+  support: usd(LADDER.support.cents),
+}
+
+/** The ladder in one English paragraph: llms.txt, the agent tools, the articles' price sentences. */
+export const LADDER_SENTENCE =
+  `ItGrows pricing: an AI Visibility Audit for ${LADDER_USD.audit}, paid once upfront (240 answers: 20 questions x 4 assistants ` +
+  `x 3 asks, who is named instead of you and why, a 90-day plan, a 30-minute review; credited to the sprint if the sprint ` +
+  `is paid within ${LADDER.audit.creditDays} days). A ${LADDER.sprint.days}-Day Sprint for ${LADDER_USD.sprint}: setup and site fixes, ` +
+  `up to ${LADDER.sprint.articlesPerMonth} articles a month on your domain, directory profiles, measurements on day 0, 45 and 90, ` +
+  `and a report; paid ${LADDER_USD.sprintHalf} at the start and ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. ` +
+  `Support after the sprint: ${LADDER_USD.support} a month, ${LADDER.support.minMonths} months minimum. ` +
+  `The 30-second check on the site costs nothing.`

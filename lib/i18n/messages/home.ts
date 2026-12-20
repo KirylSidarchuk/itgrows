@@ -17,14 +17,11 @@ import { ENTITY_ABOUT, ENTITY_ONE_LINER } from "@/lib/entity"
 type FaqVars = {
   /** The sample report's path in this language. */
   sample: string
-  /** The plan's prices, already formatted (lib/geo-pricing.ts geoPriceLabels). */
-  month: string
-  setup: string
-  quarter: string
-  year: string
-  yearPerMonth: string
-  /** The yearly discount, already formatted ("20%"). */
-  yearOff: string
+  /** The ladder's prices (lib/geo-pricing.ts ladderLabels), since 21 Dec 2026. */
+  audit: string
+  sprint: string
+  sprintHalf: string
+  support: string
 }
 type Faq = { q: string; a: string }[]
 
@@ -45,10 +42,9 @@ const en = {
   serviceDescription:
     "Gets a business named when its customers ask ChatGPT, Claude, Gemini and Perplexity: answer articles on the business's own domain, crawler and indexing fixes, profiles prepared on the sites the assistants quote, and the customers' questions re-asked to all four assistants every two weeks.",
   offerReport: "Detailed AI visibility report",
-  offerPlan: "AI visibility plan, monthly",
-  offerSetup: "AI visibility plan, one-time setup (included with 3 months or a year)",
-  offerQuarter: "AI visibility plan, 3 months upfront, setup included",
-  offerYear: (off: string) => `AI visibility plan, yearly (${off} off), setup included`,
+  offerAudit: "AI Visibility Audit, one-time",
+  offerSprint: "90-Day Sprint, two payments: at the start and on day 45",
+  offerSupport: "Support after the sprint, monthly, 3 months minimum",
 
   // Navigation, in the page's order
   navWhy: "Why now",
@@ -96,10 +92,10 @@ const en = {
   faqFastQ: "How fast will we see it?",
   faqFastA: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and every two weeks you see the count against day 0.",
   faqCostQ: "What does it cost and how do we pay?",
-  faqCostA: (month: string, setup: string, quarter: string) =>
-    `${month} a month plus a one-time ${setup} setup, or ${quarter} for 3 months with the setup included. Card payment on our checkout page; your account opens under the email you pay with. Month to month, cancel any time.`,
+  faqCostA: (audit: string, sprint: string, support: string) =>
+    `An AI Visibility Audit is ${audit}, paid once upfront and credited to the sprint if you start it within 30 days. The 90-Day Sprint is ${sprint}, in two payments: half at the start, half on day 45. After the sprint, support is ${support} a month, 3 months minimum. Card payment on our checkout page.`,
   faqWorkQ: "What if it doesn't work?",
-  faqWorkPre: "Then you don't pay for the extra time.",
+  faqWorkPre: "Then the next 90 days of work are on us.",
   faqWorkPost: "Counted on your day-0 questions, against day 0.",
   faqClaimQ: "I claimed my business in ChatGPT. Isn't that enough?",
   faqClaimA: "It's worth doing, but OpenAI says a claimed profile doesn't change how visible you are in ChatGPT. Who gets recommended depends on what the assistants find about you on the web. That's the part we work on.",
@@ -109,11 +105,11 @@ const en = {
 
   // FAQ: the same 15 questions in the same order in every language
   faqTitle: "Questions",
-  faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }: FaqVars): Faq => [
+  faq: ({ sample, audit, sprint, sprintHalf, support }: FaqVars): Faq => [
     { q: "What is ItGrows?", a: ENTITY_ABOUT[0] },
     {
       q: "Will ChatGPT name us?",
-      a: "That's the job, and we back it. In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
+      a: "That's the job, and we back it. If on day 90 of the sprint AI assistants don't name you more often than on day 0, the next 90 days of work are on us.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
     },
     {
       // 06.12.2026 funnel review: the owner's first doubt is "does this work for a business like mine, here?"
@@ -153,8 +149,8 @@ const en = {
       a: `The full report comes with an account, one site per account. The quick check on this page takes about 30 seconds: 5 questions to ChatGPT and Perplexity, with one answer shown right away and all five once you create an account. With the account we also build the detailed report for your site — 20 questions to ChatGPT, Claude, Gemini and Perplexity — and all of it is open: every answer, everyone named instead of you, the sites the assistants quote, and our plan to get you in. A real one: itgrows.ai${sample}.`,
     },
     {
-      q: "What does the plan cost?",
-      a: `${month} a month, month to month, plus a one-time ${setup} setup: your site and its indexes made ready, delivered as a launch report. The setup is included when you pay ${quarter} for 3 months upfront or ${year} for a year (${yearPerMonth} a month, ${yearOff} off). The detailed report is included.`,
+      q: "What does it cost?",
+      a: `Three steps. The AI Visibility Audit, ${audit} once: 240 answers (20 questions × 4 assistants × 3 asks), who is named instead of you and why, a 90-day plan and a 30-minute review; its price is credited to the sprint if you start it within 30 days. The 90-Day Sprint, ${sprint}: setup and site fixes, up to 12 articles a month, profiles on the sites AI quotes, measurements on day 0, 45 and 90, and a report; ${sprintHalf} at the start and ${sprintHalf} on day 45. Support after the sprint, ${support} a month, 3 months minimum. The detailed report is included with an account.`,
     },
     {
       q: "Who is this for?",
@@ -210,10 +206,9 @@ export default defineMessages(en, {
     serviceDescription:
       "Sorgt dafür, dass ein Unternehmen genannt wird, wenn seine Kunden ChatGPT, Claude, Gemini und Perplexity fragen: Antwortartikel auf der eigenen Domain des Unternehmens, Korrekturen bei Crawler-Zugriff und Indexierung, vorbereitete Profile auf den Websites, die die Assistenten zitieren, und alle zwei Wochen die Fragen der Kunden erneut an alle vier Assistenten.",
     offerReport: "Ausführlicher Bericht zur KI-Sichtbarkeit",
-    offerPlan: "Plan für KI-Sichtbarkeit, monatlich",
-    offerSetup: "Plan für KI-Sichtbarkeit, einmalige Einrichtung (entfällt bei 3 Monaten oder einem Jahr)",
-    offerQuarter: "Plan für KI-Sichtbarkeit, 3 Monate im Voraus, ohne Einrichtungsgebühr",
-    offerYear: (off) => `Plan für KI-Sichtbarkeit, jährlich (${off} Rabatt), ohne Einrichtungsgebühr`,
+    offerAudit: "Audit der KI-Sichtbarkeit, einmalig",
+    offerSprint: "90-Tage-Sprint, zwei Zahlungen: zum Start und an Tag 45",
+    offerSupport: "Betreuung nach dem Sprint, monatlich, mindestens 3 Monate",
 
     navWhy: "Warum jetzt",
     navHow: "So funktioniert es",
@@ -255,10 +250,10 @@ export default defineMessages(en, {
     faqFastQ: "Wie schnell sehen wir etwas?",
     faqFastA: "Die Einrichtung läuft in den ersten zwei Wochen: Ihre Website wird für die KI-Crawler geöffnet und in den Indizes eingerichtet, die die Assistenten durchsuchen. Danach erscheinen jeden Monat neue Artikel, und alle zwei Wochen sehen Sie die Zählung gegen Tag 0.",
     faqCostQ: "Was kostet es und wie zahlen wir?",
-    faqCostA: (month: string, setup: string, quarter: string) =>
-      `${month} pro Monat plus einmalig ${setup} für die Einrichtung, oder ${quarter} für 3 Monate, Einrichtung inklusive. Zahlung per Karte auf unserer Checkout-Seite; Ihr Konto wird unter der E-Mail eröffnet, mit der Sie zahlen. Monatlich, jederzeit kündbar.`,
+    faqCostA: (audit: string, sprint: string, support: string) =>
+      `Das Audit der KI-Sichtbarkeit kostet ${audit}, einmalig im Voraus, und wird auf den Sprint angerechnet, wenn Sie ihn innerhalb von 30 Tagen starten. Der 90-Tage-Sprint kostet ${sprint}, in zwei Zahlungen: die Hälfte zum Start, die Hälfte an Tag 45. Danach kostet die Betreuung ${support} pro Monat, mindestens 3 Monate. Zahlung per Karte auf unserer Checkout-Seite.`,
     faqWorkQ: "Und wenn es nicht funktioniert?",
-    faqWorkPre: "Dann zahlen Sie nicht für die zusätzliche Zeit.",
+    faqWorkPre: "Dann arbeiten wir die nächsten 90 Tage ohne Berechnung.",
     faqWorkPost: "Gezählt an Ihren Fragen von Tag 0, gegen Tag 0.",
     faqClaimQ: "Ich habe mein Unternehmen in ChatGPT beansprucht. Reicht das nicht?",
     faqClaimA: "Das lohnt sich, aber laut OpenAI ändert ein beanspruchtes Profil nichts daran, wie sichtbar Sie in ChatGPT sind. Wer empfohlen wird, hängt davon ab, was die Assistenten im Web über Sie finden. Genau daran arbeiten wir.",
@@ -267,14 +262,14 @@ export default defineMessages(en, {
     applyOr: "Oder 30 Minuten mit Kiryl buchen →",
 
     faqTitle: "Fragen",
-    faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
+    faq: ({ sample, audit, sprint, sprintHalf, support }) => [
       {
         q: "Was ist ItGrows?",
         a: "ItGrows sorgt dafür, dass ein Unternehmen genannt wird, wenn seine Kunden einen KI-Assistenten fragen. Wir stellen ChatGPT, Claude, Gemini und Perplexity die Fragen, die diese Kunden stellen, jeweils 3-mal, und sehen, wer an seiner Stelle genannt wird und welche Websites zitiert werden. Dann erledigen wir die Arbeit: Wir öffnen die Website für KI-Crawler und Suchindizes, veröffentlichen auf der eigenen Domain des Unternehmens Seiten, die diese Fragen beantworten, und bereiten seine Profile auf den Websites vor, die die Assistenten zitieren. Alle zwei Wochen fragen wir erneut und legen überall nach, wo das Unternehmen noch fehlt.",
       },
       {
         q: "Wird ChatGPT uns nennen?",
-        a: "Genau dafür arbeiten wir, und wir stehen dafür ein: In 90 Tagen nennen KI-Assistenten Sie öfter als am Starttag – oder wir arbeiten ohne Aufpreis weiter.* Wir öffnen Ihre Website für die Crawler der Assistenten, bringen Ihre Seiten in den Index, den jeder von ihnen durchsucht, veröffentlichen auf Ihrer eigenen Domain die Antworten, die sie zitieren, und bereiten Ihre Profile auf den Websites vor, auf die sie sich stützen. Alle zwei Wochen stellen wir ChatGPT, Claude, Gemini und Perplexity die Fragen Ihrer Kunden erneut, zeigen Ihnen die Zählung im Vergleich zu Tag 0 und legen überall nach, wo Sie noch fehlen. Bedingungen der Garantie (auf Englisch): itgrows.ai/terms#growth-guarantee.",
+        a: "Genau dafür arbeiten wir, und wir stehen dafür ein: Nennen KI-Assistenten Sie an Tag 90 des Sprints nicht öfter als an Tag 0, übernehmen wir die nächsten 90 Tage Arbeit ohne Berechnung.* Wir öffnen Ihre Website für die Crawler der Assistenten, bringen Ihre Seiten in den Index, den jeder von ihnen durchsucht, veröffentlichen auf Ihrer eigenen Domain die Antworten, die sie zitieren, und bereiten Ihre Profile auf den Websites vor, auf die sie sich stützen. Alle zwei Wochen stellen wir ChatGPT, Claude, Gemini und Perplexity die Fragen Ihrer Kunden erneut, zeigen Ihnen die Zählung im Vergleich zu Tag 0 und legen überall nach, wo Sie noch fehlen. Bedingungen der Garantie (auf Englisch): itgrows.ai/terms#growth-guarantee.",
       },
       {
         q: "Was verlieren wir, wenn wir warten?",
@@ -309,8 +304,8 @@ export default defineMessages(en, {
         a: `Der vollständige Bericht ist mit einem Konto inklusive, für eine Website pro Konto. Der Schnellcheck auf dieser Seite dauert etwa 30 Sekunden: 5 Fragen an ChatGPT und Perplexity; eine Antwort sehen Sie sofort, alle fünf, sobald Sie ein Konto anlegen. Mit dem Konto erstellen wir außerdem den ausführlichen Bericht für Ihre Website — 20 Fragen an ChatGPT, Claude, Gemini und Perplexity —, und alles darin ist offen: jede Antwort, alle, die statt Ihnen genannt werden, die Websites, die die Assistenten zitieren, und unser Maßnahmenplan, mit dem wir Sie in die Antworten bringen. Ein echtes Beispiel (auf Englisch): itgrows.ai${sample}.`,
       },
       {
-        q: "Was kostet der Plan?",
-        a: `${month} pro Monat, monatlich kündbar, plus eine einmalige Einrichtung für ${setup}: Ihre Website und ihre Indizes werden startklar gemacht, geliefert als Startbericht. Die Einrichtungsgebühr entfällt, wenn Sie ${quarter} für 3 Monate im Voraus oder ${year} für ein Jahr zahlen (${yearPerMonth} pro Monat, ${yearOff} Rabatt). Der ausführliche Bericht ist inbegriffen.`,
+        q: "Was kostet es?",
+        a: `Drei Stufen. Das Audit der KI-Sichtbarkeit, einmalig ${audit}: 240 Antworten (20 Fragen × 4 Assistenten × 3 Durchläufe), wer statt Ihnen genannt wird und warum, ein 90-Tage-Plan und eine 30-minütige Besprechung; der Preis wird auf den Sprint angerechnet, wenn Sie ihn innerhalb von 30 Tagen starten. Der 90-Tage-Sprint, ${sprint}: Einrichtung und Korrekturen der Website, bis zu 12 Artikel pro Monat, Profile auf den Seiten, die KI zitiert, Messungen an Tag 0, 45 und 90 und ein Bericht; ${sprintHalf} zum Start und ${sprintHalf} an Tag 45. Betreuung nach dem Sprint, ${support} pro Monat, mindestens 3 Monate. Der ausführliche Bericht ist mit einem Konto inklusive.`,
       },
       {
         q: "Für wen ist das?",
@@ -365,10 +360,9 @@ export default defineMessages(en, {
     serviceDescription:
       "Fait mentionner une entreprise quand ses clients interrogent ChatGPT, Claude, Gemini et Perplexity : des articles de réponse sur le propre domaine de l’entreprise, des corrections de l’accès des robots et de l’indexation, des profils préparés sur les sites que citent les assistants, et les questions des clients reposées aux quatre assistants toutes les deux semaines.",
     offerReport: "Rapport détaillé de visibilité dans l’IA",
-    offerPlan: "Abonnement visibilité IA, mensuel",
-    offerSetup: "Abonnement visibilité IA, mise en place (une seule fois, incluse avec 3 mois ou un an)",
-    offerQuarter: "Abonnement visibilité IA, 3 mois d’avance, sans frais de mise en place",
-    offerYear: (off) => `Abonnement visibilité IA, annuel (−${off}), sans frais de mise en place`,
+    offerAudit: "Audit de visibilité IA, paiement unique",
+    offerSprint: "Sprint de 90 jours, deux paiements : au lancement et au jour 45",
+    offerSupport: "Suivi après le sprint, mensuel, 3 mois minimum",
 
     navWhy: "Pourquoi maintenant",
     navHow: "Fonctionnement",
@@ -410,10 +404,10 @@ export default defineMessages(en, {
     faqFastQ: "En combien de temps verrons-nous un résultat ?",
     faqFastA: "La mise en place se fait les deux premières semaines : votre site ouvert aux robots d’IA et configuré dans les index que consultent les assistants. Ensuite, de nouveaux articles paraissent chaque mois, et toutes les deux semaines vous voyez le décompte par rapport au jour 0.",
     faqCostQ: "Combien ça coûte et comment payer ?",
-    faqCostA: (month: string, setup: string, quarter: string) =>
-      `${month} par mois plus ${setup} de mise en place une seule fois, ou ${quarter} pour 3 mois, mise en place incluse. Paiement par carte sur notre page de paiement ; votre compte s’ouvre avec l’e-mail utilisé pour payer. Sans engagement, résiliable à tout moment.`,
+    faqCostA: (audit: string, sprint: string, support: string) =>
+      `L’audit de visibilité IA coûte ${audit}, payé une fois d’avance, et il est déduit du sprint si vous le lancez dans les 30 jours. Le Sprint de 90 jours coûte ${sprint}, en deux paiements : la moitié au lancement, la moitié au jour 45. Ensuite, le suivi coûte ${support} par mois, 3 mois minimum. Paiement par carte sur notre page de paiement.`,
     faqWorkQ: "Et si ça ne marche pas ?",
-    faqWorkPre: "Alors vous ne payez pas le temps supplémentaire.",
+    faqWorkPre: "Alors les 90 jours de travail suivants sont pour nous.",
     faqWorkPost: "Compté sur vos questions du jour 0, par rapport au jour 0.",
     faqClaimQ: "J’ai revendiqué mon entreprise dans ChatGPT. Ça ne suffit pas ?",
     faqClaimA: "C’est utile, mais selon OpenAI un profil revendiqué ne change pas votre visibilité dans ChatGPT. Qui est recommandé dépend de ce que les assistants trouvent sur vous sur le web. C’est là que nous intervenons.",
@@ -422,14 +416,14 @@ export default defineMessages(en, {
     applyOr: "Ou réservez 30 minutes avec Kiryl →",
 
     faqTitle: "Questions fréquentes",
-    faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
+    faq: ({ sample, audit, sprint, sprintHalf, support }) => [
       {
         q: "Qu’est-ce qu’ItGrows ?",
         a: "ItGrows fait mentionner une entreprise quand ses clients interrogent un assistant IA. Nous posons à ChatGPT, Claude, Gemini et Perplexity les questions que posent ces clients, 3 fois chacune, et voyons qui est mentionné à sa place et quels sites sont cités. Puis nous faisons le travail : nous ouvrons le site aux robots d’IA et aux index de recherche, publions sur le propre domaine de l’entreprise des pages qui répondent à ces questions, et préparons ses profils sur les sites que citent les assistants. Toutes les deux semaines, nous reposons les questions et poussons partout où l’entreprise manque encore.",
       },
       {
         q: "ChatGPT va-t-il nous mentionner ?",
-        a: "C’est notre travail, et nous nous y engageons. Dans 90 jours, les assistants IA vous mentionneront plus souvent qu’au lancement — ou nous continuons sans frais supplémentaires.* Nous ouvrons votre site aux robots des assistants, faisons entrer vos pages dans l’index où chacun cherche, publions sur votre propre domaine les réponses qu’ils citent et préparons vos profils sur les sites qui leur servent de sources. Toutes les deux semaines, nous reposons les questions de vos clients à ChatGPT, Claude, Gemini et Perplexity, vous montrons le décompte comparé au jour 0 et poussons partout où vous manquez encore. Conditions de la garantie (en anglais) : itgrows.ai/terms#growth-guarantee.",
+        a: "C’est notre travail, et nous nous y engageons. Si au jour 90 du sprint les assistants IA ne vous citent pas plus souvent qu’au jour 0, les 90 jours de travail suivants sont pour nous.* Nous ouvrons votre site aux robots des assistants, faisons entrer vos pages dans l’index où chacun cherche, publions sur votre propre domaine les réponses qu’ils citent et préparons vos profils sur les sites qui leur servent de sources. Toutes les deux semaines, nous reposons les questions de vos clients à ChatGPT, Claude, Gemini et Perplexity, vous montrons le décompte comparé au jour 0 et poussons partout où vous manquez encore. Conditions de la garantie (en anglais) : itgrows.ai/terms#growth-guarantee.",
       },
       {
         q: "Que perdons-nous à attendre ?",
@@ -464,8 +458,8 @@ export default defineMessages(en, {
         a: `Le rapport complet est inclus avec un compte, pour un site par compte. La vérification rapide de cette page prend environ 30 secondes : 5 questions à ChatGPT et Perplexity ; une réponse s’affiche tout de suite, les cinq dès que vous créez un compte. Avec ce compte, nous établissons aussi le rapport détaillé de votre site — 20 questions à ChatGPT, Claude, Gemini et Perplexity —, et tout y est consultable : chaque réponse, tous ceux qui sont mentionnés à votre place, les sites que citent les assistants et notre plan d’action pour vous faire entrer dans les réponses. Un vrai rapport (en anglais) : itgrows.ai${sample}.`,
       },
       {
-        q: "Combien coûte l’abonnement ?",
-        a: `${month} par mois, sans engagement, plus une mise en place de ${setup}, facturée une seule fois : votre site et ses index préparés, livrés sous forme de rapport de lancement. La mise en place n’est pas facturée si vous payez 3 mois d’avance (${quarter}) ou un an (${year}, soit ${yearPerMonth} par mois, ${yearOff} de remise). Le rapport détaillé est inclus.`,
+        q: "Combien ça coûte ?",
+        a: `Trois étapes. L’audit de visibilité IA, ${audit} une fois : 240 réponses (20 questions × 4 assistants × 3 passages), qui est cité à votre place et pourquoi, un plan sur 90 jours et un échange de 30 minutes ; son prix est déduit du sprint si vous le lancez dans les 30 jours. Le Sprint de 90 jours, ${sprint} : mise en place et corrections du site, jusqu’à 12 articles par mois, profils sur les sites que l’IA cite, mesures aux jours 0, 45 et 90 et un rapport ; ${sprintHalf} au lancement et ${sprintHalf} au jour 45. Le suivi après le sprint, ${support} par mois, 3 mois minimum. Le rapport détaillé est inclus avec un compte.`,
       },
       {
         q: "À qui s’adresse ce service ?",
@@ -520,10 +514,9 @@ export default defineMessages(en, {
     serviceDescription:
       "Consigue que mencionen a una empresa cuando sus clientes preguntan a ChatGPT, Claude, Gemini y Perplexity: artículos de respuesta en el propio dominio de la empresa, correcciones del acceso de rastreadores y de la indexación, perfiles preparados en los sitios que citan los asistentes y las preguntas de los clientes planteadas de nuevo a los cuatro asistentes cada dos semanas.",
     offerReport: "Informe detallado de visibilidad en IA",
-    offerPlan: "Plan de visibilidad en IA, mensual",
-    offerSetup: "Plan de visibilidad en IA, configuración inicial (pago único, sin coste con 3 meses o un año)",
-    offerQuarter: "Plan de visibilidad en IA, 3 meses por adelantado, configuración inicial sin coste",
-    offerYear: (off) => `Plan de visibilidad en IA, anual (${off} de descuento), configuración inicial sin coste`,
+    offerAudit: "Auditoría de visibilidad en IA, pago único",
+    offerSprint: "Sprint de 90 días, dos pagos: al inicio y el día 45",
+    offerSupport: "Soporte después del sprint, mensual, mínimo 3 meses",
 
     navWhy: "Por qué ahora",
     navHow: "Cómo funciona",
@@ -565,10 +558,10 @@ export default defineMessages(en, {
     faqFastQ: "¿Cuándo veremos resultados?",
     faqFastA: "La configuración se hace en las dos primeras semanas: su web abierta a los rastreadores de IA y dada de alta en los índices que consultan los asistentes. Después salen artículos nuevos cada mes, y cada dos semanas ve el recuento frente al día 0.",
     faqCostQ: "¿Cuánto cuesta y cómo se paga?",
-    faqCostA: (month: string, setup: string, quarter: string) =>
-      `${month} al mes más ${setup} de configuración una sola vez, o ${quarter} por 3 meses con la configuración incluida. Pago con tarjeta en nuestra página de pago; su cuenta se abre con el correo con el que paga. Mes a mes, cancele cuando quiera.`,
+    faqCostA: (audit: string, sprint: string, support: string) =>
+      `La auditoría de visibilidad en IA cuesta ${audit}, pago único por adelantado, y se descuenta del sprint si lo empieza en 30 días. El Sprint de 90 días cuesta ${sprint}, en dos pagos: la mitad al inicio y la mitad el día 45. Después, el soporte cuesta ${support} al mes, mínimo 3 meses. Pago con tarjeta en nuestra página de pago.`,
     faqWorkQ: "¿Y si no funciona?",
-    faqWorkPre: "Entonces no paga el tiempo extra.",
+    faqWorkPre: "Entonces los siguientes 90 días de trabajo corren de nuestra cuenta.",
     faqWorkPost: "Contado sobre sus preguntas del día 0, frente al día 0.",
     faqClaimQ: "Ya reclamé mi negocio en ChatGPT. ¿No basta con eso?",
     faqClaimA: "Vale la pena hacerlo, pero OpenAI dice que un perfil reclamado no cambia su visibilidad en ChatGPT. A quién se recomienda depende de lo que los asistentes encuentran sobre usted en la web. En eso trabajamos.",
@@ -577,14 +570,14 @@ export default defineMessages(en, {
     applyOr: "O reserve 30 minutos con Kiryl →",
 
     faqTitle: "Preguntas",
-    faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
+    faq: ({ sample, audit, sprint, sprintHalf, support }) => [
       {
         q: "¿Qué es ItGrows?",
         a: "ItGrows consigue que mencionen a una empresa cuando sus clientes preguntan a un asistente de IA. Planteamos a ChatGPT, Claude, Gemini y Perplexity las preguntas que hacen esos clientes, 3 veces cada una, y vemos a quién mencionan en su lugar y qué sitios citan. Después hacemos el trabajo: abrimos el sitio a los rastreadores de IA y a los índices de búsqueda, publicamos en el propio dominio de la empresa páginas que responden a esas preguntas y preparamos sus perfiles en los sitios que citan los asistentes. Cada dos semanas volvemos a preguntar y empujamos allí donde la empresa aún no aparece.",
       },
       {
         q: "¿Nos mencionará ChatGPT?",
-        a: "Ese es nuestro trabajo, y lo respaldamos. En 90 días, los asistentes de IA le mencionarán más veces que el día del lanzamiento — o seguimos trabajando sin coste adicional.* Abrimos su sitio a los rastreadores de los asistentes, metemos sus páginas en el índice en el que busca cada uno, publicamos en su propio dominio las respuestas que citan y preparamos sus perfiles en los sitios en los que se basan. Cada dos semanas volvemos a plantear las preguntas de sus clientes a ChatGPT, Claude, Gemini y Perplexity, le mostramos el recuento frente al día 0 y empujamos allí donde aún no aparece. Condiciones de la garantía (en inglés): itgrows.ai/terms#growth-guarantee.",
+        a: "Ese es nuestro trabajo, y lo respaldamos. Si el día 90 del sprint los asistentes de IA no le nombran más veces que el día 0, los siguientes 90 días de trabajo corren de nuestra cuenta.* Abrimos su sitio a los rastreadores de los asistentes, metemos sus páginas en el índice en el que busca cada uno, publicamos en su propio dominio las respuestas que citan y preparamos sus perfiles en los sitios en los que se basan. Cada dos semanas volvemos a plantear las preguntas de sus clientes a ChatGPT, Claude, Gemini y Perplexity, le mostramos el recuento frente al día 0 y empujamos allí donde aún no aparece. Condiciones de la garantía (en inglés): itgrows.ai/terms#growth-guarantee.",
       },
       {
         q: "¿Qué perdemos si esperamos?",
@@ -619,8 +612,8 @@ export default defineMessages(en, {
         a: `El informe completo está incluido con una cuenta, para un sitio por cuenta. La comprobación rápida de esta página tarda unos 30 segundos: 5 preguntas a ChatGPT y Perplexity; una respuesta se ve al momento y las cinco, en cuanto cree una cuenta. Con esa cuenta elaboramos también el informe detallado de su sitio — 20 preguntas a ChatGPT, Claude, Gemini y Perplexity —, y todo queda a la vista: cada respuesta, todas las empresas mencionadas en su lugar, los sitios que citan los asistentes y nuestro plan de acción para que le mencionen. Un ejemplo real (en inglés): itgrows.ai${sample}.`,
       },
       {
-        q: "¿Cuánto cuesta el plan?",
-        a: `${month} al mes, mes a mes, más una configuración inicial de ${setup} (pago único): su sitio y sus índices listos, entregados como un informe de lanzamiento. La configuración inicial no se cobra si paga 3 meses por adelantado (${quarter}) o un año (${year}, ${yearPerMonth} al mes, un ${yearOff} de descuento). El informe detallado está incluido.`,
+        q: "¿Cuánto cuesta?",
+        a: `Tres pasos. La auditoría de visibilidad en IA, ${audit} una vez: 240 respuestas (20 preguntas × 4 asistentes × 3 repeticiones), a quién nombran en su lugar y por qué, un plan de 90 días y una revisión de 30 minutos; su precio se descuenta del sprint si lo empieza en 30 días. El Sprint de 90 días, ${sprint}: configuración y correcciones de la web, hasta 12 artículos al mes, perfiles en los sitios que cita la IA, mediciones los días 0, 45 y 90 y un informe; ${sprintHalf} al inicio y ${sprintHalf} el día 45. Soporte después del sprint, ${support} al mes, mínimo 3 meses. El informe detallado viene incluido con una cuenta.`,
       },
       {
         q: "¿Para quién es esto?",
@@ -675,10 +668,9 @@ export default defineMessages(en, {
     serviceDescription:
       "Добивается, чтобы компанию называли, когда её клиенты спрашивают ChatGPT, Claude, Gemini и Perplexity: статьи-ответы на собственном домене компании, исправление доступа краулеров и индексации, подготовленные профили на сайтах, которые цитируют ассистенты, и вопросы клиентов, заново заданные всем четырём ассистентам раз в две недели.",
     offerReport: "Подробный отчёт о видимости в ИИ",
-    offerPlan: "Подписка на видимость в ИИ, помесячно",
-    offerSetup: "Подписка на видимость в ИИ, разовая настройка (входит при оплате 3 месяцев или года)",
-    offerQuarter: "Подписка на видимость в ИИ, 3 месяца сразу, без платы за настройку",
-    offerYear: (off) => `Подписка на видимость в ИИ, на год (скидка ${off}), без платы за настройку`,
+    offerAudit: "Аудит видимости в ИИ, разовая оплата",
+    offerSprint: "Спринт на 90 дней, два платежа: на старте и на 45-й день",
+    offerSupport: "Поддержка после спринта, помесячно, минимум 3 месяца",
 
     navWhy: "Зачем",
     navHow: "Как работает",
@@ -720,10 +712,10 @@ export default defineMessages(en, {
     faqFastQ: "Как быстро мы увидим результат?",
     faqFastA: "Настройка занимает первые две недели: сайт открыт ИИ-роботам и заведён в индексы, где ищут ассистенты. Дальше каждый месяц выходят новые статьи, а каждые две недели вы видите счёт против дня 0.",
     faqCostQ: "Сколько стоит и как платить?",
-    faqCostA: (month: string, setup: string, quarter: string) =>
-      `${month} в месяц плюс разовая настройка ${setup}, или ${quarter} за 3 месяца с настройкой. Оплата картой на нашей странице оплаты; аккаунт открывается на почту, с которой вы платите. Помесячно, отменить можно в любой момент.`,
+    faqCostA: (audit: string, sprint: string, support: string) =>
+      `Аудит видимости в ИИ стоит ${audit}, оплата разом вперёд, и цена засчитывается в спринт, если начать его в течение 30 дней. Спринт на 90 дней стоит ${sprint}, двумя платежами: половина на старте, половина на 45-й день. После спринта поддержка стоит ${support} в месяц, минимум 3 месяца. Оплата картой на нашей странице оплаты.`,
     faqWorkQ: "А если не сработает?",
-    faqWorkPre: "Тогда за дополнительное время вы не платите.",
+    faqWorkPre: "Тогда следующие 90 дней работы за наш счёт.",
     faqWorkPost: "Считаем по вашим вопросам дня 0, против дня 0.",
     faqClaimQ: "Я заявил свой бизнес в ChatGPT. Разве этого мало?",
     faqClaimA: "Сделать это стоит, но OpenAI пишет, что заявленный профиль не меняет вашу заметность в ChatGPT. Кого советуют, зависит от того, что ассистенты находят о вас в интернете. Этим мы и занимаемся.",
@@ -732,14 +724,14 @@ export default defineMessages(en, {
     applyOr: "Или запишитесь на 30 минут с Кириллом →",
 
     faqTitle: "Вопросы",
-    faq: ({ sample, month, setup, quarter, year, yearPerMonth, yearOff }) => [
+    faq: ({ sample, audit, sprint, sprintHalf, support }) => [
       {
         q: "Что такое ItGrows?",
         a: "ItGrows добивается, чтобы компанию называли, когда её клиенты спрашивают ИИ-ассистента. Мы задаём ChatGPT, Claude, Gemini и Perplexity вопросы, которые задают эти клиенты, по нескольку раз каждый, и видим, кого называют вместо неё и какие сайты цитируют. Затем делаем работу: открываем сайт для ИИ-краулеров и поисковых индексов, публикуем на собственном домене компании страницы, отвечающие на эти вопросы, и готовим её профили на сайтах, которые цитируют ассистенты. Раз в две недели спрашиваем снова и дожимаем везде, где компании ещё нет.",
       },
       {
         q: "ChatGPT будет нас называть?",
-        a: "Это наша работа, и мы за неё отвечаем. Через 90 дней ИИ-ассистенты будут называть вас чаще, чем в день запуска, — или продолжаем работать без доплаты.* Мы открываем ваш сайт для краулеров ассистентов, заводим ваши страницы в индекс, по которому ищет каждый из них, публикуем на вашем собственном домене ответы, которые они цитируют, и готовим ваши профили на сайтах, на которые они ссылаются. Раз в две недели мы заново задаём вопросы ваших клиентов ChatGPT, Claude, Gemini и Perplexity, показываем подсчёт в сравнении с днём 0 и дожимаем везде, где вас ещё нет. Условия гарантии (на английском): itgrows.ai/terms#growth-guarantee.",
+        a: "Это наша работа, и мы за неё отвечаем. Если на 90-й день спринта ИИ-ассистенты называют вас не чаще, чем в день 0, следующие 90 дней работы за наш счёт.* Мы открываем ваш сайт для краулеров ассистентов, заводим ваши страницы в индекс, по которому ищет каждый из них, публикуем на вашем собственном домене ответы, которые они цитируют, и готовим ваши профили на сайтах, на которые они ссылаются. Раз в две недели мы заново задаём вопросы ваших клиентов ChatGPT, Claude, Gemini и Perplexity, показываем подсчёт в сравнении с днём 0 и дожимаем везде, где вас ещё нет. Условия гарантии (на английском): itgrows.ai/terms#growth-guarantee.",
       },
       {
         q: "Что мы теряем, если подождём?",
@@ -774,8 +766,8 @@ export default defineMessages(en, {
         a: `Полный отчёт входит в аккаунт, один сайт на аккаунт. Быстрая проверка на этой странице занимает около 30 секунд: 5 вопросов к ChatGPT и Perplexity; один ответ вы видите сразу, все пять — когда создадите аккаунт. С аккаунтом мы также составим подробный отчёт по вашему сайту — 20 вопросов к ChatGPT, Claude, Gemini и Perplexity — и в нём открыто всё: каждый ответ, все, кого называют вместо вас, сайты, которые цитируют ассистенты, и наш план действий, чтобы называли вас. Настоящий отчёт (на английском): itgrows.ai${sample}.`,
       },
       {
-        q: "Сколько стоит подписка?",
-        a: `${month} в месяц с помесячной оплатой, плюс разовая настройка за ${setup}: ваш сайт и его индексы готовятся к работе, результат — отчёт о запуске. Плата за настройку не взимается, если вы платите ${quarter} за 3 месяца вперёд или ${year} за год (${yearPerMonth} в месяц, скидка ${yearOff}). Подробный отчёт входит в стоимость.`,
+        q: "Сколько это стоит?",
+        a: `Три ступени. Аудит видимости в ИИ, ${audit} разово: 240 ответов (20 вопросов × 4 ассистента × 3 захода), кого называют вместо вас и почему, план на 90 дней и разбор на 30 минут; цена засчитывается в спринт, если начать его в течение 30 дней. Спринт на 90 дней, ${sprint}: настройка и правки сайта, до 12 статей в месяц, профили на сайтах, которые цитирует ИИ, замеры на 0-й, 45-й и 90-й день и отчёт; ${sprintHalf} на старте и ${sprintHalf} на 45-й день. Поддержка после спринта, ${support} в месяц, минимум 3 месяца. Подробный отчёт входит в аккаунт.`,
       },
       {
         q: "Для кого это?",

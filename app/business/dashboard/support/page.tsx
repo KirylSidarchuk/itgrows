@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
 import { card } from "../visibility/parts"
-import { GEO_PRICES } from "@/lib/geo-pricing"
+import { LADDER_USD } from "@/lib/geo-pricing"
 
 // "Write to us": one message box, the account email shown (replies go there), and optionally the
 // site the message is about. Posts to /api/business/contact, which emails and pings us; the page
@@ -39,7 +39,6 @@ export default function SupportPage() {
     const report = (params.get("report") ?? "").trim().slice(0, 200)
     const walkthrough = params.has("walkthrough")
     const invoice = params.has("invoice")
-    const P = GEO_PRICES
     // Said once the sites are in, so the box is filled in the same render as the list.
     const prefill = () => {
       setTopic(invoice ? "invoice" : walkthrough ? "walkthrough" : "")
@@ -48,8 +47,8 @@ export default function SupportPage() {
         setMessage(
           (m) =>
             m ||
-            `Please send me an invoice for the AI visibility plan${wanted ? ` for ${wanted}` : ""}.\n` +
-              `Billing (keep one): monthly, ${P.month.label} a month + ${P.setup.label} one-time setup / 3 months upfront, ${P.quarter.label}, no setup / a year upfront, ${P.year.label}, no setup.\n` +
+            `Please send me an invoice${wanted ? ` for ${wanted}` : ""}.\n` +
+              `Step (keep one): AI Visibility Audit, ${LADDER_USD.audit} / 90-Day Sprint, ${LADDER_USD.sprint} (${LADDER_USD.sprintHalf} now, ${LADDER_USD.sprintHalf} on day 45) / support, ${LADDER_USD.support} a month, 3 months minimum.\n` +
               `Company name:\nBilling address:\nVAT ID (if any):\n`
         )
       else if (walkthrough) setMessage((m) => m || "I'd like a 15-minute walkthrough of my report. Times that suit me: ")

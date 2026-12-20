@@ -18,8 +18,8 @@ const en = {
 
   // Heading, by variant
   planTitle: "Start the AI visibility plan",
-  planLead: (month: string, setup: string, quarter: string, year: string) =>
-    `First your account, then your site: the plan is built from its report. Then you choose how to pay: ${month} a month plus a one-time ${setup} setup, or ${quarter} for 3 months upfront or ${year} for a year with the setup included.`,
+  planLead: (audit: string, sprint: string) =>
+    `First your account, then your site: the audit and the sprint are built from its report. The AI Visibility Audit is ${audit}; the 90-Day Sprint is ${sprint}.`,
   // From the quick check with its site: the account opens the check's other answers
   answersTitle: (site: string) => `Open all 5 answers for ${site}`,
   answersLead: "No card needed. Right after sign-up: the other 4 answers and everyone named instead of you. In a few minutes: 20 questions across ChatGPT, Claude, Gemini and Perplexity. The full report is included with an account.",
@@ -89,8 +89,8 @@ export default defineMessages(en, {
     metaDescription: "KI-Sichtbarkeit für Unternehmen sowie LinkedIn- und X-Posts für Gründer.",
 
     planTitle: "Den KI-Sichtbarkeitsplan starten",
-    planLead: (month, setup, quarter, year) =>
-      `Zuerst Ihr Konto, dann Ihre Website: Der Plan baut auf dem Bericht zu Ihrer Website auf. Danach wählen Sie, wie Sie zahlen: ${month} pro Monat plus einmalig ${setup} für die Einrichtung, oder ${quarter} für 3 Monate im Voraus bzw. ${year} für ein Jahr, jeweils ohne Einrichtungsgebühr.`,
+    planLead: (audit, sprint) =>
+      `Zuerst Ihr Konto, dann Ihre Website: Audit und Sprint bauen auf dem Bericht zu Ihrer Website auf. Das Audit der KI-Sichtbarkeit kostet ${audit}, der 90-Tage-Sprint ${sprint}.`,
     answersTitle: (site) => `Alle 5 Antworten für ${site} öffnen`,
     answersLead: "Keine Kreditkarte nötig. Direkt nach der Registrierung: die übrigen 4 Antworten und alle, die statt Ihnen genannt werden. Nach wenigen Minuten: 20 Fragen an ChatGPT, Claude, Gemini und Perplexity. Der vollständige Bericht ist mit einem Konto inklusive.",
     reportTitle: (site) => (site ? `Ihr ausführlicher KI-Bericht für ${site}` : "Ihr ausführlicher KI-Bericht"),
@@ -147,8 +147,8 @@ export default defineMessages(en, {
     metaDescription: "La visibilité dans l’IA pour les entreprises, et des posts LinkedIn et X pour les fondateurs.",
 
     planTitle: "Démarrer l’abonnement visibilité IA",
-    planLead: (month, setup, quarter, year) =>
-      `D’abord votre compte, puis votre site : l’abonnement est établi à partir de son rapport. Vous choisissez ensuite comment payer : ${month} par mois plus une mise en place de ${setup} facturée une seule fois, ou bien ${quarter} pour 3 mois d’avance ou ${year} pour un an, sans frais de mise en place.`,
+    planLead: (audit, sprint) =>
+      `D’abord votre compte, puis votre site : l’audit et le sprint partent de son rapport. L’audit de visibilité IA coûte ${audit} ; le Sprint de 90 jours ${sprint}.`,
     answersTitle: (site) => `Ouvrir les 5 réponses pour ${site}`,
     answersLead: "Aucune carte bancaire requise. Dès l’inscription : les 4 autres réponses et toutes les entreprises mentionnées à votre place. Quelques minutes plus tard : 20 questions posées à ChatGPT, Claude, Gemini et Perplexity. Le rapport complet est inclus avec un compte.",
     reportTitle: (site) => (site ? `Votre rapport IA détaillé pour ${site}` : "Votre rapport IA détaillé"),
@@ -205,8 +205,8 @@ export default defineMessages(en, {
     metaDescription: "Visibilidad en IA para empresas y publicaciones de LinkedIn y X para fundadores.",
 
     planTitle: "Empezar el plan de visibilidad en IA",
-    planLead: (month, setup, quarter, year) =>
-      `Primero su cuenta, después su sitio: el plan se elabora a partir de su informe. Luego elige cómo pagar: ${month} al mes más una configuración inicial de ${setup} (pago único), o bien ${quarter} por 3 meses por adelantado o ${year} por un año, sin cargo por la configuración inicial.`,
+    planLead: (audit, sprint) =>
+      `Primero su cuenta, después su sitio: la auditoría y el sprint parten de su informe. La auditoría de visibilidad en IA cuesta ${audit}; el Sprint de 90 días, ${sprint}.`,
     answersTitle: (site) => `Abrir las 5 respuestas de ${site}`,
     answersLead: "No necesita tarjeta. Justo después de registrarse: las otras 4 respuestas y todos los mencionados en su lugar. En unos minutos: 20 preguntas a ChatGPT, Claude, Gemini y Perplexity. El informe completo está incluido con una cuenta.",
     reportTitle: (site) => (site ? `Su informe detallado de IA para ${site}` : "Su informe detallado de IA"),
@@ -263,8 +263,8 @@ export default defineMessages(en, {
     metaDescription: "Видимость в ИИ для компаний, а также посты в LinkedIn и X для основателей.",
 
     planTitle: "Оформить подписку на видимость в ИИ",
-    planLead: (month, setup, quarter, year) =>
-      `Сначала аккаунт, затем ваш сайт: подписка строится на основе его отчёта. Потом вы выбираете, как платить: ${month} в месяц плюс разовая настройка за ${setup}, или ${quarter} за 3 месяца вперёд, или ${year} за год — в последних двух случаях без платы за настройку.`,
+    planLead: (audit, sprint) =>
+      `Сначала аккаунт, затем ваш сайт: аудит и спринт строятся на его отчёте. Аудит видимости в ИИ стоит ${audit}, спринт на 90 дней ${sprint}.`,
     answersTitle: (site) => `Открыть все 5 ответов по ${site}`,
     answersLead: "Карта не нужна. Сразу после регистрации — остальные 4 ответа и все, кого называют вместо вас. Через несколько минут — 20 вопросов к ChatGPT, Claude, Gemini и Perplexity. Полный отчёт входит в аккаунт.",
     reportTitle: (site) => (site ? `Ваш подробный отчёт о видимости в ИИ для ${site}` : "Ваш подробный отчёт о видимости в ИИ"),

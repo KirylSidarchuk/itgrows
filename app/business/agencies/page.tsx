@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import ToolShell from "../_tools/ToolShell"
 import { CALL_MINUTES, callUrl } from "@/lib/booking"
 import { noteCrawler } from "@/lib/crawler-log"
-import { geoPriceLabels } from "@/lib/geo-pricing"
+import { ladderLabels } from "@/lib/geo-pricing"
+import ladderMessages from "@/lib/i18n/messages/ladder"
 import { t } from "@/lib/i18n/messages"
 import pricingPlans from "@/lib/i18n/messages/pricingPlans"
 
@@ -49,7 +50,9 @@ const ONE = mailto(
 export default async function AgenciesPage() {
   void noteCrawler(PATH)
   const plan = t("en", pricingPlans)
-  const p = geoPriceLabels("en")
+  // The ladder since 21 Dec 2026 (VOS 204/205, lib/geo-pricing.ts LADDER).
+  const p = ladderLabels("en")
+  const lad = t("en", ladderMessages)
   const report = "/business/ai-visibility-checker?utm_source=agencies-page&utm_medium=site&utm_campaign=m52-agencies"
 
   return (
@@ -103,10 +106,14 @@ export default async function AgenciesPage() {
         <section className={card}>
           <h2 className="text-lg font-extrabold">What your client gets</h2>
           <p className="mt-2 text-2xl font-extrabold">
-            {p.month}
-            <span className="text-base font-semibold text-slate-500">{plan.perMonth}</span>
+            {p.audit}
+            <span className="text-base font-semibold text-slate-500"> · {lad.auditTitle}</span>
           </p>
-          <p className="mt-1 text-sm text-slate-600">{plan.monthNote(p.setup)}</p>
+          <p className="mt-1 text-sm text-slate-600">{lad.oneTime}. {lad.auditCredit}</p>
+          <p className="mt-1 text-sm text-slate-600">
+            {lad.sprintTitle}: {p.sprint} ({lad.sprintPay(p.sprintHalf)}) · {lad.supportTitle}: {p.support}
+            {lad.perMonth}
+          </p>
           <ul className="mt-4 text-sm space-y-2 list-disc pl-5">
             {plan.planPoints.map((x) => (
               <li key={x}>{x}</li>

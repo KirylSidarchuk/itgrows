@@ -2,6 +2,7 @@ import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
 import { and, eq } from "drizzle-orm"
 import { noteCrawler } from "@/lib/crawler-log"
+import { priceArticleText } from "@/lib/geo-price-article"
 import { htmlToMarkdown } from "@/lib/html-to-markdown"
 import { MD_NEGOTIATED_HEADER } from "@/lib/md-negotiation"
 
@@ -53,7 +54,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     `Source: ${BASE}/business/blog/${slug}`,
     "Publisher: ItGrows (https://www.itgrows.ai/business) — AI visibility for businesses",
     "\n---\n",
-    htmlToMarkdown(post.content.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, "")),
+    htmlToMarkdown(priceArticleText(post.content).replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, "")),
   ]
     .filter(Boolean)
     .join("\n")

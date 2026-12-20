@@ -4,10 +4,10 @@ import ToolShell from "../business/_tools/ToolShell"
 import Faq, { faqSchema, type QA } from "../business/_tools/Faq"
 import { ORGANIZATION, OG_GEO } from "@/lib/entity"
 import { noteCrawler } from "@/lib/crawler-log"
-import { PRO_PRICES } from "@/lib/geo-pricing"
+import { LADDER, LADDER_USD } from "@/lib/geo-pricing"
 
 // Agentic-Led Growth, the offer (Kiryl 27 Nov 2026: itgrows sells ALG, not only GEO; canon /opt/venture_os/playbooks/alg.md).
-// Pro covers steps 01–03, 05 and 07 today. Steps 04 (gateway: MCP, API) and 06 (agentic commerce) are sold to outside
+// The sprint (Pro before 21 Dec 2026) covers steps 01–03, 05 and 07 today. Steps 04 (gateway: MCP, API) and 06 (agentic commerce) are sold to outside
 // clients only after a 30-day paid pilot, 3 outside prepayments and a repeatable improvement, so the page offers them
 // as a pilot, not a product. Prices: only the ones approved on 26 Nov 2026 (lib/geo-pricing.ts). Proof: only our own
 // numbers (the cases on "/", #geo-results) and what itgrows.ai itself runs (/mcp, /openapi.json, /feeds/services.json).
@@ -111,7 +111,7 @@ const FAQ: QA[] = [
   },
   {
     q: "What does it cost?",
-    a: `Pro: ${PRO_PRICES.month.label} a month plus a one-time ${PRO_PRICES.setup.label} setup, or ${PRO_PRICES.quarter.label} for 3 months with the setup free. It starts after a 15-minute call. The detailed report is free.`,
+    a: `It starts with an AI Visibility Audit for ${LADDER_USD.audit}. The work is done in a 90-Day Sprint for ${LADDER_USD.sprint} (two payments), with support after it for ${LADDER_USD.support} a month. The steps for agents are agreed on a call as part of the sprint. The detailed report is included with an account.`,
   },
 ]
 
@@ -128,14 +128,10 @@ export default async function AgenticGrowthPage() {
         description: DESCRIPTION,
         provider: { "@id": ORGANIZATION["@id"] },
         url: URL,
-        offers: {
-          "@type": "Offer",
-          name: "Pro",
-          price: PRO_PRICES.month.cents / 100,
-          priceCurrency: "USD",
-          url: `${BASE}/pricing`,
-          priceSpecification: { "@type": "UnitPriceSpecification", price: PRO_PRICES.month.cents / 100, priceCurrency: "USD", unitCode: "MON" },
-        },
+        offers: [
+          { "@type": "Offer", name: "AI Visibility Audit", price: LADDER.audit.cents / 100, priceCurrency: "USD", url: `${BASE}/pricing` },
+          { "@type": "Offer", name: "90-Day Sprint", price: LADDER.sprint.cents / 100, priceCurrency: "USD", url: `${BASE}/pricing` },
+        ],
       },
       {
         "@type": "BreadcrumbList",
@@ -176,12 +172,12 @@ export default async function AgenticGrowthPage() {
 
         <section className={card}>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">Seven steps from &ldquo;found&rdquo; to &ldquo;bought&rdquo;</h2>
-          <p className="mt-2 text-sm text-slate-600">Each step has one question and one number we measure. Pro covers the five marked steps today.</p>
+          <p className="mt-2 text-sm text-slate-600">Each step has one question and one number we measure. The 90-Day Sprint covers the five marked steps today.</p>
           <div className="mt-5 grid sm:grid-cols-2 gap-3">
             {STEPS.map((s) => (
               <article key={s.n} className={`rounded-xl border p-4 ${s.inPro ? "border-violet-200 bg-violet-50/40" : "border-black/10 bg-[#f7f6f4]"}`}>
                 <p className="text-[11px] font-bold uppercase tracking-wide text-violet-700">
-                  {s.n} · {s.name} <span className={s.inPro ? "text-violet-700" : "text-slate-500"}>· {s.inPro ? "in Pro" : "pilot"}</span>
+                  {s.n} · {s.name} <span className={s.inPro ? "text-violet-700" : "text-slate-500"}>· {s.inPro ? "in the sprint" : "pilot"}</span>
                 </p>
                 <h3 className="mt-1 font-bold">{s.q}</h3>
                 <p className="mt-1 text-sm text-slate-700 leading-relaxed">{s.what}</p>
@@ -231,15 +227,16 @@ export default async function AgenticGrowthPage() {
         <section className={card}>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">Price</h2>
           <p className="mt-2 text-slate-700">
-            <span className="text-2xl font-extrabold tabular-nums">{PRO_PRICES.month.label}</span> a month plus a one-time {PRO_PRICES.setup.label} setup,
-            or {PRO_PRICES.quarter.label} for 3 months with the setup free. Starts after a 15-minute call. Steps 04 and 06 are a pilot, agreed separately.
+            Start with an AI Visibility Audit for <span className="text-2xl font-extrabold tabular-nums">{LADDER_USD.audit}</span>. The work is a 90-Day Sprint
+            for {LADDER_USD.sprint} in two payments, then support for {LADDER_USD.support} a month. The steps for agents are agreed on a call. Steps 04 and 06
+            are a pilot, agreed separately.
           </p>
           <div className="mt-4 flex flex-col sm:flex-row gap-3">
             <Link href="/#apply" className="inline-block text-center rounded-xl bg-violet-600 text-white hover:bg-violet-700 px-5 py-3 text-sm font-bold">
               Book a 15-minute call
             </Link>
             <Link href="/pricing" className="inline-block text-center rounded-xl border border-black/15 hover:bg-black/5 px-5 py-3 text-sm font-bold">
-              Compare Business and Pro
+              See pricing
             </Link>
           </div>
         </section>

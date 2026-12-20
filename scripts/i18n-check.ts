@@ -876,44 +876,42 @@ async function main() {
     assert.equal(olderAgents(webview).length, 7)
   })
 
-  console.log("the price sentences in the articles (lib/geo-price-article.ts)")
+  console.log("the price sentences in the articles (lib/geo-price-article.ts, the ladder since 21 Dec 2026)")
   const { priceArticleText } = await import("@/lib/geo-price-article")
-  const { GEO_PRICES, geoPrices, geoPriceLabels } = await import("@/lib/geo-pricing")
-  const P199 = geoPrices(19900)
-  await check("English sentences follow the arm", () => {
+  const { ladderLabels } = await import("@/lib/geo-pricing")
+  const LE = ladderLabels("en")
+  const LD = ladderLabels("de")
+  const EN_LADDER = `${LE.audit} for the AI Visibility Audit, then ${LE.sprint} for the 90-Day Sprint (two payments) and ${LE.support} a month for support after it`
+  await check("English: our old plan price becomes the ladder", () => {
     assert.equal(
-      priceArticleText("It costs $499 a month plus a one-time $499 setup; the setup is free with $1,497 for 3 months paid upfront or $4,788 for a year ($399 a month, 20% off).", P199),
-      "It costs $199 a month plus a one-time $199 setup; the setup is free with $597 for 3 months paid upfront or $1,908 for a year ($159 a month, 20% off).",
+      priceArticleText("It costs $499 a month plus a one-time $499 setup; the setup is free with $1,497 for 3 months paid upfront or $4,788 for a year ($399 a month, 20% off)."),
+      `It costs ${EN_LADDER}.`,
     )
-    assert.equal(priceArticleText("The plan costs $499 a month, month to month, plus a one-time $499 setup.", P199), "The plan costs $199 a month, month to month, plus a one-time $199 setup.")
-    assert.equal(priceArticleText("$499 a month + $499 setup; $1,497 for 3 months or $4,788 a year, setup free", P199), "$199 a month + $199 setup; $597 for 3 months or $1,908 a year, setup free")
+    assert.equal(priceArticleText("The plan costs $499 a month, month to month, plus a one-time $499 setup."), `The plan costs ${EN_LADDER}.`)
+    assert.equal(priceArticleText("$499 a month + $499 setup, setup free with $1,497 for 3 months or $4,788 a year"), EN_LADDER)
   })
-  await check("German sentences follow the arm, in the German way", () => {
-    const l = geoPriceLabels("de", P199)
+  await check("German: our old plan price becomes the ladder, in the German way", () => {
     assert.equal(
-      priceArticleText("Der Plan kostet 499 $ pro Monat plus einmalig 499 $ für die Einrichtung; sie entfällt bei 1.497 $ für 3 Monate im Voraus oder 4.788 $ für ein Jahr (399 $ pro Monat, 20 % Rabatt).", P199),
-      `Der Plan kostet ${l.month} pro Monat plus einmalig ${l.setup} für die Einrichtung; sie entfällt bei ${l.quarter} für 3 Monate im Voraus oder ${l.year} für ein Jahr (${l.yearPerMonth} pro Monat, 20 % Rabatt).`,
+      priceArticleText("Der Plan ist monatlich kündbar und kostet 499 $ pro Monat plus einmalig 499 $ für die Einrichtung; sie entfällt bei 1.497 $ für 3 Monate im Voraus oder 4.788 $ für ein Jahr (399 $ pro Monat, 20 % Rabatt)."),
+      `ItGrows kostet ${LD.audit} für das Audit der KI-Sichtbarkeit, danach ${LD.sprint} für den 90-Tage-Sprint (zwei Zahlungen) und ${LD.support} pro Monat für die Betreuung danach.`,
     )
   })
-  await check("other companies' prices and other words stay; the one price changes nothing", () => {
+  await check("other companies' prices and other words stay", () => {
     for (const s of [
       "Agency Growth $99, plus $399 per client workspace",
       "It charges $499 a month and that is all.",
       "typically range from $99 to $499 per month",
+      "$249 a month plus a 5% restaurant fee per order, or $499 a month with no restaurant fee",
       "$199 a month for GEO Essentials, then $299 for Standard, $399 for Premium",
     ]) {
-      assert.equal(priceArticleText(s, P199), s)
+      assert.equal(priceArticleText(s), s)
     }
-    const ours = "It costs $499 a month plus a one-time $499 setup."
-    assert.equal(priceArticleText(ours, GEO_PRICES), ours)
   })
-  await check("llms.txt and the home page in markdown name the plan's price only in these sentences", async () => {
+  await check("llms.txt names the ladder, not the old plan or the call-only price", async () => {
     const { llmsText } = await import("@/lib/llms-text")
     const text = llmsText({ guides: "", posts: "" })
-    const moved = priceArticleText(text, P199)
-    const l = geoPriceLabels("en", GEO_PRICES)
-    assert.notEqual(moved, text)
-    for (const label of [l.month, l.setup, l.quarter, l.year, l.yearPerMonth]) assert.ok(!moved.includes(label), `${label} outside a price sentence`)
+    for (const label of [LE.audit, LE.sprint, LE.support]) assert.ok(text.includes(label), `${label} missing`)
+    for (const old of ["$499", "$1,497", "$4,788", "$3,900", "$1,950"]) assert.ok(!text.includes(old), `${old} in llms.txt`)
   })
 
   console.log("links, metadata, sitemap")

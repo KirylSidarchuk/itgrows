@@ -2,6 +2,7 @@ import { db } from "@/lib/db"
 import { blogPosts } from "@/lib/db/schema"
 import { and, eq } from "drizzle-orm"
 import { noteCrawler } from "@/lib/crawler-log"
+import { priceArticleText } from "@/lib/geo-price-article"
 import { MD_NEGOTIATED_HEADER } from "@/lib/md-negotiation"
 
 // Clean markdown alternates for every article, at /blog/{slug}.md
@@ -60,7 +61,7 @@ export async function GET(
     published ? `\nPublished: ${published}` : "",
     `Source: https://www.itgrows.ai/blog/${slug}`,
     "\n---\n",
-    post.content,
+    priceArticleText(post.content),
   ]
     .filter(Boolean)
     .join("\n")

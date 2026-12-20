@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { noteCrawler } from "@/lib/crawler-log"
 import { ORGANIZATION } from "@/lib/entity"
-import { SAMPLE_PATH, YEAR_DISCOUNT, geoPriceLabels } from "@/lib/geo-pricing"
+import { SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
 import { visitorPrice } from "@/lib/geo-price-server"
 import PriceScope from "@/components/geo/PriceScope"
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher"
@@ -42,8 +42,7 @@ export default async function AboutPage() {
   void noteCrawler(localePath(locale, "/about"))
   // This visitor's prices (the price test, lib/geo-price-server.ts), written the language's way
   // (lib/geo-pricing.ts geoPriceLabels), and the yearly discount: "20%" in English, "20 %" in German and French.
-  const prices = geoPriceLabels(locale, (await visitorPrice()).prices)
-  const yearOff = formatNumber(locale, YEAR_DISCOUNT, { style: "percent", maximumFractionDigits: 0 })
+  const prices = ladderLabels(locale) // the ladder since 21 Dec 2026 (VOS 204/205)
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -70,7 +69,7 @@ export default async function AboutPage() {
           <ul className="mt-3 space-y-3 text-slate-700 leading-relaxed list-disc pl-5">
             <li>
               {rich(
-                m.plan({ ...prices, yearOff }),
+                m.plan(prices),
                 { link: (c) => <Link href={localePath(locale, "/#geo-pricing")} className={link}>{c}</Link> },
               )}
             </li>

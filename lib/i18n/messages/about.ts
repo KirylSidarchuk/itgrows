@@ -15,14 +15,11 @@ import { ENTITY_ABOUT, ENTITY_ONE_LINER } from "@/lib/entity"
 // quick check, <crawler> the crawler check, <guides> the guides.
 
 type PlanVars = {
-  /** The plan's prices, already formatted (lib/geo-pricing.ts geoPriceLabels). */
-  month: string
-  setup: string
-  quarter: string
-  year: string
-  yearPerMonth: string
-  /** The yearly discount, already formatted ("20%"). */
-  yearOff: string
+  /** The ladder's prices (lib/geo-pricing.ts ladderLabels), since 21 Dec 2026. */
+  audit: string
+  sprint: string
+  sprintHalf: string
+  support: string
 }
 
 const en = {
@@ -37,8 +34,8 @@ const en = {
   paragraphs: ENTITY_ABOUT,
 
   offerTitle: "What we offer",
-  plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }: PlanVars) =>
-    `<link>The plan</link>: we do the work that gets you named, on your own website and on the sites the assistants quote, and re-ask all four assistants every two weeks. ${month} a month plus a one-time ${setup} setup; the setup is included when you pay ${quarter} for 3 months or ${year} for a year (${yearPerMonth} a month, ${yearOff} off).`,
+  plan: ({ audit, sprint, support }: PlanVars) =>
+    `<link>The work</link>: we get you named, on your own website and on the sites the assistants quote, and re-ask all four assistants as we go. It starts with an AI Visibility Audit for ${audit}; the 90-Day Sprint is ${sprint}, and support after it ${support} a month.`,
   report: "The detailed report for your site, included with an account: 20 buyer questions put to ChatGPT, Claude, Gemini and Perplexity, who is named instead of you, which sites they cite, and our plan to get you in. <sample>See a real report</sample>.",
   checks:
     "<check>The quick check</check>: about 30 seconds; one answer right away, all five once you create an account. The <crawler>AI crawler check</crawler> shows which AI crawlers can read your site.",
@@ -66,8 +63,8 @@ export default defineMessages(en, {
     ],
 
     offerTitle: "Was wir anbieten",
-    plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
-      `<link>Der Plan</link>: Wir erledigen die Arbeit, die Sie in die Antworten bringt, auf Ihrer eigenen Website und auf den Websites, die die Assistenten zitieren, und fragen alle zwei Wochen alle vier Assistenten erneut. ${month} pro Monat plus einmalig ${setup} für die Einrichtung; die Einrichtung entfällt, wenn Sie ${quarter} für 3 Monate oder ${year} für ein Jahr zahlen (${yearPerMonth} pro Monat, ${yearOff} Rabatt).`,
+    plan: ({ audit, sprint, support }) =>
+      `<link>Die Arbeit</link>: Wir bringen Sie in die Antworten, auf Ihrer eigenen Website und auf den Websites, die die Assistenten zitieren, und fragen dabei alle vier Assistenten immer wieder neu. Sie beginnt mit einem Audit der KI-Sichtbarkeit für ${audit}; der 90-Tage-Sprint kostet ${sprint}, die Betreuung danach ${support} pro Monat.`,
     report: "Der ausführliche Bericht für Ihre Website, mit einem Konto inklusive: 20 Kundenfragen an ChatGPT, Claude, Gemini und Perplexity, wer statt Ihnen genannt wird, welche Websites zitiert werden, und unser Maßnahmenplan, mit dem wir Sie in die Antworten bringen. <sample>Einen echten Bericht ansehen</sample>.",
     checks:
       "<check>Der Schnellcheck</check>: etwa 30 Sekunden; eine Antwort sofort, alle fünf, sobald Sie ein Konto anlegen. Der <crawler>KI-Crawler-Check</crawler> zeigt, welche KI-Crawler Ihre Website lesen können.",
@@ -94,8 +91,8 @@ export default defineMessages(en, {
     ],
 
     offerTitle: "Ce que nous proposons",
-    plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
-      `<link>L’abonnement</link> : nous faisons le travail qui vous fait mentionner, sur votre propre site et sur les sites que citent les assistants, et réinterrogeons les quatre assistants toutes les deux semaines. ${month} par mois plus une mise en place de ${setup}, une seule fois ; la mise en place n’est pas facturée si vous payez ${quarter} pour 3 mois ou ${year} pour un an (${yearPerMonth} par mois, ${yearOff} de remise).`,
+    plan: ({ audit, sprint, support }) =>
+      `<link>Le travail</link> : nous vous faisons citer, sur votre propre site et sur les sites que citent les assistants, et réinterrogeons les quatre assistants au fil du travail. Il commence par un audit de visibilité IA à ${audit} ; le Sprint de 90 jours coûte ${sprint}, et le suivi ensuite ${support} par mois.`,
     report: "Le rapport détaillé pour votre site, inclus avec un compte : 20 questions de clients posées à ChatGPT, Claude, Gemini et Perplexity, qui est mentionné à votre place, quels sites sont cités, et notre plan d’action pour vous faire entrer dans les réponses. <sample>Voir un vrai rapport</sample>.",
     checks:
       "<check>La vérification rapide</check> : environ 30 secondes ; une réponse tout de suite, les cinq dès que vous créez un compte. Le <crawler>test des robots d’IA</crawler> montre quels robots d’IA peuvent lire votre site.",
@@ -122,8 +119,8 @@ export default defineMessages(en, {
     ],
 
     offerTitle: "Qué ofrecemos",
-    plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
-      `<link>El plan</link>: hacemos el trabajo que consigue que le mencionen, en su propio sitio web y en los sitios que citan los asistentes, y volvemos a preguntar a los cuatro asistentes cada dos semanas. ${month} al mes más una configuración inicial de ${setup}, pago único; la configuración no se cobra si paga ${quarter} por 3 meses o ${year} por un año (${yearPerMonth} al mes, ${yearOff} de descuento).`,
+    plan: ({ audit, sprint, support }) =>
+      `<link>El trabajo</link>: conseguimos que le mencionen, en su propio sitio web y en los sitios que citan los asistentes, y volvemos a preguntar a los cuatro asistentes sobre la marcha. Empieza con una auditoría de visibilidad en IA de ${audit}; el Sprint de 90 días cuesta ${sprint}, y el soporte después ${support} al mes.`,
     report: "El informe detallado de su sitio, incluido con una cuenta: 20 preguntas de clientes planteadas a ChatGPT, Claude, Gemini y Perplexity, a quién mencionan en su lugar, qué sitios citan y nuestro plan de acción para que le mencionen. <sample>Ver un informe real</sample>.",
     checks:
       "<check>La comprobación rápida</check>: unos 30 segundos; una respuesta al momento y las cinco en cuanto cree una cuenta. El <crawler>comprobador de rastreadores de IA</crawler> muestra qué rastreadores de IA pueden leer su sitio.",
@@ -150,8 +147,8 @@ export default defineMessages(en, {
     ],
 
     offerTitle: "Что мы предлагаем",
-    plan: ({ month, setup, quarter, year, yearPerMonth, yearOff }) =>
-      `<link>Подписка</link>: мы делаем работу, благодаря которой вас называют, — на вашем собственном сайте и на сайтах, которые цитируют ассистенты, — и раз в две недели заново опрашиваем все четыре ассистента. ${month} в месяц плюс разовая настройка за ${setup}; настройка не взимается, если вы платите ${quarter} за 3 месяца или ${year} за год (${yearPerMonth} в месяц, скидка ${yearOff}).`,
+    plan: ({ audit, sprint, support }) =>
+      `<link>Работа</link>: мы добиваемся, чтобы вас называли, на вашем собственном сайте и на сайтах, которые цитируют ассистенты, и по ходу заново опрашиваем все четыре ассистента. Начинается с аудита видимости в ИИ за ${audit}; спринт на 90 дней стоит ${sprint}, поддержка после него ${support} в месяц.`,
     report: "Подробный отчёт по вашему сайту входит в аккаунт: 20 вопросов клиентов к ChatGPT, Claude, Gemini и Perplexity, кого называют вместо вас, какие сайты цитируют, и наш план действий, чтобы называли вас. <sample>Посмотреть настоящий отчёт</sample>.",
     checks:
       "<check>Быстрая проверка</check>: около 30 секунд; один ответ сразу, все пять — после создания аккаунта. <crawler>Проверка ИИ-краулеров</crawler> показывает, какие ИИ-краулеры могут читать ваш сайт.",

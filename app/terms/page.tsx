@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { GEO_PRICES, YEAR_DISCOUNT } from "@/lib/geo-pricing"
+import { GEO_PRICES, LADDER, LADDER_USD, YEAR_DISCOUNT } from "@/lib/geo-pricing"
 import CompanyLine from "@/components/CompanyLine"
 
 export const dynamic = "force-static"
@@ -23,10 +23,13 @@ export const dynamic = "force-static"
 // marketing pages make. Its conditions are the owner's text, addressed to "you"; the home page, the
 // pricing card, the footer, llms.txt and the cabinet's plan page link here. The same day the "In short"
 // line, #no-guarantee and #liability were reworded so that the growth guarantee is their one exception.
+// 21 Dec 2026 (VOS 204/205, the effective date): the ladder (audit, 90-day sprint, support; lib/geo-pricing.ts LADDER),
+// the work-and-deadlines guarantee, and the growth guarantee moved onto the sprint (the next 90 days of work at no charge).
+// Plans bought before that keep their prices and the terms of #plan's last part.
 
 export const metadata: Metadata = {
   title: "Terms of Service — ItGrows.ai",
-  description: "The terms for using ItGrows.ai: AI visibility plans, renewal and cancelling, the growth guarantee, LinkedIn and X posts, payments and refunds.",
+  description: "The terms for using ItGrows.ai: the AI visibility audit, the 90-day sprint and support, the guarantees, LinkedIn and X posts, payments and refunds.",
   alternates: { canonical: "https://www.itgrows.ai/terms" },
 }
 
@@ -37,10 +40,10 @@ const SECTIONS = [
   { id: "about", title: "Who we are" },
   { id: "account", title: "Your account" },
   { id: "visibility", title: "AI visibility: what you get" },
-  { id: "plan", title: "AI visibility: the plan, renewal and cancelling" },
+  { id: "plan", title: "AI visibility: audit, sprint and support" },
   { id: "articles", title: "AI visibility: articles on your site" },
-  { id: "growth-guarantee", title: "Growth guarantee" },
-  { id: "no-guarantee", title: "AI answers beyond the growth guarantee" },
+  { id: "growth-guarantee", title: "Guarantees" },
+  { id: "no-guarantee", title: "AI answers beyond the guarantees" },
   { id: "client", title: "AI visibility: what we need from you" },
   { id: "social", title: "LinkedIn & X posts" },
   { id: "payments", title: "Payments" },
@@ -100,7 +103,7 @@ export default function TermsPage() {
         <p className="text-[11px] uppercase tracking-[0.14em] font-bold text-violet-700">Legal</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Terms of Service</h1>
         <p className="text-slate-500 text-sm mt-2">
-          Effective date: 22 November 2026
+          Effective date: 21 December 2026
         </p>
 
         <div className="mt-8 rounded-2xl border border-black/10 bg-white overflow-hidden">
@@ -110,17 +113,17 @@ export default function TermsPage() {
             <ul className="mt-3 space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
               <li>ItGrows has two products: AI visibility for businesses, and LinkedIn &amp; X posts for founders and companies.</li>
               <li>
-                AI visibility: a quick check, a detailed report that is free once you create an account, and a plan at {GEO_PRICES.month.label} a
-                month, plus a one-time setup of {GEO_PRICES.setup.label} (no setup fee when you pay for 3 months or a year). Cancel any time; the plan runs to the end of
-                the paid period.
+                AI visibility: a quick check, a detailed report included once you create an account, an AI Visibility Audit for {LADDER_USD.audit},
+                a 90-Day Sprint for {LADDER_USD.sprint} (two payments), and support after it for {LADDER_USD.support} a month ({LADDER.support.minMonths} months minimum).
+                Plans bought before 21 December 2026 keep their prices and terms.
               </li>
               <li>You see every article 2 days before it goes live, and can edit or stop it.</li>
               <li>
-                Every paid AI visibility plan carries the{" "}
+                The sprint carries the{" "}
                 <a href="#growth-guarantee" className="text-violet-700 underline">
-                  growth guarantee (section 6)
+                  guarantees of section 6
                 </a>
-                . Beyond it, we do not promise any particular answer, wording or ranking in any assistant.
+                : deadlines in the contract, and the 90-day result. Beyond them, we do not promise any particular answer, wording or ranking in any assistant.
               </li>
               <li>LinkedIn &amp; X: posts wait in your queue, where you can edit or delete them; a 14-day free trial needs no card.</li>
               <li>Payments go through Stripe. We never see your card number. Prices are in US dollars and exclude taxes; any tax is shown at checkout.</li>
@@ -192,27 +195,36 @@ export default function TermsPage() {
           </Section>
 
           <Section id="plan">
-            <p>The plan is bought for one site. You choose how to pay:</p>
+            <p>Since 21 December 2026 AI visibility is sold in three steps, each for one site:</p>
             <List>
               <li>
-                <strong>Month to month:</strong> {GEO_PRICES.month.label} a month, plus a one-time setup of {GEO_PRICES.setup.label}, charged with the first payment.
+                <strong>AI Visibility Audit:</strong> {LADDER_USD.audit}, paid once upfront. 240 answers (20 of your customers&apos; questions, each asked 3 times to
+                ChatGPT, Claude, Gemini and Perplexity), who is named instead of you and why, a 90-day plan, and a 30-minute review. If you pay for the
+                sprint within {LADDER.audit.creditDays} days of paying for the audit, the audit&apos;s price is credited against the sprint.
               </li>
               <li>
-                <strong>3 months upfront:</strong> {GEO_PRICES.quarter.label} every 3 months, no setup fee.
+                <strong>90-Day Sprint:</strong> {LADDER_USD.sprint}, paid in two equal payments: {LADDER_USD.sprintHalf} at the start and {LADDER_USD.sprintHalf} on
+                day {LADDER.sprint.secondPaymentDay}. It includes the setup of your site and its indexes (tested the way AI crawlers see it, what blocks them
+                fixed with you, Bing and Google set up), up to {LADDER.sprint.articlesPerMonth} researched articles a month on your own domain, your profiles on the
+                directories and sites the assistants quote, measurements on day 0, 45 and 90, and a report. The tasks and their dates are listed in
+                the contract we send when the sprint starts.
               </li>
               <li>
-                <strong>A year upfront:</strong> {GEO_PRICES.year.label} a year (twelve months at {YEAR_OFF} off, {GEO_PRICES.year.perMonth} a month), no setup fee.
+                <strong>Support after the sprint:</strong> {LADDER_USD.support} a month, billed monthly, for at least {LADDER.support.minMonths} months. After the
+                minimum it continues month to month until you stop it by email; it ends at the end of the month you have paid for.
               </li>
             </List>
             <p>
-              These are the plan&apos;s standard prices. You pay the price shown at checkout and keep it.
+              None of them includes advertising, building or redesigning your site, reviews or paid links, a second site, or a set place in a
+              particular answer.
             </p>
             <p>
-              The setup gets your site ready: it is tested the way AI crawlers see it, what blocks them is fixed with you, Bing and Google are set up,
-              and you get a launch report on the “Your website” page. What the plan includes after that is listed on our pricing page when you buy it;
-              today that is the day-0 report, a re-check against day 0 every two weeks, up to 12 researched articles a month on your own domain, and a monthly
-              report. It does not include advertising, building or redesigning your site, reviews or paid links, a second site, or a set place in a
-              particular answer. The plan has no trial period.
+              <strong>Plans bought before 21 December 2026.</strong> The plan sold until then (and still paid by its clients) costs, at its
+              standard price, {GEO_PRICES.month.label} a month plus a one-time setup of {GEO_PRICES.setup.label}, {GEO_PRICES.quarter.label} every 3 months
+              with no setup fee, or {GEO_PRICES.year.label} a year ({GEO_PRICES.year.perMonth} a month, {YEAR_OFF} off) with no setup fee; a client keeps the price
+              shown at their checkout. Its setup gets the site ready and delivers a launch report; after that the plan includes a re-check against
+              day 0 every two weeks, up to 12 researched articles a month on your own domain, and a monthly report. It has no trial period. The
+              rest of this part applies to those plans.
             </p>
             <p>
               <strong>Renewal.</strong> The plan renews automatically at the end of each paid period (every month, every 3 months or every year, as
@@ -251,17 +263,26 @@ export default function TermsPage() {
 
           <Section id="growth-guarantee">
             <p>
-              <strong>In 90 days, AI assistants will name you more often than on launch day — or we work for free.</strong> If they do not, we
-              keep working for free until they do, on these conditions:
+              <strong>Work and deadlines.</strong> The tasks of the 90-Day Sprint and their dates are listed in the contract. If we miss one of
+              those dates for a reason that is ours (not a missing access or answer from you), the month in which it falls is not charged: we take it
+              off your next payment or, if none is due, refund that part.
+            </p>
+            <p>
+              <strong>The 90-day result: if on day 90 AI assistants do not name you more often than on day 0, the next 90 days of work are not
+              charged</strong>, on these conditions:
             </p>
             <ol className="list-decimal pl-5 space-y-1.5">
-              <li>It applies to every paid ItGrows for Business (AI visibility, GEO) plan, from its launch.</li>
               <li>
-                It is measured with our standard measurement, on a stable set of questions: the customer questions fixed at launch (up to 20, at
+                It applies to the 90-Day Sprint, from its start, and to plans bought before 21 December 2026 from their launch (for those, the plan
+                fee is not charged from day 91 until a scheduled measurement shows more mentions than day 0; billing then resumes with the next
+                billing period).
+              </li>
+              <li>
+                It is measured with our standard measurement, on a stable set of questions: the customer questions fixed at the start (up to 20, at
                 least 15; none contains your business’s name; a local business’s questions name its city and country), each asked 3 times to each
                 of ChatGPT, Claude, Gemini and Perplexity, with their web search on. Every scheduled measurement uses the same questions and the same
                 number of asks. They change only if you ask in writing, and then day 0 is measured again on the new set. If fewer than 15 questions can
-                be set for your site, we tell you at launch and this guarantee does not apply.
+                be set for your site, we tell you at the start and this guarantee does not apply.
               </li>
               <li>
                 A question counts for an assistant when at least one of its 3 answers names your business or links to your site. The result of a
@@ -269,18 +290,16 @@ export default function TermsPage() {
                 one of the measurements compared, for example during an outage, is left out of all of them.
               </li>
               <li>
-                Day 0 is the launch measurement. At day 90 we compare the average of the last two scheduled measurements up to day 90 with day 0.
-                The guarantee is met if that average is higher than day 0 (if every pair already named your business on day 0, if it stays at
-                that level).
+                Day 0 is the first measurement. At day 90 we compare the average of the last two measurements up to day 90 with day 0. The guarantee
+                is met if that average is higher than day 0 (if every pair already named your business on day 0, if it stays at that level).
               </li>
               <li>
-                It applies if, within 14 days of launch, you provide the access and information we ask for in the launch list, keep the site
-                online, do not block AI crawlers or remove the pages we publish, and keep the plan active.
+                It applies if, within 14 days of the start, you provide the access and information the contract asks for, keep the site online, and do
+                not block AI crawlers or remove the pages we publish.
               </li>
               <li>
-                If it is not met, we continue all the plan’s work and do not charge the plan fee from day 91 until a scheduled measurement shows
-                more mentions than day 0; billing then resumes with the next billing period. The guarantee has no cash value and cannot be
-                transferred. If you cancel during the free period, nothing is owed for it.
+                If it is not met after the sprint, we keep doing the support work for the next 90 days without charging for it. The guarantees have no
+                cash value and cannot be transferred.
               </li>
             </ol>
           </Section>
@@ -288,12 +307,11 @@ export default function TermsPage() {
           <Section id="no-guarantee">
             <p>
               ChatGPT, Claude, Gemini, Perplexity and the search engines they use are run by other companies, and they alone decide what their answers
-              say. <strong>Apart from the growth guarantee in section 6, we do not guarantee that a particular assistant names, recommends, cites or
+              say. <strong>Apart from the guarantees in section 6, we do not guarantee that a particular assistant names, recommends, cites or
               links to your business in a particular answer</strong>, and we do not guarantee any particular wording, ranking, traffic, leads or sales.
             </p>
             <p>
-              What we do promise is the work described in your plan, the count of what the assistants said every two weeks, and the growth guarantee in
-              section 6.
+              What we do promise is the work described in your contract or plan, the measurements it lists, and the guarantees in section 6.
             </p>
           </Section>
 
@@ -352,10 +370,14 @@ export default function TermsPage() {
           <Section id="refunds">
             <List>
               <li>
-                <strong>The setup:</strong> not refundable once the setup work has started.
+                <strong>The audit, the sprint and support:</strong> payments are not refunded once the work they pay for has started, except a
+                month not charged under the work-and-deadlines guarantee (section 6).
               </li>
               <li>
-                <strong>The AI visibility plan:</strong> payments are not refunded for a period that has started. Cancelling takes effect at the end
+                <strong>The setup (plans bought before 21 December 2026):</strong> not refundable once the setup work has started.
+              </li>
+              <li>
+                <strong>The AI visibility plan (bought before 21 December 2026):</strong> payments are not refunded for a period that has started. Cancelling takes effect at the end
                 of the period you have paid for.
               </li>
               <li>

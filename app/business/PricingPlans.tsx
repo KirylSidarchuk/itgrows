@@ -1,69 +1,41 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT, geoPriceLabels, type GeoInterval } from "@/lib/geo-pricing"
-import { usePlanPrices, usePriceCardSeen } from "@/components/geo/PriceProvider"
+import { LADDER_PAY, SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
 import LocaleLink from "@/components/i18n/LocaleLink"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
 import { splitLocale, type Locale } from "@/lib/i18n/config"
-import { formatNumber } from "@/lib/i18n/format"
 import { rich } from "@/lib/i18n/rich"
 import pricingPlans from "@/lib/i18n/messages/pricingPlans"
-import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
+import ladder from "@/lib/i18n/messages/ladder"
 import { GEO_CHECKED_KEY, GEO_HANDOFF_KEY, handOff, readChecked, type CheckedSite } from "@/lib/geo-handoff"
-import { LIFT, LIFT_DARK, NUM, SECOND_BUTTON, SHINE } from "@/components/geo/motion"
-import homeV2 from "@/lib/i18n/messages/homeV2"
+import { LIFT, LIFT_DARK, NUM, SHINE } from "@/components/geo/motion"
 
-// The pricing block of "/": the quick check in one line, then the two offers side by side. What is
-// sold, said the same way everywhere: the quick check is free (two answers at once, all five with an account); the detailed report is the
-// diagnosis and our plan for the site — computed after the account is created, and the whole of it
-// free (one site per account, since 27 Oct 2026); the plan is us doing that work. The plan card names
-// the visitor's price (the price test, lib/geo-pricing.ts; PriceProvider has it from the server): at the
-// one price "$499 /month" and the one-time setup by the month, "$399 /month" and "$4,788 a year" by the
-// year, the 3 months and the year on their buttons. Every number comes from lib/geo-pricing.ts
-// (geoPriceLabels, written the page language's way); every string from lib/i18n/messages/pricingPlans.ts.
-// The price coming into view counts once per visitor for the test (usePriceCardSeen).
-// Since 30 Oct 2026 (owner's decision) the plan card carries the growth guarantee's line with its "*"
-// (growthGuarantee.ts) above its buttons; its footnote with the link to the conditions is the last line
-// of the page (app/_home/SiteFooter.tsx), not here.
-// Since 30 Oct 2026 (owner's request) the two cards lift on hover and keyboard focus, their prices
-// grow a little and the buttons shine (components/geo/motion.ts); the cards fade in as they scroll
-// into view ("reveal", app/_home/ScrollReveal.tsx).
+// The pricing block of "/" (compact) and /pricing (full). Since 21 Dec 2026 it sells the ladder (VOS decisions 204
+// and 205; Kiryl: «Да, ставим», «и на сайте под это меняй»), the same for every visitor, every number from
+// lib/geo-pricing.ts (ladderLabels) and every string from lib/i18n/messages/ladder.ts:
+//   1. the AI Visibility Audit, paid once upfront: the main button, straight to Stripe (/pay/audit);
+//   2. the 90-Day Sprint, two payments (/pay/sprint is the first; the second is sent for day 45);
+//   3. Support after the sprint, a month, 3 months minimum: no button, it follows the sprint.
+// Next to them the two guarantees (work and deadlines; the 90-day result, its "*" footnote is the last line of the
+// page, app/_home/SiteFooter.tsx) and the way to talk first (the founder's calendar). The full block keeps the quick
+// check's line and the detailed report (included with an account) above the ladder.
+// Before 21 Dec 2026 this block sold Business $499 a month and Pro $1,000 a month: git tag
+// prices-499-pro1000-before-ladder-2112.
 //
-// The plan's buttons are the billing choices themselves: a Month / Year toggle; by the month there are
-// two (monthly plus the one-time setup, or 3 months upfront with the setup free), by the year one.
-// Each goes to sign-up and on to the plan page with that choice made (?interval=). The page passes
-// the link for talking to us first. Sign-up keeps the visitor's language (LocaleLink); the plan page
-// in the cabinet has no prefix.
-//
-// After a quick check in this browser ("/"'s check leaves its shown result in itg_geo_checked, and the
-// hand-over for sign-up in itg_geo_handoff: lib/geo-handoff.ts), "Run the check first" becomes the way
-// to that site's answers, and the report's button signs up with the site. geo_cta_seen (where:
-// "pricing") says the line was on screen, once per page, with the state it was in at that moment.
-
-// A new account lands on the plan page with the choice made; the page asks for the site first.
-// 06.12.2026 funnel review: someone ready to buy was sent to sign up and wait for a report. Monthly and 3 months go
-// straight to Stripe (/pay/998, /pay/1497: the public price). Yearly keeps the cabinet path (no fixed /pay link for it).
-// 07.12.2026 (Kiryl: «непонятно что будет после оплаты»): the links carry the page's language (Checkout and the
-// page after it speak it) and the site checked in this browser (Checkout's website field comes filled in); under
-// the buttons, one line says what happens after paying (afterPayMonth / afterPayYear). After a /pay payment
-// lib/geo-direct.ts opens the account under the email paid with and switches the plan on.
-const PAY_LINK: Partial<Record<GeoInterval, string>> = { month: "/pay/998?utm_source=site-pricing", quarter: "/pay/1497?utm_source=site-pricing" }
-const startHref = (i: GeoInterval, locale: Locale, site?: string) => {
-  const pay = PAY_LINK[i]
-  if (pay) return `${pay}&lang=${locale}${site ? `&site=${encodeURIComponent(site)}` : ""}`
-  return `/signup?from=ai-check&callbackUrl=${encodeURIComponent(`/business/dashboard/plan?interval=${i}`)}`
-}
-// The report: the account first, then the site; the cabinet builds the report and shows its open part.
+// The /pay links carry utm_source=site-pricing (app/pay/[plan]/route.ts treats an untagged open from our own page as
+// a possible robot), the page's language (Checkout speaks it) and the site checked in this browser (Checkout's
+// website field comes filled in).
+const payHref = (path: string, locale: Locale, site?: string) =>
+  `${path}?utm_source=site-pricing&lang=${locale}${site ? `&site=${encodeURIComponent(site)}` : ""}`
+// The report: the account first, then the site; the cabinet builds the report and shows it.
 const REPORT_HREF = `/signup?from=ai-check&callbackUrl=${encodeURIComponent("/business/dashboard/visibility")}`
-// With a checked site: the same sign-up the check's own button opens, and the cabinet follows the site.
 const siteHref = (site: string) =>
   `/signup?from=ai-check&site=${encodeURIComponent(site)}&callbackUrl=${encodeURIComponent(
     `/business/dashboard/visibility?site=${encodeURIComponent(site)}`
   )}`
 
-// The path without its language prefix, so "/" and "/de" count as one page in the funnel; the
-// language the page was shown in (prefix or cookie) goes along as its own property.
+// The path without its language prefix, so "/" and "/de" count as one page in the funnel.
 function send(locale: Locale, event: string, props: Record<string, unknown>) {
   try {
     navigator.sendBeacon(
@@ -83,8 +55,7 @@ function send(locale: Locale, event: string, props: Record<string, unknown>) {
 const track = (locale: Locale, where: string, props?: Record<string, unknown>) => send(locale, "geo_pricing_click", { where, ...props })
 
 function Go({ href, className, onClick, children }: { href: string; className: string; onClick: () => void; children: React.ReactNode }) {
-  // 06.12.2026: the founder's calendar (an outside link) opens in a new tab, not through LocaleLink.
-  if (href.startsWith("/pay/"))
+  if (href.startsWith("/pay/") || href.startsWith("#"))
     return (
       <a href={href} onClick={onClick} className={className}>
         {children}
@@ -96,11 +67,7 @@ function Go({ href, className, onClick, children }: { href: string; className: s
         {children}
       </a>
     )
-  return href.startsWith("#") ? (
-    <a href={href} onClick={onClick} className={className}>
-      {children}
-    </a>
-  ) : (
+  return (
     <LocaleLink href={href} onClick={onClick} className={className}>
       {children}
     </LocaleLink>
@@ -125,43 +92,26 @@ export default function PricingPlans({
 }: {
   /** Where the quick check is on the page: "#geo-check" on "/". */
   checkHref: string
-  /** Talking to us before paying: the request form, "#apply" on "/". */
+  /** Talking to us before paying: the founder's calendar. */
   planHref: string
   planLabel: string
-  /** What the plan includes (geoIncluded(locale) from GeoSections). */
+  /** What the work includes (geoIncluded(locale) from GeoSections): kept in the page's structured data and FAQ. */
   included: readonly string[]
-  /** 09.12.2026 rebuild (7_funnel.md part 4): "/" shows one plan card, no report card and no Month / Year toggle,
-      Pro in one line with the comparison folded away. /pricing keeps the full block. */
+  /** "/" shows the ladder and the guarantees; /pricing adds the check's line and the detailed report. */
   compact?: boolean
 }) {
   const m = useT(pricingPlans)
-  const v = useT(homeV2)
-  const g = useT(growthGuarantee)
+  const l = useT(ladder)
   const locale = useLocale()
-  const [period, setPeriod] = useState<"month" | "year">("month")
+  const P = ladderLabels(locale)
+  void included
+  void planLabel
 
-  // Read after mounting (the server has no localStorage), again each time the block comes into view
-  // (the check above may have finished since), and when another tab changes it.
+  // The site checked in this browser ("/"'s check leaves it in itg_geo_checked): read after mounting, again each time
+  // the block comes into view, and when another tab changes it.
   const [checked, setChecked] = useState<CheckedSite | null>(null)
-  const lineRef = useRef<HTMLParagraphElement>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
   const seen = useRef(false)
-  // The price on the plan's card in view, for the price test.
-  const priceRef = useRef<HTMLParagraphElement>(null)
-  const priceSeen = usePriceCardSeen()
-  useEffect(() => {
-    const el = priceRef.current
-    if (!el || typeof IntersectionObserver === "undefined") return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        priceSeen()
-        io.disconnect()
-      },
-      { threshold: 0.9 }
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [priceSeen])
   useEffect(() => {
     const update = () => {
       const c = readChecked()
@@ -184,7 +134,7 @@ export default function PricingPlans({
               seen.current = true
               send(locale, "geo_cta_seen", { where: "pricing", checked: Boolean(c), domain: c?.site, named: c?.named ?? undefined, of: c?.of ?? undefined })
             },
-            { threshold: 0.5 }
+            { threshold: 0.3 }
           )
         : null
     if (el && io) io.observe(el)
@@ -194,8 +144,6 @@ export default function PricingPlans({
     }
   }, [locale])
 
-  // Sign-up with the checked site: the hand-over is written for it (with its own count, not one left by
-  // an earlier check of another site), so sign-up shows the check's result and the cabinet follows it.
   const onSite = (where: "answers" | "report") => {
     if (!checked) return
     handOff(checked.site, checked.named, checked.of)
@@ -203,115 +151,127 @@ export default function PricingPlans({
     track(locale, where, quick)
     if (where === "answers") send(locale, "geo_cta_click", { where: "pricing", ...quick })
   }
-  // The card shows five points; the full list (included) stays in the page's structured data and FAQ.
-  const points = m.planPoints
-  void included
-  // The plan's prices, written the language's way ("$499" in English, "499 $" in German), and the
-  // yearly discount: "20%" in English, "20 %" in German and French.
-  const prices = usePlanPrices()
-  const P = geoPriceLabels(locale, prices)
-  // Pro: one public price, outside the price test (lib/geo-pricing.ts PRO_PRICES).
-  const PRO = geoPriceLabels(locale, PRO_PRICES)
-  const yearOff = formatNumber(locale, YEAR_DISCOUNT, { style: "percent", maximumFractionDigits: 0 })
-  const start: Record<"month" | "year", { i: GeoInterval; label: string }[]> = {
-    month: [
-      { i: "month", label: m.startMonthly },
-      { i: "quarter", label: m.startQuarter(P.quarter) },
-    ],
-    year: [{ i: "year", label: m.startYearly(P.year) }],
-  }
-  const compareTable = (
-            <table className="w-full text-sm text-slate-700">
-              <thead>
-                <tr className="text-left text-xs uppercase tracking-wide text-slate-500">
-                  {m.cmpHead.map((h, i) => (
-                    <th key={i} scope="col" className={`pb-2 font-bold ${i === 2 ? "text-violet-700" : ""} ${i ? "text-center px-2" : ""}`}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-black/5">
-                <tr>
-                  <th scope="row" className="py-2 pr-2 text-left font-normal">{m.cmpPrice}</th>
-                  <td className="py-2 px-2 text-center font-semibold tabular-nums">
-                    {P.month}
-                    {m.perMonth}
-                    <span className="block text-[11px] font-normal text-slate-500">+ {P.setup} · {m.cmpSetupFree}</span>
-                  </td>
-                  <td className="py-2 px-2 text-center font-semibold tabular-nums text-violet-700">
-                    {PRO.month}
-                    {m.perMonth}
-                    <span className="block text-[11px] font-normal text-slate-500">+ {PRO.setup} · {m.cmpSetupFree}</span>
-                  </td>
-                </tr>
-                {m.cmpRows.map(([label, business, pro]) => (
-                  <tr key={label}>
-                    <th scope="row" className="py-2 pr-2 text-left font-normal leading-snug">{label}</th>
-                    <td className={`py-2 px-2 text-center ${business === "—" ? "text-slate-400" : ""}`}>{business}</td>
-                    <td className={`py-2 px-2 text-center font-semibold ${pro === "✓" ? "text-violet-700" : ""}`}>{pro}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+
+  const site = checked?.site
+  const stepLabel = (n: number, dark?: boolean) => (
+    <p className={`text-[11px] uppercase tracking-[0.15em] font-bold ${dark ? "text-violet-300" : "text-violet-700"}`}>{l.step[n]}</p>
   )
-  if (compact) {
-    // 09.12.2026 copy and design pass (8_copy_design.md block 5): one white card, three points, the guarantee, the
-    // paying as secondary actions (the site's one main button is the check). Pro is one line to /pricing#pro.
-    return (
-      <div className="max-w-[640px] mx-auto">
-        <h2 className="text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center">{v.pricingH2}</h2>
-        <div className="mt-6 sm:mt-8 rounded-2xl bg-white border border-black/10 p-6 sm:p-8">
-          <p ref={priceRef} className="flex items-baseline gap-1.5">
-            <span className={`text-[44px] sm:text-[64px] leading-none font-extrabold tabular-nums ${NUM}`}>{P.month}</span>
-            <span className="text-lg text-slate-500 font-semibold">{v.perMonth}</span>
-          </p>
-          <p ref={lineRef} className="mt-3 text-base text-slate-700">{v.setupLine(P.setup, P.quarter)}</p>
-          <ul className="mt-5 space-y-2.5 text-base text-slate-700">
-            {v.points.map((f) => (
-              <Tick key={f}>{f}</Tick>
-            ))}
-          </ul>
-          <div className="mt-6 border-t border-black/10 pt-5">
-            <p className="font-bold">{v.guaranteeTitle}</p>
-            <p className="mt-1 text-base text-slate-700 leading-6">{v.guaranteeText}</p>
-          </div>
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-            <Go
-              href={startHref("month", locale, checked?.site)}
-              onClick={() => track(locale, "plan", { interval: "month" })}
-              className={`${SECOND_BUTTON} sm:w-auto`}
-            >
-              {v.chooseMonthly}
-            </Go>
-            <Go
-              href={startHref("quarter", locale, checked?.site)}
-              onClick={() => track(locale, "plan", { interval: "quarter" })}
-              className="text-center text-base font-semibold text-violet-700 hover:underline"
-            >
-              {v.chooseQuarter}
-            </Go>
-          </div>
-          <p className="mt-4 text-sm text-slate-500">{v.billedBy}</p>
+
+  const ladderCards = (
+    <div ref={lineRef} className="grid md:grid-cols-3 gap-4 mt-6 sm:mt-8 text-left">
+      {/* 1. The audit: the main button */}
+      <div id="audit" className={`reveal group scroll-mt-20 rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
+        {stepLabel(0, true)}
+        <h3 className="mt-1 font-bold text-lg">{l.auditTitle}</h3>
+        <p className="mt-3 flex items-baseline gap-2">
+          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.audit}</span>
+        </p>
+        <p className="text-sm text-white/70 mt-1">{l.oneTime}</p>
+        <ul className="mt-5 space-y-2.5 text-sm text-white/85">
+          {l.auditPoints.map((f) => (
+            <Tick key={f} dark>
+              {f}
+            </Tick>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-violet-200">{l.auditCredit}</p>
+        <div className="mt-auto pt-6">
+          <Go
+            href={payHref(LADDER_PAY.audit, locale, site)}
+            onClick={() => track(locale, "audit")}
+            className={`block text-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
+          >
+            {l.auditCta} — {P.audit}
+          </Go>
         </div>
-        <p className="mt-5 text-center text-sm">
-          <Go href="/pricing#pro" onClick={() => track(locale, "pro_link")} className="font-semibold text-violet-700 hover:underline">
-            {v.pro(PRO.month)}
-          </Go>
+      </div>
+
+      {/* 2. The sprint */}
+      <div id="sprint" className={`reveal group scroll-mt-20 rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-7 flex flex-col ${LIFT}`}>
+        {stepLabel(1)}
+        <h3 className="mt-1 font-bold text-lg">{l.sprintTitle}</h3>
+        <p className="mt-3 flex items-baseline gap-2">
+          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.sprint}</span>
         </p>
-        {/* ChatGPT review 09.12 (decision №93): a way to talk before paying, right under the price. */}
-        <p className="mt-2 text-center text-sm">
-          <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="text-slate-600 hover:text-violet-700 hover:underline">
-            {v.pricingCall}
+        <p className="text-sm text-slate-600 mt-1">{l.sprintPay(P.sprintHalf)}</p>
+        <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+          {l.sprintPoints.map((f) => (
+            <Tick key={f}>{f}</Tick>
+          ))}
+        </ul>
+        <div className="mt-auto pt-6">
+          <Go
+            href={payHref(LADDER_PAY.sprint, locale, site)}
+            onClick={() => track(locale, "sprint")}
+            className={`block text-center rounded-xl border border-violet-300 text-violet-800 hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
+          >
+            {l.sprintCta}
           </Go>
+        </div>
+      </div>
+
+      {/* 3. Support: follows the sprint, no button */}
+      <div id="support" className={`reveal group scroll-mt-20 rounded-2xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col ${LIFT}`}>
+        {stepLabel(2)}
+        <h3 className="mt-1 font-bold text-lg">{l.supportTitle}</h3>
+        <p className="mt-3 flex items-baseline gap-1.5">
+          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.support}</span>
+          <span className="text-slate-500 font-semibold">{l.perMonth}</span>
         </p>
+        <p className="text-sm text-slate-600 mt-1">{l.supportNote}</p>
+        <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+          {l.supportPoints.map((f) => (
+            <Tick key={f}>{f}</Tick>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+
+  const guarantees = (
+    <div className="mt-4 rounded-2xl border border-violet-300/60 bg-violet-50/60 p-6 sm:p-7 text-left">
+      <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-700">{l.guaranteesTitle}</p>
+      <div className="mt-3 grid sm:grid-cols-2 gap-5">
+        <div>
+          <p className="font-bold">{l.workTitle}</p>
+          <p className="mt-1 text-sm text-slate-700 leading-6">{l.workText}</p>
+        </div>
+        <div>
+          <p className="font-bold">{l.resultTitle}</p>
+          <p className="mt-1 text-sm text-slate-700 leading-6">{l.resultText}</p>
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-slate-500">{l.noPromise}</p>
+    </div>
+  )
+
+  const talk = (
+    <>
+      <p className="mt-5 text-center text-sm">
+        <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="font-semibold text-violet-700 hover:underline">
+          {l.call}
+        </Go>
+      </p>
+      <p className="mt-2 text-center text-xs text-slate-500">{l.billedBy}</p>
+    </>
+  )
+
+  if (compact) {
+    return (
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-[28px] leading-[34px] sm:text-4xl sm:leading-[44px] font-extrabold tracking-tight text-center">{l.h2}</h2>
+        <p className="mt-3 text-center text-base text-slate-600">{l.lead}</p>
+        {ladderCards}
+        {guarantees}
+        {talk}
       </div>
     )
   }
   return (
     <div className="max-w-5xl mx-auto">
-      <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{m.h2}</h2>
-      <p ref={lineRef} className="mt-3 text-center text-sm text-slate-600 break-words">
+      <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{l.h2}</h2>
+      <p className="mt-3 text-center text-base text-slate-600">{l.lead}</p>
+      <p className="mt-2 text-center text-sm text-slate-600 break-words">
         {checked
           ? rich(m.checked, {
               site: () => <strong className="font-semibold text-[#1b1916]">{checked.site}</strong>,
@@ -329,123 +289,32 @@ export default function PricingPlans({
               ),
             })}
       </p>
+      {ladderCards}
+      {guarantees}
+      <p className="mt-4 text-xs text-slate-500 leading-relaxed text-center">{m.notIncluded}</p>
 
-      <div className="grid md:grid-cols-2 gap-4 mt-8">
-        {/* The detailed report */}
-        <div className={`reveal group rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-7 flex flex-col ${LIFT}`}>
+      {/* The detailed report, included with an account: the diagnosis before any payment. */}
+      <div className={`reveal group mt-4 rounded-2xl bg-white border border-black/10 p-6 sm:p-7 grid md:grid-cols-[1fr_auto] gap-4 items-center ${LIFT}`}>
+        <div>
           <h3 className="font-bold text-lg">{m.reportTitle}</h3>
-          <p className="mt-2 flex items-baseline gap-3">
-            <span className={`text-4xl font-extrabold ${NUM}`}>{m.free}</span>
-            <span className="text-sm text-slate-500">{m.withAccount}</span>
+          <p className="text-sm text-slate-600 mt-1">
+            {m.free} {m.withAccount}. {m.reportLine}
           </p>
-          <p className="text-sm text-slate-600 mt-2">{m.reportLine}</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
-            {m.reportPoints.map((f) => (
-              <Tick key={f}>{f}</Tick>
-            ))}
-          </ul>
-          <div className="mt-auto pt-7 space-y-3">
-            <Go
-              href={checked ? siteHref(checked.site) : REPORT_HREF}
-              onClick={() => (checked ? onSite("report") : track(locale, "report"))}
-              className={`block text-center rounded-xl bg-violet-600 hover:bg-violet-500 text-white px-5 py-3 text-sm font-semibold ${SHINE}`}
-            >
-              {m.getReport}
-            </Go>
-            <p className="text-xs text-slate-500 text-center">{m.freeNote}</p>
-            <LocaleLink href={SAMPLE_PATH} onClick={() => track(locale, "sample")} className="block text-center text-sm font-semibold text-violet-700 hover:underline">
-              {m.seeSample}
-            </LocaleLink>
-          </div>
         </div>
-
-        {/* The plan */}
-        <div className={`reveal group rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-bold text-lg">{m.planTitle}</h3>
-            <div role="group" aria-label={m.billingPeriod} className="inline-flex rounded-full bg-white/10 p-1 text-xs font-semibold">
-              {(["month", "year"] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={period === k}
-                  onClick={() => {
-                    setPeriod(k)
-                    track(locale, "period", { period: k })
-                  }}
-                  className={`rounded-full px-3 py-1.5 ${period === k ? "bg-white text-[#1b1916]" : "text-white/75 hover:text-white"}`}
-                >
-                  {k === "month" ? m.month : m.yearOff(yearOff)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <p ref={priceRef} className="mt-2 flex items-baseline gap-2.5">
-            <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{period === "month" ? P.month : P.yearPerMonth}</span>
-            <span className="text-white/60 font-semibold">{m.perMonth}</span>
-          </p>
-          <p className="text-sm text-white/70 mt-2">{period === "month" ? m.monthNote(P.setup) : m.yearNote(P.year)}</p>
-          <ul className="mt-5 space-y-2.5 text-sm text-white/85">
-            {points.map((f) => (
-              <Tick key={f} dark>
-                {f}
-              </Tick>
-            ))}
-          </ul>
-          <p className="mt-4 text-xs text-white/60 leading-relaxed">{m.notIncluded}</p>
-          <div className="mt-5 rounded-xl border border-violet-400/40 bg-violet-500/10 p-4">
-            <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-300">{g.label}</p>
-            <p className="mt-1 font-bold text-white leading-snug">{g.line}</p>
-          </div>
-          <div className="mt-auto pt-7 space-y-2.5">
-            {start[period].map(({ i, label }, n) => (
-              <Go
-                key={i}
-                href={startHref(i, locale, checked?.site)}
-                onClick={() => track(locale, "plan", { interval: i })}
-                className={`block text-center rounded-xl px-5 py-3 text-sm font-semibold ${
-                  n === 0 ? "bg-white text-[#1b1916] hover:bg-violet-50" : "border border-white/25 hover:bg-white/[0.06]"
-                } ${SHINE}`}
-              >
-                {label}
-              </Go>
-            ))}
-            <p className="text-xs text-white/60 leading-relaxed pt-1">{period === "month" ? m.afterPayMonth : m.afterPayYear}</p>
-            <Go href={planHref} onClick={() => track(locale, "plan_talk")} className="block text-center text-sm font-semibold text-white/70 hover:text-white hover:underline pt-1">
-              {planLabel}
-            </Go>
-          </div>
+        <div className="flex flex-col gap-2 md:items-end">
+          <Go
+            href={checked ? siteHref(checked.site) : REPORT_HREF}
+            onClick={() => (checked ? onSite("report") : track(locale, "report"))}
+            className="text-center rounded-xl border border-violet-300 text-violet-800 hover:bg-violet-50 px-5 py-2.5 text-sm font-semibold"
+          >
+            {m.getReport}
+          </Go>
+          <LocaleLink href={SAMPLE_PATH} onClick={() => track(locale, "sample")} className="text-center text-sm font-semibold text-violet-700 hover:underline">
+            {m.seeSample}
+          </LocaleLink>
         </div>
       </div>
-
-      {/* Pro (Kiryl, 26 Nov 2026): firms where one client is worth $5,000 or more. Sold after a call, so its
-          button is the page's way to talk to us. */}
-      <div id="pro" className={`reveal group mt-4 scroll-mt-20 rounded-2xl bg-white border-2 border-[#1b1916] p-6 sm:p-7 ${LIFT}`}>
-        <div className="grid md:grid-cols-[1fr_1.6fr] gap-6">
-          <div className="flex flex-col">
-            <h3 className="font-bold text-lg">{m.proTitle}</h3>
-            <p className="text-sm text-slate-600 mt-1">{m.proFor}</p>
-            <p className="mt-3 flex items-baseline gap-2.5">
-              <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{PRO.month}</span>
-              <span className="text-slate-500 font-semibold">{m.perMonth}</span>
-            </p>
-            <p className="text-sm text-slate-600 mt-2">{m.proNote(PRO.setup, PRO.quarter)}</p>
-            <div className="mt-auto pt-6">
-              <Go
-                href={planHref}
-                onClick={() => track(locale, "pro_talk")}
-                className={`block text-center rounded-xl bg-[#1b1916] hover:bg-black text-white px-5 py-3 text-sm font-semibold ${SHINE}`}
-              >
-                {m.proCta}
-              </Go>
-            </div>
-          </div>
-          {/* Business or Pro, side by side (Kiryl, 26 Nov 2026: "в чем разница планов… ставь таблицу на сайт"). */}
-          <div className="overflow-x-auto">
-            {compareTable}
-          </div>
-        </div>
-      </div>
+      {talk}
     </div>
   )
 }

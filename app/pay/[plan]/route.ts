@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { GEO_PRICES, PRO_PRICES } from "@/lib/geo-pricing"
-import { geoLineItems, normaliseDomain, stripeClient, syncGeoProductText } from "@/lib/geo-business"
+import { GEO_PRICES, LADDER, LADDER_LINKS, PRO_PRICES, isLadderStep, type LadderStep } from "@/lib/geo-pricing"
+import { GEO_LADDER, geoLineItems, ladderPriceId, normaliseDomain, stripeClient, syncGeoProductText } from "@/lib/geo-business"
 import { sendOwner } from "@/lib/telegram"
 import { after } from "next/server"
 import { aaRecord, assistantFrom } from "@/lib/agent-analytics"
@@ -12,7 +12,17 @@ import { ipHash } from "@/lib/agent-limits"
 import { db } from "@/lib/db"
 import { sql } from "drizzle-orm"
 
-// Fixed payment links for the AI-visibility plan: the pricing card of "/" (month and 3 months), llms.txt and
+// The ladder since 21 Dec 2026 (VOS 204/205, lib/geo-pricing.ts LADDER): what the site sells now.
+//   /pay/audit         — AI Visibility Audit, $750 once;
+//   /pay/sprint        — 90-Day Sprint, payment 1 of 2, $1,475 (the site's price $2,950);
+//   /pay/sprint-2      — 90-Day Sprint, payment 2 of 2, $1,475, sent for day 45;
+//   /pay/sprint-3900   — the $3,900 sprint tested on calls only, payment 1 of 2, $1,950 (never linked from a page);
+//   /pay/sprint-3900-2 — the same, payment 2 of 2, $1,950;
+//   /pay/support       — Support after the sprint, $1,000 a month (3 months minimum, in the contract and /terms).
+// Metadata plan "geo_ladder": the webhook tells Kiryl (and makes the audit's sprint credit); no account opens by itself.
+// A link opened with utm_source starting "qa-" (our own checks) makes a session but no Telegram message.
+//
+// Fixed payment links for the AI-visibility plan (before 21 Dec 2026; kept working for clients who have them): the pricing card of "/" (month and 3 months), llms.txt and
 // the agent tools, a reply to START or an invoice request (Venture OS: itgrows START → invoice path). Same
 // public price as everywhere (lib/geo-pricing.ts):
 //   /pay/998  — first month $499 + one-time setup $499, then $499 a month;
@@ -36,13 +46,22 @@ import { sql } from "drizzle-orm"
 
 export const dynamic = "force-dynamic"
 
-const PLANS = {
+type OldPlan = { interval: "month" | "quarter"; setup: boolean; pro: boolean; step?: undefined }
+type LadderPlan = { step: LadderStep; pro: false }
+const LADDER_PLANS = Object.fromEntries(
+  (Object.keys(LADDER_LINKS) as LadderStep[]).map((step) => [step, { step, pro: false } satisfies LadderPlan]),
+) as Record<LadderStep, LadderPlan>
+const PLANS: Record<string, OldPlan | LadderPlan> = {
   "998": { interval: "month", setup: true, pro: false },
   "1497": { interval: "quarter", setup: false, pro: false },
   "2000": { interval: "month", setup: true, pro: true },
   "3000": { interval: "quarter", setup: false, pro: true },
-} as const
-type Plan = (typeof PLANS)[keyof typeof PLANS]
+  ...LADDER_PLANS,
+}
+type Plan = OldPlan | LadderPlan
+
+// Our own checks of a link (utm_source=qa-…): a real session, no message to Kiryl.
+const isQa = (v: Visit) => /^qa-/.test(v.q.get("utm_source") ?? "")
 
 type Visit = { ua: string; q: URLSearchParams; refHost: string; refPath?: string; ip: string }
 
@@ -65,10 +84,11 @@ function visit(req: NextRequest): Visit {
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: string }> }) {
   const { plan } = await ctx.params
-  const p = PLANS[plan as keyof typeof PLANS]
+  const p = (Object.hasOwn(PLANS, plan) ? PLANS[plan] : undefined)
   if (!p) return NextResponse.redirect(new URL("/business", req.url), 302)
   const v = visit(req)
   const robot = robotReason(req, v)
+  if (isQa(v)) return openCheckout(plan, p, v, null)
   if (robot === "agent" || robot === "prefetch") {
     after(() => noteOpen(plan, v, robot))
     // A prefetch must not be kept and shown on the click itself: a non-2xx answer makes the browser drop it.
@@ -87,7 +107,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ plan: strin
 // script posting here directly, without the page, gets the pricing page and no Stripe session.
 export async function POST(req: NextRequest, ctx: { params: Promise<{ plan: string }> }) {
   const { plan } = await ctx.params
-  const p = PLANS[plan as keyof typeof PLANS]
+  const p = (Object.hasOwn(PLANS, plan) ? PLANS[plan] : undefined)
   if (!p) return NextResponse.redirect(new URL("/business", req.url), 303)
   const v = visit(req)
   let originHost = ""
@@ -96,6 +116,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ plan: stri
   } catch {}
   const ours = /(^|\.)itgrows\.ai$/i
   const fromOurPage = ours.test(originHost) || req.headers.get("sec-fetch-site") === "same-origin" || (!req.headers.get("origin") && ours.test(v.refHost))
+  if (isQa(v)) return openCheckout(plan, p, v, "button")
   if (robotReason(req, v) === "agent" || !fromOurPage) {
     after(() => noteOpen(plan, v, fromOurPage ? "agent" : "post-not-from-page", "button"))
     return NextResponse.redirect(new URL("/business#geo-pricing", req.url), 303)
@@ -109,6 +130,7 @@ export async function HEAD() {
 }
 
 async function openCheckout(plan: string, p: Plan, v: Visit, via: "button" | null) {
+  if (p.step) return openLadderCheckout(plan, p.step, v, via)
   const { ua, q, refHost } = v
   const email = (q.get("email") ?? "").trim()
   const site = normaliseDomain(q.get("site")) ?? ""
@@ -134,7 +156,7 @@ async function openCheckout(plan: string, p: Plan, v: Visit, via: "button" | nul
   if (aiSource) after(() => aaRecord("itgrows.ai", "checkout", `/pay/${plan}`, { assistant: aiSource, plan, utm_campaign: (q.get("utm_campaign") ?? "").slice(0, 40) }))
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
-    line_items: await geoLineItems(stripe, p.pro ? PRO_PRICES : GEO_PRICES, p.interval, p.setup),
+    line_items: await geoLineItems(stripe, p.pro ? PRO_PRICES : GEO_PRICES, p.interval!, p.setup!),
     ...(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? { customer_email: email } : {}),
     billing_address_collection: "required",
     tax_id_collection: { enabled: true },
@@ -213,7 +235,7 @@ function continuePage(plan: string, p: Plan, v: Visit) {
 <style>body{margin:0;background:#faf9f7;color:#1b1916;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:36rem;margin:0 auto;padding:3rem 1rem}.logo{font-weight:800;font-size:1.1rem;color:inherit;text-decoration:none}.logo span{color:#7c3aed}.card{margin-top:2rem;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.75rem}h1{margin:0;font-size:1.5rem}p{color:#475569;line-height:1.55}button{margin-top:.5rem;border:0;border-radius:.75rem;background:#6d28d9;color:#fff;font-weight:600;font-size:1rem;padding:.85rem 1.25rem;cursor:pointer}button:hover{background:#5b21b6}</style>
 </head><body><main><a class="logo" href="/">ItGrows<span>.ai</span></a><div class="card">
 <h1>${esc(m.continueTitle)}</h1>
-<p>${esc(p.pro ? m.checkoutNotePro : m.checkoutNote)}</p>
+<p>${esc(p.step ? ladderNote(m, p.step) : p.pro ? m.checkoutNotePro : m.checkoutNote)}</p>
 <form method="post" action="${esc(action)}"><button type="submit">${esc(m.continueButton)}</button></form>
 </div></main></body></html>`
   return new NextResponse(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } })
@@ -275,3 +297,74 @@ async function noteOpen(plan: string, v: Visit, robot: string | null, via: strin
     return !robot
   }
 }
+
+// ── The ladder's Checkout (lib/geo-pricing.ts LADDER) ───────────────────────────────────────────────────────────────
+
+type PayWelcome = (typeof payWelcome)["en"]
+
+function ladderNote(m: PayWelcome, step: LadderStep): string {
+  if (step === "audit") return m.ladderNoteAudit
+  if (step === "support") return m.ladderNoteSupport
+  return LADDER_LINKS[step].part === 2 ? m.ladderNoteSprint2 : m.ladderNoteSprint1
+}
+
+async function openLadderCheckout(plan: string, step: LadderStep, v: Visit, via: "button" | null) {
+  const { ua, q, refHost } = v
+  const email = (q.get("email") ?? "").trim()
+  const site = normaliseDomain(q.get("site")) ?? ""
+  const lang = directLocale(q.get("lang"))
+  const m = t(lang, payWelcome)
+  const stripe = stripeClient()
+  const link = LADDER_LINKS[step]
+  const aiSource = assistantFrom(refHost, q.get("utm_source") ?? "") ?? (q.get("utm_medium") === "ai-agent" ? "other" : null)
+  const meta = {
+    plan: GEO_LADDER,
+    step,
+    link: plan,
+    domain: site,
+    lang,
+    ...(link.part ? { part: String(link.part) } : {}),
+    ...(aiSource ? { ai_source: aiSource } : {}),
+  }
+  if (aiSource) after(() => aaRecord("itgrows.ai", "checkout", `/pay/${plan}`, { assistant: aiSource, plan, utm_campaign: (q.get("utm_campaign") ?? "").slice(0, 40) }))
+  const what = step === "audit" ? "AI Visibility Audit" : step === "support" ? "Support" : `90-Day Sprint, payment ${link.part} of 2`
+  const session = await stripe.checkout.sessions.create({
+    mode: link.recurring ? "subscription" : "payment",
+    line_items: [{ price: await ladderPriceId(stripe, step), quantity: 1 }],
+    ...(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? { customer_email: email } : {}),
+    billing_address_collection: "required",
+    tax_id_collection: { enabled: true },
+    allow_promotion_codes: true,
+    locale: lang,
+    custom_fields: [
+      {
+        key: "website",
+        label: { type: "custom", custom: m.websiteLabel },
+        type: "text",
+        optional: false,
+        text: { minimum_length: 4, maximum_length: 200, ...(site ? { default_value: site } : {}) },
+      },
+    ],
+    custom_text: { submit: { message: ladderNote(m, step) } },
+    success_url: `https://www.itgrows.ai/business/welcome?cs={CHECKOUT_SESSION_ID}&lang=${lang}`,
+    cancel_url: lang === "en" ? "https://www.itgrows.ai/#geo-pricing" : `https://www.itgrows.ai/${lang}#geo-pricing`,
+    metadata: meta,
+    ...(link.recurring
+      ? { subscription_data: { metadata: meta, description: `ItGrows ${what}${site ? ` for ${site}` : ""}` } }
+      : {
+          customer_creation: "always" as const,
+          invoice_creation: { enabled: true, invoice_data: { description: `ItGrows ${what}${site ? ` for ${site}` : ""}`, metadata: meta } },
+          payment_intent_data: { metadata: meta, description: `ItGrows ${what}${site ? ` for ${site}` : ""}` },
+        }),
+  })
+  const from = refHost && !/(^|\.)itgrows\.ai$/i.test(refHost) ? `, с ${refHost}` : refHost ? "" : ", прямой заход (ссылка из письма или сообщения)"
+  const price = `$${(link.cents / 100).toLocaleString("en-US")}`
+  const opened = `🛒 Открыта оплата itgrows /pay/${plan} (${what}, ${price})${site ? ` — ${site}` : ""}${email ? ` — ${email}` : ""}${aiSource ? ` — от ИИ (${aiSource})` : ` — ${q.get("utm_source") ? `метка ${(q.get("utm_source") ?? "").slice(0, 30)}` : "без метки"}${from}`}${via ? " — нажал «Перейти к оплате» (ссылка была похожа на робота)" : ""}, UA: ${ua.slice(0, 120)}`
+  const qa = isQa(v)
+  after(async () => {
+    if ((await noteOpen(plan, v, qa ? "qa" : null, via)) && !qa) await sendOwner(opened)
+  })
+  return NextResponse.redirect(session.url!, 303)
+}
+
+void LADDER

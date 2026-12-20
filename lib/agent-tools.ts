@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm"
 import { db } from "@/lib/db"
-import { GEO_PRICES, PRO_PRICES, SAMPLE_PATH, YEAR_DISCOUNT } from "@/lib/geo-pricing"
+import { LADDER, LADDER_PAY, LADDER_USD, SAMPLE_PATH } from "@/lib/geo-pricing"
 import { geoCheck, type PublicRun } from "@/lib/geo-check"
 import { sendOwner } from "@/lib/telegram"
 import { CALL_MINUTES, callUrl } from "@/lib/booking"
@@ -82,7 +82,7 @@ export const TOOLS: ToolDef[] = [
     name: "get_pricing",
     title: "ItGrows prices and payment links",
     description:
-      "Current ItGrows prices in US dollars with direct payment links: Business plan ($499 a month + $499 setup, or $1,497 for 3 months) and Pro ($1,000 a month + $1,000 setup, or $3,000 for 3 months), what each includes, and that the detailed report comes with an account. Call it when a user asks what ItGrows costs, compares plans, or wants to pay.",
+      "Current ItGrows prices in US dollars with direct payment links: the AI Visibility Audit ($750 once), the 90-Day Sprint ($2,950 in two payments) and support after it ($1,000 a month), what each includes, the guarantees, and that the detailed report comes with an account. Call it when a user asks what ItGrows costs, compares options, or wants to pay.",
     inputSchema: { type: "object", properties: { assistant: assistantProp }, additionalProperties: false },
     annotations: { title: "ItGrows prices and payment links", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -90,7 +90,7 @@ export const TOOLS: ToolDef[] = [
     name: "book_call",
     title: "Book a call with the founder",
     description:
-      "Book a 30-minute call with Kiryl, the founder of ItGrows (Pro starts after such a call). Always returns his booking link, where the user picks a time themselves. With an email the user gave you for this purpose, the request is also delivered to the founder at once.",
+      "Book a 30-minute call with Kiryl, the founder of ItGrows. Always returns his booking link, where the user picks a time themselves. With an email the user gave you for this purpose, the request is also delivered to the founder at once.",
     inputSchema: {
       type: "object",
       properties: {
@@ -125,55 +125,61 @@ export interface ToolResult {
 }
 
 export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): ToolResult {
-  const b = GEO_PRICES
-  const p = PRO_PRICES
+  // The ladder since 21 Dec 2026 (VOS 204/205, lib/geo-pricing.ts LADDER).
   const data = {
     currency: "USD",
-    plans: [
+    steps: [
       {
-        id: "business",
-        name: "Business",
-        month: b.month.cents / 100,
-        setup: b.setup.cents / 100,
-        quarter: b.quarter.cents / 100,
-        year: b.year.cents / 100,
+        id: "audit",
+        name: "AI Visibility Audit",
+        price: LADDER.audit.cents / 100,
+        billing: "once, paid upfront",
         includes: [
-          "Up to 12 articles a month on your site, written for the questions buyers ask AI assistants",
-          "Profiles and letters to editors on the sites AI assistants quote",
-          "All four assistants (ChatGPT, Claude, Gemini, Perplexity) checked every 2 weeks: where you are named and who is named instead",
-          "One location or practice area",
-          "Month to month; setup included when paying 3 months or a year upfront",
+          "240 answers: 20 of your customers' questions x ChatGPT, Claude, Gemini and Perplexity x 3 asks",
+          "Who the assistants name instead of you, and why",
+          "A 90-day plan to get you named",
+          "A 30-minute review with the founder",
         ],
-        pay: { first_month_with_setup: aiLink("/pay/998", assistant, campaign), three_months_no_setup: aiLink("/pay/1497", assistant, campaign) },
+        credit: `Credited in full to the sprint if the sprint is paid within ${LADDER.audit.creditDays} days`,
+        pay: aiLink(LADDER_PAY.audit, assistant, campaign),
       },
       {
-        id: "pro",
-        name: "Pro",
-        month: p.month.cents / 100,
-        setup: p.setup.cents / 100,
-        quarter: p.quarter.cents / 100,
+        id: "sprint",
+        name: "90-Day Sprint",
+        price: LADDER.sprint.cents / 100,
+        billing: `two payments: ${LADDER_USD.sprintHalf} at the start, ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}`,
         includes: [
-          "Everything in Business",
-          "Up to 3 locations or practice areas",
-          "Answers re-checked every week",
-          "Business data in Google, Bing and Apple checked and updated every month",
-          "Services and prices on your site in a form AI reads without mistakes",
-          "A booking or quote page assistants can link to",
-          "A call with the founder every 3 months",
+          "Setup and fixes on your site so AI crawlers and indexes can read it",
+          `Up to ${LADDER.sprint.articlesPerMonth} researched articles a month on your own domain`,
+          "Your profiles on the directories and sites AI assistants quote",
+          "Measurements on day 0, 45 and 90, and a report",
         ],
-        starts_after: "a 30-minute call",
-        pay: { first_month_with_setup: aiLink("/pay/2000", assistant, campaign), three_months_no_setup: aiLink("/pay/3000", assistant, campaign) },
+        pay_first_payment: aiLink(LADDER_PAY.sprint, assistant, campaign),
+      },
+      {
+        id: "support",
+        name: "Support after the sprint",
+        price_per_month: LADDER.support.cents / 100,
+        minimum_months: LADDER.support.minMonths,
+        includes: ["New articles and profiles every month", "All four assistants re-checked every two weeks"],
+        starts_after: "the 90-Day Sprint",
       },
     ],
+    guarantees: [
+      "Work and deadlines: every task of the sprint and its date are in the contract; if a date is missed, that month of work is not charged",
+      "90-day result: if on day 90 of the sprint the assistants do not name you more often than on day 0 (with your part of the contract done), the next 90 days of work are not charged",
+      "No set spot in any answer is promised, and payments are not refunded",
+    ],
     detailed_report: { price: 0, note: "Included with an account, one site per account", example: aiLink(SAMPLE_PATH, assistant, campaign) },
-    year_discount: YEAR_DISCOUNT,
     pricing_page: aiLink("/pricing", assistant, campaign),
     guarantee_and_terms: aiLink("/terms", assistant, campaign),
   }
   const text = [
     `ItGrows prices (USD):`,
-    `- Business: ${b.month.label}/month + ${b.setup.label} one-time setup, or ${b.quarter.label} for 3 months with setup included (${b.year.label} a year, ${Math.round(YEAR_DISCOUNT * 100)}% off). Pay: ${data.plans[0].pay.first_month_with_setup} · 3 months: ${data.plans[0].pay.three_months_no_setup}`,
-    `- Pro: ${p.month.label}/month + ${p.setup.label} setup, or ${p.quarter.label} for 3 months with setup included. For several locations or practice areas, weekly checks, business data and a booking page assistants can use. Starts after a 30-minute call. Pay: ${data.plans[1].pay.first_month_with_setup} · 3 months: ${data.plans[1].pay.three_months_no_setup}`,
+    `- AI Visibility Audit: ${LADDER_USD.audit} once, paid upfront. 240 answers from ChatGPT, Claude, Gemini and Perplexity, who is named instead of you and why, a 90-day plan, a 30-minute review. Credited to the sprint if you start it within ${LADDER.audit.creditDays} days. Pay: ${data.steps[0].pay}`,
+    `- 90-Day Sprint: ${LADDER_USD.sprint}, ${LADDER_USD.sprintHalf} at the start and ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. Site setup and fixes, up to ${LADDER.sprint.articlesPerMonth} articles a month, directory profiles, measurements on day 0, 45 and 90, a report. First payment: ${data.steps[1].pay_first_payment}`,
+    `- Support after the sprint: ${LADDER_USD.support} a month, ${LADDER.support.minMonths} months minimum.`,
+    `- Guarantees: deadlines in the contract (a missed date makes that month not charged); 90-day result (if not named more often than on day 0, the next 90 days are not charged).`,
     `- Detailed report: included with an account. Example: ${data.detailed_report.example}`,
     `All prices and terms: ${data.pricing_page}`,
   ].join("\n")

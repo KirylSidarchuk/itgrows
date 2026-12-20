@@ -27,7 +27,7 @@ async function load(cs: string | undefined): Promise<Stripe.Checkout.Session | n
   if (!cs || !SESSION.test(cs) || !process.env.STRIPE_SECRET_KEY) return null
   try {
     const s = await new Stripe(process.env.STRIPE_SECRET_KEY).checkout.sessions.retrieve(cs)
-    return s.metadata?.plan === "geo_direct" ? s : null
+    return s.metadata?.plan === "geo_direct" || s.metadata?.plan === "geo_ladder" ? s : null
   } catch {
     return null
   }
@@ -58,6 +58,21 @@ export default async function Welcome({ searchParams }: { searchParams: Promise<
         <h1 className="text-2xl sm:text-3xl font-extrabold">{m.processingTitle}</h1>
         <p className="mt-3 text-slate-700">{m.processingLead}</p>
         <p className="mt-6 text-sm text-slate-600">{m.pageQuestions}</p>
+      </Shell>
+    )
+  }
+
+  // The ladder (21 Dec 2026): no account opens by itself; Kiryl writes within one business day.
+  if (session && session.metadata?.plan === "geo_ladder") {
+    return (
+      <Shell lang={locale}>
+        <h1 className="text-2xl sm:text-3xl font-extrabold">{m.title}</h1>
+        <p className="mt-3 text-lg text-slate-700">{m.ladderLead}</p>
+        <a href={callUrl("paid")} target="_blank" rel="noopener" className="inline-block mt-6 font-semibold text-violet-700 hover:underline">
+          {m.call}
+        </a>
+        <p className="mt-6 text-sm text-slate-600">{m.pageQuestions}</p>
+        <p className="mt-2 text-xs text-slate-500">{m.charge}</p>
       </Shell>
     )
   }

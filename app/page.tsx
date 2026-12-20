@@ -14,7 +14,7 @@ import { ORGANIZATION } from "@/lib/entity"
 import { noteCrawler } from "@/lib/crawler-log"
 import { geoIncluded } from "./business/GeoSections"
 import PricingPlans from "./business/PricingPlans"
-import { SAMPLE_PATH, YEAR_DISCOUNT, geoPriceLabels } from "@/lib/geo-pricing"
+import { LADDER, SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
 import { visitorPrice } from "@/lib/geo-price-server"
 import PriceScope from "@/components/geo/PriceScope"
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher"
@@ -81,18 +81,16 @@ export default async function Home() {
   const g = t(locale, growthGuarantee)
   const v = t(locale, homeV2)
   void noteCrawler(localePath(locale, "/"))
-  // The yearly discount: "20%" in English, "20 %" in German and French.
-  const yearOff = formatNumber(locale, YEAR_DISCOUNT, { style: "percent", maximumFractionDigits: 0 })
-  const { prices: P } = await visitorPrice()
-  const labels = geoPriceLabels(locale, P)
-  const FAQ = m.faq({ sample: localePath(locale, SAMPLE_PATH), ...labels, yearOff })
+  // The ladder since 21 Dec 2026 (VOS 204/205, lib/geo-pricing.ts LADDER): the same for every visitor.
+  const L = ladderLabels(locale)
+  const FAQ = m.faq({ sample: localePath(locale, SAMPLE_PATH), ...L })
   // 09.12.2026 rebuild (7_funnel.md part 4): six questions on the page, in this order; every question stays in the
   // FAQPage data (these six first, then the rest of the full list) and on /pricing.
   const FAQ_TOP: { q: string; a: string; source?: string }[] = [
     { q: FAQ[1].q, a: FAQ[1].a + m.faqNoBuy },
     { q: m.faqLegitQ, a: m.faqLegitA },
     { q: m.faqFastQ, a: m.faqFastA },
-    { q: m.faqCostQ, a: m.faqCostA(labels.month, labels.setup, labels.quarter) },
+    { q: m.faqCostQ, a: m.faqCostA(L.audit, L.sprint, L.support) },
     { q: m.faqWorkQ, a: `${m.faqWorkPre} ${g.line} ${m.faqWorkPost}` },
     { q: m.faqClaimQ, a: m.faqClaimA },
   ]
@@ -140,22 +138,9 @@ export default async function Home() {
         provider: { "@id": ORGANIZATION["@id"] },
         offers: [
           { "@type": "Offer", name: m.offerReport, price: "0", priceCurrency: "USD", url: pricingUrl },
-          recurring(m.offerPlan, P.month.cents, 1, "MON"),
-          {
-            "@type": "Offer",
-            name: m.offerSetup,
-            price: amount(P.setup.cents),
-            priceCurrency: "USD",
-            url: pricingUrl,
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price: amount(P.setup.cents),
-              priceCurrency: "USD",
-              priceComponentType: "https://schema.org/ActivationFee",
-            },
-          },
-          recurring(m.offerQuarter, P.quarter.cents, 3, "MON"),
-          recurring(m.offerYear(yearOff), P.year.cents, 1, "ANN"),
+          { "@type": "Offer", name: m.offerAudit, price: amount(LADDER.audit.cents), priceCurrency: "USD", url: pricingUrl },
+          { "@type": "Offer", name: m.offerSprint, price: amount(LADDER.sprint.cents), priceCurrency: "USD", url: pricingUrl },
+          recurring(m.offerSupport, LADDER.support.cents, 1, "MON"),
         ],
       },
       {
@@ -216,7 +201,7 @@ export default async function Home() {
             <AiLogos className="mt-3 sm:mt-4" />
             <AnswerExample asks={v.exAsks} missing={v.exMissing} note={v.exNote} />
             <AuditForm />
-            <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(labels.month)}</p>
+            <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(L.audit)}</p>
             <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
                 {v.proof}
