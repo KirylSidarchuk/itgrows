@@ -20,7 +20,7 @@
 import { callUrl } from "@/lib/booking"
 import { createContext, useContext, useEffect, useState } from "react"
 import { ENGINE_ICONS } from "../../engine-icons"
-import { YEAR_DISCOUNT, type GeoInterval, type GeoPrices } from "@/lib/geo-pricing"
+import { YEAR_DISCOUNT, type GeoInterval, type GeoPrices, LADDER, LADDER_USD } from "@/lib/geo-pricing"
 import { usePlanPrices } from "@/components/geo/PriceProvider"
 import { listQuestions } from "@/lib/geo-list-question"
 import { useT } from "@/components/i18n/LocaleProvider"
@@ -1879,7 +1879,7 @@ export function YourPlan({
           {/* The offer comes right under the summary, not after every step. */}
           {!client && (
             <div className="mt-4 rounded-xl bg-[#1b1916] text-white p-5 sm:p-6">
-              <p className="font-extrabold text-lg">{steps.length > 0 ? "We do every step below on the plan" : "We do all of this on the plan"}</p>
+              <p className="font-extrabold text-lg">{steps.length > 0 ? "We do every step below in a 90-day sprint" : "We do all of this in a 90-day sprint"}</p>
               <p className="text-sm text-white/80 mt-1.5 leading-relaxed">
                 The articles, the fixes and the places the assistants quote, for {sample ? "your site" : site.domain}; and every two weeks all 20
                 questions put to all 4 assistants, 3 times each, so you see what moved and we push wherever you&apos;re still missing.
@@ -1897,29 +1897,19 @@ export function YourPlan({
                   <span className="text-white/60">First step we take:</span> <b className="text-white">{nextStep}</b>
                 </p>
               )}
-              <p className="text-sm sm:text-base font-bold text-white mt-3">In 90 days, AI assistants will name you more often than on the day we start. If not, we keep working and you pay nothing until they do.*</p>
+              <p className="text-sm sm:text-base font-bold text-white mt-3">If on day 90 of the sprint AI assistants don&apos;t name you more often than on day 0, the next 90 days of work are on us.*</p>
               <div data-attention="report-price" className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                {p && setupWon ? (
-                  <p className="flex-1 text-sm text-white/80">
-                    <b className="text-white tabular-nums">{p.month.label}</b> a month. Your launch reward includes the one-time {p.setup.label} setup. 3 months upfront
-                    (<b className="text-white tabular-nums">{p.quarter.label}</b>) or a year (<b className="text-white tabular-nums">{p.year.label}</b>, {yearOff}) come without setup too.
-                  </p>
-                ) : p ? (
-                  <p className="flex-1 text-sm text-white/80">
-                    <b className="text-white tabular-nums">{p.month.label}</b> a month plus a one-time {p.setup.label} setup. The setup is included with
-                    3 months upfront (<b className="text-white tabular-nums">{p.quarter.label}</b>) or a year (<b className="text-white tabular-nums">{p.year.label}</b>, {yearOff}).
-                  </p>
-                ) : (
-                  <p className="flex-1 text-sm text-white/80">
-                    By the month plus a one-time setup; the setup is included with 3 months upfront or a year ({yearOff}).{" "}
-                    You see your price on the next page.
-                  </p>
-                )}
+                {/* The ladder since 21 Dec 2026 (VOS 204/205), the same for everyone. */}
+                <p className="flex-1 text-sm text-white/80">
+                  Start with the AI Visibility Audit, <b className="text-white tabular-nums">{LADDER_USD.audit}</b> (credited to the sprint within{" "}
+                  {LADDER.audit.creditDays} days). The 90-Day Sprint is <b className="text-white tabular-nums">{LADDER_USD.sprint}</b> in two payments; support
+                  after it {LADDER_USD.support} a month.
+                </p>
                 <a
                   href={planHref}
                   className="w-full sm:w-auto inline-flex justify-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-bold"
                 >
-                  {sample ? "See the plan" : "Start the plan"}
+                  {sample ? "See prices" : "Order the audit"}
                 </a>
               </div>
               <div className="mt-3 flex flex-col sm:flex-row gap-2.5">
@@ -2003,8 +1993,8 @@ export function YourPlan({
 export function GuaranteeFootnote() {
   return (
     <p className="text-xs text-slate-500">
-      * Growth guarantee: counted on your day-0 questions, 4 assistants, 3 asks each — the average of the last two measurements before day 90
-      against day 0. If it is not higher, we keep working at no extra cost until it is. Conditions:{" "}
+      * Result guarantee of the 90-Day Sprint: counted on your day-0 questions, 4 assistants, 3 asks each — the average of the last two
+      measurements before day 90 against day 0. If it is not higher, the next 90 days of work are on us. Conditions:{" "}
       <a href="/terms#growth-guarantee" className="underline">
         Terms
       </a>
