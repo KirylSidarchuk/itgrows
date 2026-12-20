@@ -48,7 +48,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     }
   }
   const [saved] = await db.update(personFit).set(set).where(eq(personFit.token, token)).returning()
-  if (final) {
+  // Test links (label "test:…") go through the whole flow without waking Kiryl in Telegram.
+  if (final && !row.label.startsWith("test:")) {
     const again = row.stage === "submitted" ? " (исправленные ответы)" : ""
     notifyOwner(
       `Подбор бизнеса: пришла анкета, ${row.label}${again}, ответов ${countFilled(answers)}. Venture OS заведёт задание на разбор.`,
