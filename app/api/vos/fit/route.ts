@@ -37,7 +37,9 @@ export async function POST(req: NextRequest) {
   const label = String(body.label ?? "").trim().slice(0, 120)
   if (!label) return NextResponse.json({ error: "label required" }, { status: 400 })
   await ensureTable()
-  const token = randomBytes(12).toString("base64url")
+  // Starts with a letter or digit: a leading "-" would read as an option in the VOS command line.
+  let token = randomBytes(12).toString("base64url")
+  while (!/^[A-Za-z0-9]/.test(token)) token = randomBytes(12).toString("base64url")
   await db.insert(personFit).values({ token, label })
   return NextResponse.json({ token, url: `https://www.itgrows.ai/fit/${token}` })
 }
