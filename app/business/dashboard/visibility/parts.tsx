@@ -394,7 +394,7 @@ export function Hero({ report }: { report: Report }) {
         </figure>
       )}
       {l.kind !== "weekly" && !noPlanTalk && (
-        <p className="text-xs text-slate-500 mt-3">On the plan, every check (once every two weeks) is compared with this starting point.</p>
+        <p className="text-xs text-slate-500 mt-3">In the sprint, every measurement (day 0, 45 and 90) is compared with this starting point.</p>
       )}
     </section>
   )
@@ -2097,9 +2097,7 @@ function MethodNote({ questions, engines, samples }: { questions: number; engine
       <p className="mt-2">
         The same customer questions every time, none with your name, in your customers&apos; language (with the city and country for a local
         business), asked to ChatGPT, Claude, Gemini and Perplexity with web search on. This report: {questions} questions × {engines} assistants,{" "}
-        {samples === 1 ? "each asked once" : `${samples} asks each`} ({questions * engines * samples} answers). On the plan every question is asked 3 times,
-        every two weeks.
-      </p>
+        {samples === 1 ? "each asked once" : `${samples} asks each`} ({questions * engines * samples} answers). In the audit and the sprint every question is asked 3 times. </p>
       <p className="mt-2">
         A question counts for an assistant when at least one of its answers names you or links to your site, so the score is out of{" "}
         {questions * engines}. Reports are compared only when measured the same way. Answers vary from ask to ask, so judge by the average of two

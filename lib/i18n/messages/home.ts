@@ -142,7 +142,7 @@ const en = {
     },
     {
       q: "Which assistants do you cover?",
-      a: "ChatGPT, Claude, Gemini and Perplexity. We ask each one through its own API with web search on, the way your customers get their answers. On the plan every question is asked three times, because answers vary; the detailed report asks each question once.",
+      a: "ChatGPT, Claude, Gemini and Perplexity. We ask each one through its own API with web search on, the way your customers get their answers. In the audit and the sprint every question is asked three times, because answers vary; the detailed report asks each question once.",
     },
     {
       q: "What does the detailed report cost?",
@@ -297,7 +297,7 @@ export default defineMessages(en, {
       },
       {
         q: "Welche Assistenten decken Sie ab?",
-        a: "ChatGPT, Claude, Gemini und Perplexity. Wir fragen jeden über seine eigene API mit aktivierter Websuche, so wie Ihre Kunden ihre Antworten bekommen. Im Plan stellen wir jede Frage dreimal, weil die Antworten schwanken; der ausführliche Bericht stellt jede Frage einmal.",
+        a: "ChatGPT, Claude, Gemini und Perplexity. Wir fragen jeden über seine eigene API mit aktivierter Websuche, so wie Ihre Kunden ihre Antworten bekommen. Im Audit und im Sprint stellen wir jede Frage dreimal, weil die Antworten schwanken; der ausführliche Bericht stellt jede Frage einmal.",
       },
       {
         q: "Was kostet der ausführliche Bericht?",
@@ -451,7 +451,7 @@ export default defineMessages(en, {
       },
       {
         q: "Quels assistants couvrez-vous ?",
-        a: "ChatGPT, Claude, Gemini et Perplexity. Nous interrogeons chacun via sa propre API avec la recherche web activée, comme vos clients obtiennent leurs réponses. Avec l’abonnement, chaque question est posée trois fois, car les réponses varient ; le rapport détaillé pose chaque question une fois.",
+        a: "ChatGPT, Claude, Gemini et Perplexity. Nous interrogeons chacun via sa propre API avec la recherche web activée, comme vos clients obtiennent leurs réponses. Dans l’audit et le sprint, chaque question est posée trois fois, car les réponses varient ; le rapport détaillé pose chaque question une fois.",
       },
       {
         q: "Combien coûte le rapport détaillé ?",
@@ -605,7 +605,7 @@ export default defineMessages(en, {
       },
       {
         q: "¿Qué asistentes cubren?",
-        a: "ChatGPT, Claude, Gemini y Perplexity. Preguntamos a cada uno a través de su propia API con la búsqueda web activada, igual que sus clientes obtienen sus respuestas. Con el plan hacemos cada pregunta tres veces, porque las respuestas varían; el informe detallado hace cada pregunta una vez.",
+        a: "ChatGPT, Claude, Gemini y Perplexity. Preguntamos a cada uno a través de su propia API con la búsqueda web activada, igual que sus clientes obtienen sus respuestas. En la auditoría y el sprint hacemos cada pregunta tres veces, porque las respuestas varían; el informe detallado hace cada pregunta una vez.",
       },
       {
         q: "¿Cuánto cuesta el informe detallado?",
@@ -759,7 +759,7 @@ export default defineMessages(en, {
       },
       {
         q: "С какими ассистентами вы работаете?",
-        a: "ChatGPT, Claude, Gemini и Perplexity. Мы спрашиваем каждого через его собственный API с включённым веб-поиском — так же, как ответы получают ваши клиенты. По подписке каждый вопрос задаётся три раза, потому что ответы меняются; подробный отчёт задаёт каждый вопрос один раз.",
+        a: "ChatGPT, Claude, Gemini и Perplexity. Мы спрашиваем каждого через его собственный API с включённым веб-поиском — так же, как ответы получают ваши клиенты. В аудите и спринте каждый вопрос задаётся три раза, потому что ответы меняются; подробный отчёт задаёт каждый вопрос один раз.",
       },
       {
         q: "Сколько стоит подробный отчёт?",
