@@ -22,6 +22,8 @@ function deClause(): string {
 }
 
 const EN_RULES: [RegExp, () => string][] = [
+  // The comparison tables label our old plan "Business:"; the ladder has no Business plan.
+  [/\bBusiness: (?=\$499 a month)/g, () => "ItGrows: "],
   [
     /\$499 a month(?:, month to month,)? (?:plus|\+) (?:a one-time )?\$499 setup(?:[;,]? (?:(?:the setup|it) is (?:free|included)|(?:setup )?free) (?:with|when you pay) \$1,497 for 3 months(?: paid)?(?: upfront)? or \$4,788 (?:for )?a year(?: \(\$399 a month(?:, 20% off)?\))?)?/g,
     enClause,

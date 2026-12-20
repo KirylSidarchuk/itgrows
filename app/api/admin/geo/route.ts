@@ -132,7 +132,7 @@ export async function GET(req: NextRequest) {
     .map((d) => `<a href="?${tokenQs}days=${d}">${d}d</a>`)
     .join("")}</span></div>
 
-<h2>The $499 product — /business</h2>
+<h2>The GEO product (audit, sprint, support) — /business</h2>
 <p class="q">Left to right is the funnel. Each number is what a stranger did, in order.</p>
 <div class="funnel">
  ${step(realCount, "put their domain in the free check")}

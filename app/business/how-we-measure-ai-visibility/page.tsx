@@ -44,7 +44,7 @@ const RULES: { k: string; v: string }[] = [
   },
   {
     k: "Asks",
-    v: "On the plan every question goes to every assistant 3 times: 240 answers per count, every two weeks. The detailed report asks each question once: 80 answers. Our own sites are counted with one ask on scheduled counts, and compared only with other one-ask counts.",
+    v: "In the audit and the sprint every question goes to every assistant 3 times: 240 answers per count. The detailed report asks each question once: 80 answers. Our own sites are counted with one ask on scheduled counts, and compared only with other one-ask counts.",
   },
   {
     k: "Named",
@@ -70,7 +70,7 @@ const ENGINES: { a: string; how: string }[] = [
 const LIMITS = [
   "The consumer apps can differ from the API: another model behind the same name, the user's memory and history, the user's location. We ask as a new user with no memory.",
   "Assistants decide whether to search. In our November counts the ChatGPT model searched the web in 46% of its answers; an answer from memory changes slowly, whatever is published.",
-  "One count is a sample. The same question asked twice can name different businesses, which is why the plan asks 3 times and growth is judged on two counts.",
+  "One count is a sample. The same question asked twice can name different businesses, which is why the audit and the sprint ask 3 times and growth is judged on two counts.",
   "Named is not the same as recommended first. We count whether the business is in the answer, not its position or the tone around it.",
   "We count names, not visits. Assistants answer in place, so an answer that names a business often sends no click at all.",
   "Twenty questions are a sample of what customers ask. We choose them for buying intent, and keep them fixed so the count stays comparable.",
@@ -79,7 +79,7 @@ const LIMITS = [
 const FAQ: QA[] = [
   {
     q: "How do you measure whether ChatGPT recommends a business?",
-    a: "We ask ChatGPT, through OpenAI's API with web search available, the 20 questions the business's customers ask, 3 times each on the plan, and count the answers whose text names the business or links to its site. The same questions go to Claude, Gemini and Perplexity. The score is how many of the 80 question-and-assistant pairs name the business at least once.",
+    a: "We ask ChatGPT, through OpenAI's API with web search available, the 20 questions the business's customers ask, 3 times each in the audit and the sprint, and count the answers whose text names the business or links to its site. The same questions go to Claude, Gemini and Perplexity. The score is how many of the 80 question-and-assistant pairs name the business at least once.",
   },
   {
     q: "Why do you measure ChatGPT through the API and not chatgpt.com?",
@@ -220,16 +220,25 @@ export default async function HowWeMeasurePage() {
             from the home page's footnote. */}
         <section id="home-results" className={`${card} scroll-mt-20`}>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">The results on our home page</h2>
+          {/* 21.12.2026 (coordinator, Kiryl «Да, ставь»): the cases from the data of 19.12; firma-ausland is no longer shown. */}
           <ul className="mt-3 space-y-2 text-slate-700 leading-relaxed list-disc pl-5">
             <li>
-              Orthopedic clinic, Bonn: impressions in Google&rsquo;s AI answers (Google Search Console) went from 181 to 3,928 in 28 days.
-              Our first article went live on 29 October. The practice is shown without its name.
+              Orthopedic clinic, Bonn: impressions in Google&rsquo;s AI answers (Google Search Console, Generative AI features) went from 176 in
+              1&ndash;28 October to 13,148 in 16 November&ndash;13 December, two windows of 28 days. Our first article went live on 29 October.
+              Named in 12 of 80 AI answers on 20 October and in 28 of 80 on 16 December (3 runs each). Microsoft Copilot cited the site 250 times
+              from 20 November to 19 December (Bing Webmaster Tools, AI Performance), and none before November. The practice is shown without its
+              name.
             </li>
-            <li>firma-ausland.de: named in 8 of 80 AI answers at the start and in 17 of 80 later, counted the way this page describes.</li>
-            <li>FreightSizer is our own product: 2 new business customers in one month, both from ChatGPT.</li>
             <li>
-              Data to 23 November 2026. Rising numbers follow the start of our work; search demand and Google&rsquo;s own changes also move
-              them.
+              MagiScan (our own app): Google impressions (web search) went from 9,828 in 28 September&ndash;25 October to 48,517 in 16
+              November&ndash;13 December, and clicks from 505 to 1,056 in the same windows. Its blog was rebuilt on 26 October. Named in 6 of 80
+              AI answers on 7 November and in 28 of 80 on 19 December (1 run each).
+            </li>
+            <li>Plastic surgery clinic, Germany: named in 10 of 80 AI answers at the start and in 27 of 80 later. Shown without its name.</li>
+            <li>FreightSizer is our own product: named in 18 of 80 AI answers on 23 October and in 28 of 80 on 5 December; 2 new business customers in one month, both from ChatGPT.</li>
+            <li>
+              Weekly charts sum Search Console&rsquo;s daily rows Monday to Sunday; a week is drawn only once it is over. Data to 19 December 2026.
+              Rising numbers follow the start of our work; search demand and Google&rsquo;s own changes also move them.
             </li>
           </ul>
         </section>
@@ -247,7 +256,7 @@ export default async function HowWeMeasurePage() {
           </Link>
           <Link href="/pricing" className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">Pricing →</span>
-            <span className="block text-sm text-slate-600 mt-1">One plan, done for you, with the growth guarantee.</span>
+            <span className="block text-sm text-slate-600 mt-1">Audit, 90-day sprint, support, with the guarantees.</span>
           </Link>
         </section>
 

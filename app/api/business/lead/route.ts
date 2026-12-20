@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
       from: "ItGrows.ai <noreply@itgrows.ai>",
       to: "kiryl.sidarchuk@gmail.com",
       replyTo: email,
-      subject: `[Business $499] ${website} — ${email}`,
+      subject: `[ItGrows lead] ${website} — ${email}`,
       html: `<p><strong>Name:</strong> ${esc(name) || "—"}</p>
 <p><strong>Email:</strong> ${esc(email)}</p>
 <p><strong>Website:</strong> ${esc(website)}</p>
