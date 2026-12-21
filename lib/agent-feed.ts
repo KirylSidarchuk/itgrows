@@ -54,7 +54,7 @@ export function serviceFeed() {
       item_id: "itgrows-ai-visibility-report",
       title: "ItGrows detailed AI visibility report (with an account)",
       description:
-        "20 questions your buyers ask, each put to ChatGPT, Claude, Gemini and Perplexity: whether your business is named, who is named instead, which sites the assistants cite, and the plan to change it. Included with an account, one site per account.",
+        "20 questions your buyers ask, each put to ChatGPT, Claude, Gemini and Perplexity: whether your business is named, who is named instead, and which sites the assistants cite. The 90-day plan comes with the audit. Included with an account, one site per account.",
       url: aiLink(SAMPLE_PATH, "other", "feed"),
       price: money(0),
       billing_interval: "once",

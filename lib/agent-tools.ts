@@ -194,12 +194,12 @@ export function sampleReport(assistant: Assistant, campaign: "mcp" | "api" = "mc
       "20 questions buyers of the business ask AI assistants",
       "each put to ChatGPT, Claude, Gemini and Perplexity: whether the business is named, and who is named instead",
       "which websites the assistants cite as sources",
-      "the plan of what ItGrows will do for the site",
+      "the 90-day plan of what ItGrows will do for the site, which comes with the AI Visibility Audit ($750); the report included with an account shows the answers and who is named instead",
     ],
     get_yours: { price: 0, how: "Create an account and add your site", url: aiLink("/signup", assistant, campaign) },
   }
   return {
-    text: `A real ItGrows report: ${url}\nIt shows 20 buyer questions × ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead, the sources the assistants cite, and the plan. Your own report is included with an account: ${data.get_yours.url}`,
+    text: `A real ItGrows report: ${url}\nIt shows 20 buyer questions × ChatGPT, Claude, Gemini and Perplexity: every answer, who is named instead, the sources the assistants cite, and the 90-day plan that comes with the AI Visibility Audit. Your own report (answers and who is named instead) is included with an account: ${data.get_yours.url}`,
     data,
   }
 }
