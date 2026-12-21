@@ -29,6 +29,24 @@ const EN_RULES: [RegExp, () => string][] = [
     enClause,
   ],
   [/\$499 plus a one-time \$499 setup/g, enClause],
+  // The comparison articles (itgrows-vs-*, geo-tools-compared) also described the old Business and Pro plans around
+  // the price. Each rule below is our own old wording, word for word; it is dropped or said the ladder's way.
+  [/\. Pro: \$1,000 a month plus a one-time \$1,000 setup, or \$3,000 for 3 months with the setup free/g, () => ""],
+  [/, or Pro at \$1,000 a month plus a one-time \$1,000 setup/g, () => ""],
+  [/every two weeks on Business,? (?:and )?every week on Pro/g, () => "on day 0, 45 and 90 of the sprint, then every two weeks on support"],
+  [/The Business plan covers one site\. /g, () => ""],
+  [
+    /Pro, for several locations or practice areas, adds up to 3 locations or practice areas, [^.<]*?a call with the founder every 3 months\./g,
+    () =>
+      `The ${LADDER.sprint.days}-Day Sprint covers setup and fixes on your site, up to ${LADDER.sprint.articlesPerMonth} researched articles a month on your domain, your profiles on the sites AI quotes, and measurements on day 0, 45 and 90; every task and its date are in the contract.`,
+  ],
+  [/a public price, month to month, instead of a custom package/g, () => "a public price and a fixed 90-day scope instead of a custom package"],
+  [/(?:<li>\s*|- )?you have several locations or practice areas and want weekly checks and a business ready for AI agents, which is our Pro plan;(?:\s*<\/li>|\n)?/g, () => ""],
+  [/; Pro for firms with several locations or practice areas\./g, () => "."],
+  [/ItGrows, our own product, is a \$499-a-month service that/g, () => {
+    const l = ladderLabels("en")
+    return `ItGrows, our own product, is a done-for-you service (a ${l.audit} audit, then a ${l.sprint} ${LADDER.sprint.days}-Day Sprint) that`
+  }],
 ]
 
 const DE_RULES: [RegExp, () => string][] = [
@@ -48,5 +66,7 @@ export function priceArticleText(text: string, prices?: GeoPrices): string {
   void prices
   let out = text
   for (const [re, make] of [...EN_RULES, ...DE_RULES]) out = out.replace(re, () => make())
+  // "growth guarantee" was the old plan's name for it; the sprint's guarantee is about the result on day 90.
+  out = out.replace(/\b(written|with a|our) growth guarantee/g, "$1 result guarantee")
   return out
 }

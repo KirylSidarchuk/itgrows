@@ -6,6 +6,7 @@ import { blogPosts } from "@/lib/db/schema"
 import { desc, eq, and, isNull } from "drizzle-orm"
 import CompanyLine from "@/components/CompanyLine"
 import { OG_GEO } from "@/lib/entity"
+import { priceArticleText } from "@/lib/geo-price-article"
 
 // revalidate 0 rather than a static build: a prerendered page never executes on request, so the
 // crawler telemetry below would record nothing — which is how the first attempt at measuring this
@@ -47,7 +48,7 @@ export default async function BusinessBlogPage() {
   const english = posts.filter((p) => p.lang !== "de")
 
   const card = (post: (typeof posts)[number], lang: "de" | "en") => {
-    const excerpt = stripHtml(post.content).slice(0, 150)
+    const excerpt = stripHtml(priceArticleText(post.content)).slice(0, 150)
     return (
       <Link
         key={post.id}
