@@ -75,6 +75,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // for is its referenceQuantity (UN/CEFACT MON = month, ANN = year).
 const amount = (cents: number) => (cents / 100).toFixed(2)
 
+const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/kiryl-sidarchuk/"
+
 export default async function Home() {
   const locale = await getLocale()
   const m = t(locale, homeMessages)
@@ -281,8 +283,15 @@ export default async function Home() {
             action; the question form stays one click away. */}
         <section id="apply" className={section} style={{ backgroundColor: "#ebe9e5" }}>
           <div className="max-w-[560px] mx-auto text-center">
-            <Image src="/founder-kiryl-green.jpg" alt={v.askName} width={112} height={112} className="mx-auto h-28 w-28 rounded-full object-cover object-top shadow-sm" />
-            <p className="mt-3 text-base font-bold">{v.askName}</p>
+            {/* Kiryl 21.12.2026: the name (and the photo) open his LinkedIn profile in a new tab. */}
+            <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener" className="inline-block">
+              <Image src="/founder-kiryl-green.jpg" alt={v.askName} width={112} height={112} className="mx-auto h-28 w-28 rounded-full object-cover object-top shadow-sm" />
+            </a>
+            <p className="mt-3 text-base font-bold">
+              <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener" className="hover:text-violet-700 hover:underline">
+                {v.askName}
+              </a>
+            </p>
             <p className="text-sm text-slate-600">{v.askRole}</p>
             <h2 className={`${h2} mt-6`}>{v.askH2}</h2>
             <p className="mt-3 mb-7 text-base sm:text-lg text-slate-600">{v.askLead}</p>
