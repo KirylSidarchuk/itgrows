@@ -11,6 +11,8 @@ import AboutItGrows from "@/components/geo/AboutItGrows"
 import { liveGuides, rankingGuides } from "@/components/geo/guide-data"
 import { guideAlternates, keepReadingCandidates } from "@/lib/geo-guides"
 import CompanyLine from "@/components/CompanyLine"
+import ListingIntake from "@/components/ListingIntake"
+import { BUSINESS_INTAKE_SLUGS } from "@/lib/listing-intake"
 import { priceArticleText } from "@/lib/geo-price-article"
 import { visitorPrice } from "@/lib/geo-price-server"
 import PriceScope from "@/components/geo/PriceScope"
@@ -300,6 +302,9 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
               }),
             }}
           />
+
+          {/* A ranking or comparison: companies write to us to be added or corrected (VOS 320). */}
+          {BUSINESS_INTAKE_SLUGS.has(slug) && <ListingIntake lang={lang} className="mt-10" />}
 
           {/* The reason this blog exists. */}
           <div className="mt-12 rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-8 text-center">

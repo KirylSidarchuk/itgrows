@@ -24,6 +24,7 @@ const PAGE_LASTMOD = {
   "/reddit": "2026-10-14",
   "/privacy": "2026-10-29",
   "/terms": "2026-10-30",
+  "/sponsored": "2026-12-22",
   // English-only pages of 26 Nov 2026 (ChatGPT visibility plan): the pricing page, our method, GEO for apps.
   "/pricing": "2026-11-26",
   "/business/how-we-measure-ai-visibility": "2026-11-26",
@@ -99,6 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     { url: "https://www.itgrows.ai/privacy", lastModified: D("/privacy"), changeFrequency: "yearly", priority: 0.3 },
     { url: "https://www.itgrows.ai/terms", lastModified: D("/terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: "https://www.itgrows.ai/sponsored", lastModified: D("/sponsored"), changeFrequency: "monthly", priority: 0.4 },
   ]
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({

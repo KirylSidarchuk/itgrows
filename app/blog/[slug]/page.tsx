@@ -1,4 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation"
+import ListingIntake from "@/components/ListingIntake"
+import { BLOG_INTAKE_SLUGS } from "@/lib/listing-intake"
 import { noteCrawler } from "@/lib/crawler-log"
 import { articleHref } from "@/lib/entry-attribution"
 import Link from "next/link"
@@ -344,6 +346,9 @@ export default async function BlogPostPage({
               allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, img: ["src", "alt", "class"], "*": ["class"] }
             }) }}
           />
+
+          {/* A ranking: companies write to us to be added or corrected (VOS 320). */}
+          {BLOG_INTAKE_SLUGS.has(slug) && <ListingIntake className="mt-10" />}
 
           {/* What to read next. The blog is the only surface bringing strangers in, so it has to
               lead somewhere; without this every article is a dead end. */}
