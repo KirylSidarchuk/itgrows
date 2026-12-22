@@ -18,6 +18,7 @@ export const BUSINESS_INTAKE_SLUGS: ReadonlySet<string> = new Set([
   "geo-tools-compared",
   "geo-agency-pricing-compared",
   "profound-alternatives",
+  "best-geo-agencies-in-canada",
   "peec-ai-vs-otterly-ai-vs-hikoo-vs-frontmost",
   "itgrows-vs-otterly-ai",
   "itgrows-vs-peec-ai",
