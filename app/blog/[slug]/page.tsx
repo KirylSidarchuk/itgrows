@@ -1,6 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation"
 import ListingIntake from "@/components/ListingIntake"
-import { BLOG_INTAKE_SLUGS } from "@/lib/listing-intake"
+import { BLOG_INTAKE_SLUGS, withCompanyAnchors } from "@/lib/listing-intake"
 import { noteCrawler } from "@/lib/crawler-log"
 import { articleHref } from "@/lib/entry-attribution"
 import Link from "next/link"
@@ -341,10 +341,10 @@ export default async function BlogPostPage({
           <div
             className="article-content"
             // The stored article starts with its own <h1>; the page already renders the title as one.
-            dangerouslySetInnerHTML={{ __html: sanitizeHtml(content.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, ""), {
+            dangerouslySetInnerHTML={{ __html: withCompanyAnchors(BLOG_INTAKE_SLUGS, slug, sanitizeHtml(content.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, ""), {
               allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2", "h3", "table", "thead", "tbody", "tr", "th", "td"]),
               allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, img: ["src", "alt", "class"], "*": ["class"] }
-            }) }}
+            })) }}
           />
 
           {/* A ranking: companies write to us to be added or corrected (VOS 320). */}

@@ -12,7 +12,7 @@ import { liveGuides, rankingGuides } from "@/components/geo/guide-data"
 import { guideAlternates, keepReadingCandidates } from "@/lib/geo-guides"
 import CompanyLine from "@/components/CompanyLine"
 import ListingIntake from "@/components/ListingIntake"
-import { BUSINESS_INTAKE_SLUGS } from "@/lib/listing-intake"
+import { BUSINESS_INTAKE_SLUGS, withCompanyAnchors } from "@/lib/listing-intake"
 import { priceArticleText } from "@/lib/geo-price-article"
 import { visitorPrice } from "@/lib/geo-price-server"
 import PriceScope from "@/components/geo/PriceScope"
@@ -288,7 +288,7 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
             className="article-content"
             dangerouslySetInnerHTML={{
               // The stored article starts with its own <h1>; the page already renders the title as one.
-              __html: sanitizeHtml(content.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, ""), {
+              __html: withCompanyAnchors(BUSINESS_INTAKE_SLUGS, slug, sanitizeHtml(content.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/i, ""), {
                 allowedTags: sanitizeHtml.defaults.allowedTags.concat([
                   "img", "h1", "h2", "h3", "table", "thead", "tbody", "tr", "th", "td",
                 ]),
@@ -299,7 +299,7 @@ export default async function BusinessBlogPostPage({ params }: { params: Promise
                   a: ["href", "name", "target", "rel"],
                   "*": ["class"],
                 },
-              }),
+              })),
             }}
           />
 
