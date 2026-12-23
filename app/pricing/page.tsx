@@ -33,7 +33,7 @@ export const dynamic = "force-dynamic"
 
 const TITLE = "Pricing: AI visibility audit and 90-day sprint | ItGrows"
 const L = ladderLabels("en")
-const PRICE_SENTENCE = `Start with an AI Visibility Audit for ${L.audit}, paid once and credited to the sprint if you start it within ${LADDER.audit.creditDays} days. The ${LADDER.sprint.days}-Day Sprint costs ${L.sprint}: ${L.sprintHalf} at the start and ${L.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. Support after the sprint is ${L.support} a month, ${LADDER.support.minMonths} months minimum.`
+const PRICE_SENTENCE = `Take an AI Visibility Audit on its own for ${L.audit}, paid once and credited to the sprint if you start it within ${LADDER.audit.creditDays} days. The ${LADDER.sprint.days}-Day Sprint includes the audit and costs ${L.sprint}: ${L.sprintHalf} at the start and ${L.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. Support after the sprint is ${L.support} a month, ${LADDER.support.minMonths} months minimum.`
 const DESCRIPTION = `ItGrows pricing: an AI Visibility Audit for ${L.audit} (240 answers from ChatGPT, Claude, Gemini and Perplexity, who is named instead of you, a 90-day plan), a 90-Day Sprint for ${L.sprint} in two payments, and support after it for ${L.support} a month. Deadlines in the contract and a 90-day result guarantee.`
 
 export const metadata: Metadata = {
@@ -156,9 +156,9 @@ export default async function PricingPage() {
 
   const lad = t("en", ladderMessages)
   const ways = [
-    { name: "1. Audit", price: `${LADDER_USD.audit} once`, note: `paid upfront, credited to the sprint within ${LADDER.audit.creditDays} days` },
-    { name: "2. 90-Day Sprint", price: `${LADDER_USD.sprint}`, note: `${LADDER_USD.sprintHalf} at the start, ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}` },
-    { name: "3. Support", price: `${LADDER_USD.support} a month`, note: `after the sprint, ${LADDER.support.minMonths} months minimum` },
+    { name: "Audit only", price: `${LADDER_USD.audit} once`, note: `paid upfront, credited to the sprint within ${LADDER.audit.creditDays} days` },
+    { name: "90-Day Sprint, audit included", price: `${LADDER_USD.sprint}`, note: `${LADDER_USD.sprintHalf} at the start, ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}` },
+    { name: "Support", price: `${LADDER_USD.support} a month`, note: `after the sprint, ${LADDER.support.minMonths} months minimum` },
   ]
 
   return (
@@ -171,7 +171,7 @@ export default async function PricingPage() {
         </nav>
         <section className="mt-3 text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">Pricing</p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Start with an audit. Then we do the work in 90 days.</h1>
+          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">The audit alone, or the 90-day sprint with the audit included.</h1>
           <p className="mt-4 text-slate-700 leading-relaxed">
             {PRICE_SENTENCE} The detailed report, our first look at your site, is included once you create an account.
           </p>

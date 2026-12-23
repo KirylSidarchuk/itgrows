@@ -654,7 +654,7 @@ const LADDER_PRODUCTS: Record<"audit" | "sprint" | "support", { name: string; de
   sprint: {
     name: "ItGrows 90-Day Sprint (installment)",
     description:
-      "One of two equal payments for the 90-Day Sprint: setup and site fixes, up to 12 articles a month on your domain, directory profiles, measurements on day 0, 45 and 90, and a report.",
+      "One of two equal payments for the 90-Day Sprint, the AI Visibility Audit included: setup and site fixes, up to 12 articles a month on your domain, directory profiles, measurements on day 0, 45 and 90, and a report.",
   },
   support: {
     name: "ItGrows Support (after the sprint)",

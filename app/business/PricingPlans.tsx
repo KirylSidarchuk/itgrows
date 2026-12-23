@@ -174,7 +174,7 @@ export default function PricingPlans({
             </Tick>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-violet-200">{l.auditCredit}</p>
+        <p className="mt-4 text-sm text-violet-200">{l.auditCredit(P.sprintLeft)}</p>
         <div className="mt-auto pt-6">
           <Go
             href={payHref(LADDER_PAY.audit, locale, site)}

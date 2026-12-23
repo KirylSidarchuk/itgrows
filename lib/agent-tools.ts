@@ -149,6 +149,7 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
         price: LADDER.sprint.cents / 100,
         billing: `two payments: ${LADDER_USD.sprintHalf} at the start, ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}`,
         includes: [
+          "The full AI Visibility Audit",
           "Setup and fixes on your site so AI crawlers and indexes can read it",
           `Up to ${LADDER.sprint.articlesPerMonth} researched articles a month on your own domain`,
           "Your profiles on the directories and sites AI assistants quote",
@@ -177,7 +178,7 @@ export function pricing(assistant: Assistant, campaign: "mcp" | "api" = "mcp"): 
   const text = [
     `ItGrows prices (USD):`,
     `- AI Visibility Audit: ${LADDER_USD.audit} once, paid upfront. 240 answers from ChatGPT, Claude, Gemini and Perplexity, who is named instead of you and why, a 90-day plan, a 30-minute review. Credited to the sprint if you start it within ${LADDER.audit.creditDays} days. Pay: ${data.steps[0].pay}`,
-    `- 90-Day Sprint: ${LADDER_USD.sprint}, ${LADDER_USD.sprintHalf} at the start and ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. Site setup and fixes, up to ${LADDER.sprint.articlesPerMonth} articles a month, directory profiles, measurements on day 0, 45 and 90, a report. First payment: ${data.steps[1].pay_first_payment}`,
+    `- 90-Day Sprint: ${LADDER_USD.sprint}, ${LADDER_USD.sprintHalf} at the start and ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. The audit is included. Site setup and fixes, up to ${LADDER.sprint.articlesPerMonth} articles a month, directory profiles, measurements on day 0, 45 and 90, a report. First payment: ${data.steps[1].pay_first_payment}`,
     `- Support after the sprint: ${LADDER_USD.support} a month, ${LADDER.support.minMonths} months minimum.`,
     `- Guarantees: deadlines in the contract (a missed date makes that month not charged); 90-day result (if not named more often than on day 0, the next 90 days are not charged).`,
     `- Detailed report: included with an account. Example: ${data.detailed_report.example}`,

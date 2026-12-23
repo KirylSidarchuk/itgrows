@@ -104,7 +104,7 @@ export default async function PartnerPage() {
             {p.audit}
             <span className="text-base font-semibold text-slate-500"> · {lad.auditTitle}</span>
           </p>
-          <p className="mt-1 text-sm text-slate-600">{lad.oneTime}. {lad.auditCredit}</p>
+          <p className="mt-1 text-sm text-slate-600">{lad.oneTime}. {lad.auditCredit(p.sprintLeft)}</p>
           <p className="mt-1 text-sm text-slate-600">
             {lad.sprintTitle}: {p.sprint} ({lad.sprintPay(p.sprintHalf)}) · {lad.supportTitle}: {p.support}
             {lad.perMonth}

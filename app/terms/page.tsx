@@ -195,7 +195,7 @@ export default function TermsPage() {
           </Section>
 
           <Section id="plan">
-            <p>Since 21 December 2026 AI visibility is sold in three steps, each for one site:</p>
+            <p>Since 21 December 2026 AI visibility is sold as follows, each for one site:</p>
             <List>
               <li>
                 <strong>AI Visibility Audit:</strong> {LADDER_USD.audit}, paid once upfront. 240 answers (20 of your customers&apos; questions, each asked 3 times to
@@ -204,7 +204,7 @@ export default function TermsPage() {
               </li>
               <li>
                 <strong>90-Day Sprint:</strong> {LADDER_USD.sprint}, paid in two equal payments: {LADDER_USD.sprintHalf} at the start and {LADDER_USD.sprintHalf} on
-                day {LADDER.sprint.secondPaymentDay}. It includes the setup of your site and its indexes (tested the way AI crawlers see it, what blocks them
+                day {LADDER.sprint.secondPaymentDay}. It includes the AI Visibility Audit described above, the setup of your site and its indexes (tested the way AI crawlers see it, what blocks them
                 fixed with you, Bing and Google set up), up to {LADDER.sprint.articlesPerMonth} researched articles a month on your own domain, your profiles on the
                 directories and sites the assistants quote, measurements on day 0, 45 and 90, and a report. The tasks and their dates are listed in
                 the contract we send when the sprint starts.

@@ -274,6 +274,8 @@ export function ladderLabels(locale: Locale) {
     audit: f(LADDER.audit.cents),
     sprint: f(LADDER.sprint.cents),
     sprintHalf: f(LADDER.sprint.installmentCents),
+    /** What is left of the sprint for someone who has paid for the audit. */
+    sprintLeft: f(LADDER.sprint.cents - LADDER.audit.cents),
     support: f(LADDER.support.cents),
   }
 }
@@ -289,8 +291,8 @@ export const LADDER_USD = {
 /** The ladder in one English paragraph: llms.txt, the agent tools, the articles' price sentences. */
 export const LADDER_SENTENCE =
   `ItGrows pricing: an AI Visibility Audit for ${LADDER_USD.audit}, paid once upfront (240 answers: 20 questions x 4 assistants ` +
-  `x 3 asks, who is named instead of you and why, a 90-day plan, a 30-minute review; credited to the sprint if the sprint ` +
-  `is paid within ${LADDER.audit.creditDays} days). A ${LADDER.sprint.days}-Day Sprint for ${LADDER_USD.sprint}: setup and site fixes, ` +
+  `x 3 asks, who is named instead of you and why, a 90-day plan, a 30-minute review), on its own for those who want only the diagnosis; credited in full if the sprint is paid within ` +
+  `${LADDER.audit.creditDays} days. A ${LADDER.sprint.days}-Day Sprint for ${LADDER_USD.sprint}, the audit included: setup and site fixes, ` +
   `up to ${LADDER.sprint.articlesPerMonth} articles a month on your domain, directory profiles, measurements on day 0, 45 and 90, ` +
   `and a report; paid ${LADDER_USD.sprintHalf} at the start and ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}. ` +
   `Support after the sprint: ${LADDER_USD.support} a month, ${LADDER.support.minMonths} months minimum. ` +
