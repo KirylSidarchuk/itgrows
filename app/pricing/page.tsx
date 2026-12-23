@@ -7,12 +7,9 @@ import PricingPlans from "../business/PricingPlans"
 import { geoIncluded } from "../business/GeoSections"
 import { ORGANIZATION, OG_GEO } from "@/lib/entity"
 import { noteCrawler } from "@/lib/crawler-log"
-import { LADDER, LADDER_USD, SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
+import { LADDER, SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
 import { t } from "@/lib/i18n/messages"
 import homeMessages from "@/lib/i18n/messages/home"
-import pricingPlans from "@/lib/i18n/messages/pricingPlans"
-import growthGuarantee from "@/lib/i18n/messages/growthGuarantee"
-import ladderMessages from "@/lib/i18n/messages/ladder"
 
 // /pricing, in English (26 Nov 2026, ChatGPT visibility plan of 25 Nov: the address answered 404 while the
 // nav says "Pricing"; assistants and people guess this address, and a page of its own can be indexed and
@@ -54,6 +51,17 @@ export const metadata: Metadata = {
 
 const card = "rounded-2xl bg-white border border-black/10 p-5 sm:p-7"
 
+// Only what the cards above do not say (23.12.2026, Kiryl: «проверь, что сайт не перегружен текстом»).
+const SPRINT_DETAILS = [
+  "Your site opened to AI crawlers and set up in Bing and Google",
+  "Every article is backed by 3–5 sources. You see it 2 days before it goes live and can edit or stop it",
+  "Profiles on the sites AI quotes, and letters to their editors",
+  "Blog hosting on your domain: one DNS record from you",
+  "The same questions counted on day 0, 45 and 90, so you see what moved",
+]
+// Said on the page already, or about another product.
+const SKIP = ["What does it cost?", "What does the detailed report cost?", "What is ItGrows?", "Who is this for?"]
+
 // The home page's answers on price and scope, in this order, found by their question.
 const FROM_HOME = [
   "What does it cost?",
@@ -66,10 +74,8 @@ const FROM_HOME = [
 
 function faq(): QA[] {
   const home = t("en", homeMessages).faq({ sample: SAMPLE_PATH, ...L })
-  const picked = FROM_HOME.map((q) => home.find((f) => f.q === q)).filter((f): f is QA => !!f)
-  const plan = t("en", pricingPlans)
+  const picked = FROM_HOME.filter((q) => !SKIP.includes(q)).map((q) => home.find((f) => f.q === q)).filter((f): f is QA => !!f)
   return [
-    ...picked.slice(0, 2),
     {
       q: "What if you miss a deadline?",
       a: "Every task of the sprint and its date are in the contract. If we miss a date, that month of work is on us. Payments are not refunded (itgrows.ai/terms).",
@@ -79,11 +85,10 @@ function faq(): QA[] {
       a: `Support runs month to month after the first ${LADDER.support.minMonths} months. You stop it with one email; it ends at the end of the month you have paid for.`,
     },
     { q: "Does one sprint cover more than one website?", a: "No: one sprint, one site. A second website is a second sprint, with its own questions and its own count." },
-    { q: "What is not included?", a: plan.notIncluded.replace(/^Not included:\s*/, "").replace(/^./, (c) => c.toUpperCase()) },
-    ...picked.slice(2),
+    ...picked,
     // 09.12.2026 rebuild (7_funnel.md part 4): "/" shows 6 questions and links here for the rest, so every other
     // question of the home page is here too (the LinkedIn ones live on /personal).
-    ...home.filter((f) => !picked.includes(f) && !/LinkedIn/.test(f.q)),
+    ...home.filter((f) => !picked.includes(f) && !SKIP.includes(f.q) && !/LinkedIn/.test(f.q)),
   ]
 }
 
@@ -108,8 +113,6 @@ const recurring = (name: string, cents: number, value: number, unitCode: "MON" |
 export default async function PricingPage() {
   void noteCrawler(PATH)
   const m = t("en", homeMessages)
-  const g = t("en", growthGuarantee)
-  const plan = t("en", pricingPlans)
   const included = geoIncluded("en")
   const items = faq()
 
@@ -154,13 +157,6 @@ export default async function PricingPage() {
     ],
   }
 
-  const lad = t("en", ladderMessages)
-  const ways = [
-    { name: "Audit only", price: `${LADDER_USD.audit} once`, note: `paid upfront, credited to the sprint within ${LADDER.audit.creditDays} days` },
-    { name: "90-Day Sprint, audit included", price: `${LADDER_USD.sprint}`, note: `${LADDER_USD.sprintHalf} at the start, ${LADDER_USD.sprintHalf} on day ${LADDER.sprint.secondPaymentDay}` },
-    { name: "Support", price: `${LADDER_USD.support} a month`, note: `after the sprint, ${LADDER.support.minMonths} months minimum` },
-  ]
-
   return (
     <ToolShell guaranteeFootnote>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -171,14 +167,10 @@ export default async function PricingPage() {
         </nav>
         <section className="mt-3 text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">Pricing</p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">The audit alone, or the 90-day sprint with the audit included.</h1>
-          <p className="mt-4 text-slate-700 leading-relaxed">
-            {PRICE_SENTENCE} The detailed report, our first look at your site, is included once you create an account.
+          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">The 90-day sprint, with the audit included.</h1>
+          <p className="mt-4 text-lg text-slate-700 leading-relaxed">
+            We do all the work for {L.sprint}. Need only the diagnosis? The audit alone is {L.audit}.
           </p>
-          <div className="mt-6 rounded-2xl border-2 border-violet-300 bg-white/70 px-5 py-4">
-            <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-violet-600">{g.label}</p>
-            <p className="mt-1 text-lg sm:text-xl font-extrabold leading-snug">{g.line}</p>
-          </div>
         </section>
       </div>
 
@@ -188,66 +180,32 @@ export default async function PricingPage() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
         <section className={card}>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">How you pay</h2>
-          <div className="mt-4 grid sm:grid-cols-3 gap-3">
-            {ways.map((w) => (
-              <div key={w.name} className="rounded-xl border border-black/10 bg-[#f7f6f4] p-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-violet-700">{w.name}</p>
-                <p className="mt-1 text-lg font-extrabold">{w.price}</p>
-                <p className="text-sm text-slate-600">{w.note}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-sm text-slate-600">
-            Prices in US dollars, the same for everyone. Card payment on Stripe; Magiscan Inc., the company that runs ItGrows, issues the invoice.
-          </p>
-        </section>
-
-        <section className={card}>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">What the sprint includes</h2>
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">What you get in the sprint</h2>
           <ul className="mt-4 space-y-2.5 text-sm sm:text-base">
-            {included.map((x) => (
+            {SPRINT_DETAILS.map((x) => (
               <li key={x} className="flex gap-2.5 leading-relaxed">
                 <span className="font-bold text-violet-600 shrink-0">✓</span>
                 <span>{x}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-slate-500">{plan.notIncluded}</p>
-        </section>
-
-        <section className={card}>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">{lad.guaranteesTitle}</h2>
-          <p className="mt-3 font-bold">{lad.workTitle}</p>
-          <p className="mt-1 text-sm text-slate-700 leading-relaxed">{lad.workText}</p>
-          <p className="mt-4 font-bold">{lad.resultTitle}</p>
-          <p className="mt-1 text-sm text-slate-700 leading-relaxed">{g.line}</p>
-          <p className="mt-2 text-sm text-slate-700 leading-relaxed">
-            It comes with the 90-Day Sprint. We count it the way we count everything: your day-0 questions, all four assistants,
-            the same number of asks every time. How that count works:{" "}
-            <Link href="/business/how-we-measure-ai-visibility" className="text-violet-700 font-semibold hover:underline">
-              how we measure AI visibility
-            </Link>
-            . Full conditions:{" "}
-            <Link href="/terms#growth-guarantee" className="text-violet-700 font-semibold hover:underline">
-              Terms
-            </Link>
-            .
+          <p className="mt-4 text-sm text-slate-500">
+            Prices in US dollars, the same for everyone. Card payment on Stripe; the invoice comes from Magiscan Inc., the company that runs ItGrows.
           </p>
         </section>
 
         <div id="faq" className="scroll-mt-20">
-          <Faq items={items} />
+          <Faq items={items} collapsed />
         </div>
 
         <section className="mt-10 grid sm:grid-cols-3 gap-4">
           <Link href={SAMPLE_PATH} className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">See a real report →</span>
-            <span className="block text-sm text-slate-600 mt-1">What the detailed report shows, on a real site.</span>
+            <span className="block text-sm text-slate-600 mt-1">What the audit shows, on a real site.</span>
           </Link>
           <Link href="/business/how-we-measure-ai-visibility" className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">How we measure →</span>
-            <span className="block text-sm text-slate-600 mt-1">20 questions, 4 assistants, the same count every two weeks.</span>
+            <span className="block text-sm text-slate-600 mt-1">20 questions, 4 assistants, the same count every time.</span>
           </Link>
           <Link href="/business/geo-for-apps" className={`${card} block hover:border-violet-300`}>
             <span className="block font-bold">GEO for apps →</span>

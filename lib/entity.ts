@@ -16,7 +16,7 @@ export const ENTITY_ONE_LINER =
 
 export const ENTITY_ABOUT = [
   "ItGrows gets a company named when its customers ask an AI assistant. We put the questions those customers ask to ChatGPT, Claude, Gemini and Perplexity, 3 times each, and see who is named in its place and which sites are cited. Then we do the work: we open the site to AI crawlers and search indexes, publish pages on the company's own domain that answer those questions, and prepare its profiles on the sites the assistants quote. Every two weeks we ask again and push wherever the company is still missing.",
-  "Every paid plan carries a growth guarantee: in 90 days, AI assistants will name you more often than on the day we start; if not, we keep working and you pay nothing until they do (conditions: itgrows.ai/terms#growth-guarantee).",
+  "The 90-Day Sprint carries a result guarantee: if on day 90 AI assistants don't name you more often than on day 0, the next 90 days of work are on us (conditions: itgrows.ai/terms#growth-guarantee).",
 ]
 
 // Share images. The GEO one is drawn by app/og/geo; og-image.png shows the LinkedIn/X product.

@@ -14,10 +14,10 @@ const en = {
   // Instead of notSure once this browser has checked a site: <site/> is the domain, <link> goes to sign-up
   checked: "You've checked <site/>. <link>Open all 5 answers →</link>",
 
-  reportTitle: "Detailed report",
+  reportTitle: "Short report",
   free: "Included",
   withAccount: "with an account",
-  reportLine: "Exactly who the four assistants name instead of you, and which sites they quote.",
+  reportLine: "80 answers: who the four assistants name instead of you, and which sites they quote. The reasons and the 90-day plan are in the audit.",
   reportPoints: ["80 answers: 20 questions × 4 assistants", "Every business named in your place", "The sites AI quotes in your field"],
   getReport: "Get my report",
   freeNote: "The full report is included with an account. One site per account.",

@@ -158,72 +158,70 @@ export default function PricingPlans({
   )
 
   const ladderCards = (
-    <div ref={lineRef} className="grid md:grid-cols-3 gap-4 mt-6 sm:mt-8 text-left">
-      {/* 1. The audit: the main button */}
-      <div id="audit" className={`reveal group scroll-mt-20 rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
-        {stepLabel(0, true)}
-        <h3 className="mt-1 font-bold text-lg">{l.auditTitle}</h3>
-        <p className="mt-3 flex items-baseline gap-2">
-          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.audit}</span>
-        </p>
-        <p className="text-sm text-white/70 mt-1">{l.oneTime}</p>
-        <ul className="mt-5 space-y-2.5 text-sm text-white/85">
-          {l.auditPoints.map((f) => (
-            <Tick key={f} dark>
-              {f}
-            </Tick>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm text-violet-200">{l.auditCredit(P.sprintLeft)}</p>
-        <div className="mt-auto pt-6">
-          <Go
-            href={payHref(LADDER_PAY.audit, locale, site)}
-            onClick={() => track(locale, "audit")}
-            className={`block text-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
-          >
-            {l.auditCta} — {P.audit}
-          </Go>
-        </div>
-      </div>
-
-      {/* 2. The sprint */}
-      <div id="sprint" className={`reveal group scroll-mt-20 rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-7 flex flex-col ${LIFT}`}>
-        {stepLabel(1)}
+    <div ref={lineRef} className="grid md:grid-cols-2 gap-4 mt-6 sm:mt-8 text-left">
+      {/* 1. The sprint, the audit included: the main offer (Kiryl 23.12.2026) */}
+      <div id="sprint" className={`reveal group scroll-mt-20 rounded-2xl bg-[#1b1916] text-white p-6 sm:p-7 flex flex-col ${LIFT_DARK}`}>
+        {stepLabel(1, true)}
         <h3 className="mt-1 font-bold text-lg">{l.sprintTitle}</h3>
         <p className="mt-3 flex items-baseline gap-2">
           <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.sprint}</span>
         </p>
-        <p className="text-sm text-slate-600 mt-1">{l.sprintPay(P.sprintHalf)}</p>
-        <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+        <p className="text-sm text-white/70 mt-1">{l.sprintPay(P.sprintHalf)}</p>
+        <ul className="mt-5 space-y-2.5 text-sm text-white/85">
           {l.sprintPoints.map((f) => (
-            <Tick key={f}>{f}</Tick>
+            <Tick key={f} dark>
+              {f}
+            </Tick>
           ))}
         </ul>
         <div className="mt-auto pt-6">
           <Go
             href={payHref(LADDER_PAY.sprint, locale, site)}
             onClick={() => track(locale, "sprint")}
-            className={`block text-center rounded-xl border border-violet-300 text-violet-800 hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
+            className={`block text-center rounded-xl bg-white text-[#1b1916] hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
           >
-            {l.sprintCta}
+            {l.sprintCta} — {P.sprintHalf}
           </Go>
         </div>
       </div>
 
-      {/* 3. Support: follows the sprint, no button */}
-      <div id="support" className={`reveal group scroll-mt-20 rounded-2xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col ${LIFT}`}>
-        {stepLabel(2)}
-        <h3 className="mt-1 font-bold text-lg">{l.supportTitle}</h3>
-        <p className="mt-3 flex items-baseline gap-1.5">
-          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.support}</span>
-          <span className="text-slate-500 font-semibold">{l.perMonth}</span>
+      {/* 2. The audit alone */}
+      <div id="audit" className={`reveal group scroll-mt-20 rounded-2xl bg-white border-2 border-violet-200 p-6 sm:p-7 flex flex-col ${LIFT}`}>
+        {stepLabel(0)}
+        <h3 className="mt-1 font-bold text-lg">{l.auditTitle}</h3>
+        <p className="mt-3 flex items-baseline gap-2">
+          <span className={`text-4xl font-extrabold tabular-nums ${NUM}`}>{P.audit}</span>
         </p>
-        <p className="text-sm text-slate-600 mt-1">{l.supportNote}</p>
+        <p className="text-sm text-slate-600 mt-1">{l.oneTime}</p>
         <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
-          {l.supportPoints.map((f) => (
+          {l.auditPoints.map((f) => (
             <Tick key={f}>{f}</Tick>
           ))}
         </ul>
+        <p className="mt-4 text-sm font-semibold text-violet-800">{l.auditCredit(P.sprintLeft)}</p>
+        <div className="mt-auto pt-6">
+          <Go
+            href={payHref(LADDER_PAY.audit, locale, site)}
+            onClick={() => track(locale, "audit")}
+            className={`block text-center rounded-xl border border-violet-300 text-violet-800 hover:bg-violet-50 px-5 py-3 text-sm font-semibold ${SHINE}`}
+          >
+            {l.auditCta} — {P.audit}
+          </Go>
+        </div>
+      </div>
+
+      {/* 3. Support follows the sprint: one line across, no button */}
+      <div id="support" className="reveal scroll-mt-20 md:col-span-2 rounded-2xl bg-white border border-black/10 px-6 sm:px-7 py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+        <div className="shrink-0">
+          {stepLabel(2)}
+          <p className="mt-1 text-lg font-bold">
+            {l.supportTitle} <span className="tabular-nums">{P.support}</span>
+            <span className="text-slate-500 font-semibold text-base"> {l.perMonth}</span>
+          </p>
+        </div>
+        <p className="text-sm text-slate-700 leading-6">
+          {l.supportPoints.join(". ")}. {l.supportNote}
+        </p>
       </div>
     </div>
   )
@@ -269,9 +267,9 @@ export default function PricingPlans({
   }
   return (
     <div className="max-w-5xl mx-auto">
-      <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">{l.h2}</h2>
-      <p className="mt-3 text-center text-base text-slate-600">{l.lead}</p>
-      <p className="mt-2 text-center text-sm text-slate-600 break-words">
+      {/* The page's own h1 and line above say what the two offers are. */}
+      <h2 className="sr-only">{l.h2}</h2>
+      <p className="text-center text-sm text-slate-600 break-words">
         {checked
           ? rich(m.checked, {
               site: () => <strong className="font-semibold text-[#1b1916]">{checked.site}</strong>,

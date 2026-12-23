@@ -214,8 +214,8 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
   const big = "text-[40px] leading-none font-extrabold tabular-nums text-violet-700 whitespace-nowrap"
   const small: { key: string; name: string; href?: string; big: string; cap: string; note?: string }[] = [
     { key: "plastic", name: m.plasticName, big: arrow(D.plastic.answers), cap: m.firmaCap },
-    { key: "freight", name: "FreightSizer", href: "https://freightsizer.ai", big: arrow(D.freight.answers), cap: m.firmaCap, note: `${n(D.freight.customers)} ${m.freightCap}` },
-    { key: "appslift", name: "AppsLift", href: "https://appslift.com", big: pct, cap: m.orthoCap },
+    { key: "freight", name: `FreightSizer, ${m.ownProduct}`, href: "https://freightsizer.ai", big: arrow(D.freight.answers), cap: m.firmaCap, note: `${n(D.freight.customers)} ${m.freightCap}` },
+    { key: "appslift", name: `AppsLift, ${m.ownCompany}`, href: "https://appslift.com", big: pct, cap: m.orthoCap },
   ]
   return (
     <section id={id} className="px-4 sm:px-6 py-14 sm:py-24 scroll-mt-16">
@@ -237,7 +237,7 @@ export default function Cases({ locale, id, cta }: { locale: Locale; id?: string
           <BigCase
             locale={locale}
             tag="magiscan"
-            name="MagiScan"
+            name={`MagiScan, ${m.ownApp}`}
             title={m.msChartTitle}
             times={msTimes}
             cap={`${m.msCap} · ${arrow([D.magiscan.before, D.magiscan.after])}`}

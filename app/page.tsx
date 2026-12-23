@@ -168,6 +168,15 @@ export default async function Home() {
       </a>
     </p>
   )
+  // Under "How the sprint works" the next step is the sprint: talk first, or look at the prices. The audit's button is above, under the results.
+  const callCta = (
+    <p className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+      <a href={callUrl("home-steps")} target="_blank" rel="noopener" className={MAIN_BUTTON}>{v.ctaCall}</a>
+      <a href="#geo-pricing" className="inline-block rounded-xl border border-black/15 bg-white px-6 py-3.5 text-base font-bold hover:bg-black/5">
+        {v.ctaPrices}
+      </a>
+    </p>
+  )
   return (
     <LocaleProvider locale={locale}>
       <PriceScope>
@@ -208,16 +217,15 @@ export default async function Home() {
             <AiLogos className="mt-3 sm:mt-4" />
             <AnswerExample asks={v.exAsks} missing={v.exMissing} note={v.exNote} />
             <AuditForm />
-            <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub(L.audit)}</p>
+            <p className="mt-4 text-sm sm:text-base leading-6 text-slate-600">{v.sub}</p>
             <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-semibold">
-              <a href={auditHref} className="text-violet-700 hover:underline">{v.ctaAudit(L.audit)} →</a>
-              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="text-slate-600 hover:text-violet-700 hover:underline">{v.ctaCall} →</a>
+              <a href={callUrl("home-hero")} target="_blank" rel="noopener" className="text-violet-700 hover:underline">{v.ctaCall} →</a>
+              <a href="#geo-pricing" className="text-slate-600 hover:text-violet-700 hover:underline">{v.guaranteeLink}</a>
             </p>
-            <p className="mt-6 flex flex-col items-center gap-1.5 text-sm">
+            <p className="mt-3 text-sm">
               <TrackedAnchor href="#geo-results" where="hero-proof" className="font-semibold text-violet-700 hover:underline">
                 {v.proof}
               </TrackedAnchor>
-              <a href="#geo-pricing" className="text-slate-600 hover:text-violet-700 hover:underline">{v.guaranteeLink}</a>
             </p>
           </div>
         </section>
@@ -239,7 +247,7 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            {mainCta}
+            {callCta}
           </div>
         </section>
 

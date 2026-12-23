@@ -90,7 +90,7 @@ const en = {
   faqLegitQ: "How do you do it? Is it legit?",
   faqLegitA: "We work only on what the assistants read: your own site, the indexes they search, and the sites they quote. No fake reviews, no paid links, no access to your ChatGPT account. You approve every article before it goes live.",
   faqFastQ: "How fast will we see it?",
-  faqFastA: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and every two weeks you see the count against day 0.",
+  faqFastA: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and you see the count against day 0 on day 45 and day 90.",
   faqCostQ: "What does it cost and how do we pay?",
   faqCostA: (audit: string, sprint: string, support: string) =>
     `An AI Visibility Audit is ${audit}, paid once upfront and credited to the sprint if you start it within 30 days. The 90-Day Sprint is ${sprint}, in two payments: half at the start, half on day 45. After the sprint, support is ${support} a month, 3 months minimum. Card payment on our checkout page.`,
@@ -109,7 +109,7 @@ const en = {
     { q: "What is ItGrows?", a: ENTITY_ABOUT[0] },
     {
       q: "Will ChatGPT name us?",
-      a: "That's the job, and we back it. If on day 90 of the sprint AI assistants don't name you more often than on day 0, the next 90 days of work are on us.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. Every two weeks we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
+      a: "That's the job, and we back it. If on day 90 of the sprint AI assistants don't name you more often than on day 0, the next 90 days of work are on us.* We open your site to the assistants' crawlers, get your pages into the index each one searches, publish the answers they quote on your own domain, and prepare your profiles on the sites they cite. On day 45 and day 90 we re-ask your customers' questions to ChatGPT, Claude, Gemini and Perplexity, show you the count against day 0, and push wherever you're still missing. Conditions of the guarantee: itgrows.ai/terms#growth-guarantee.",
     },
     {
       // 06.12.2026 funnel review: the owner's first doubt is "does this work for a business like mine, here?"
@@ -122,11 +122,11 @@ const en = {
     },
     {
       q: "How will we know it's working?",
-      a: "You see it every two weeks. The same questions your customers ask go to ChatGPT, Claude, Gemini and Perplexity, 3 times each, and we count against day 0 the answers that name you and the sites they cite. On blogs we host, the server log also shows AI crawlers fetching your pages and assistants pulling specific articles into live answers: ChatGPT-User and Perplexity-User only show up mid-conversation.",
+      a: "You see it on day 45 and day 90 of the sprint, and every two weeks in support. The same questions your customers ask go to ChatGPT, Claude, Gemini and Perplexity, 3 times each, and we count against day 0 the answers that name you and the sites they cite. On blogs we host, the server log also shows AI crawlers fetching your pages and assistants pulling specific articles into live answers: ChatGPT-User and Perplexity-User only show up mid-conversation.",
     },
     {
       q: "How fast do we start?",
-      a: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and every two weeks you see the count against day 0. The assistants are forming their picks in your field now. Every month you wait, those picks go to someone else.",
+      a: "Setup runs in the first two weeks: your site opened to the AI crawlers and set up in the indexes the assistants search. New articles go out every month after that, and you see the count against day 0 on day 45 and day 90. The assistants are forming their picks in your field now. Every month you wait, those picks go to someone else.",
     },
     {
       q: "How is this different from an SEO agency?",
@@ -158,7 +158,7 @@ const en = {
     },
     {
       q: "Will this send us traffic from ChatGPT?",
-      a: "The prize is the name, not the click. Assistants usually answer in place: your customer gets a shortlist instead of ten links and picks from it. We get you onto that shortlist, and count every two weeks whether you're named and linked.",
+      a: "The prize is the name, not the click. Assistants usually answer in place: your customer gets a shortlist instead of ten links and picks from it. We get you onto that shortlist, and count whether you're named and linked.",
     },
     {
       q: "Is ItGrows a LinkedIn tool or an AI visibility service?",

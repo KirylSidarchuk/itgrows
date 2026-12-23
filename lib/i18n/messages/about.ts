@@ -59,7 +59,7 @@ export default defineMessages(en, {
       "ItGrows ist ein Dienst für KI-Sichtbarkeit (Generative Engine Optimization, GEO), der dafür sorgt, dass Unternehmen genannt werden, wenn ihre Kunden ChatGPT, Claude, Gemini und Perplexity fragen: Er veröffentlicht Antwortseiten auf der eigenen Website des Unternehmens, macht die Website für KI-Crawler und Suchindizes lesbar und stellt die Fragen der Kunden alle zwei Wochen erneut allen vier Assistenten.",
     paragraphs: [
       "ItGrows sorgt dafür, dass ein Unternehmen genannt wird, wenn seine Kunden einen KI-Assistenten fragen. Wir stellen ChatGPT, Claude, Gemini und Perplexity die Fragen, die diese Kunden stellen, jeweils mehrmals, und sehen, wer an seiner Stelle genannt wird und welche Websites zitiert werden. Dann erledigen wir die Arbeit: Wir öffnen die Website für KI-Crawler und Suchindizes, veröffentlichen auf der eigenen Domain des Unternehmens Seiten, die diese Fragen beantworten, und bereiten seine Profile auf den Websites vor, die die Assistenten zitieren. Alle zwei Wochen fragen wir erneut und legen überall nach, wo das Unternehmen noch fehlt.",
-      "Jeder bezahlte Plan hat eine Wachstumsgarantie: In 90 Tagen nennen KI-Assistenten Sie öfter als am Starttag – oder wir arbeiten ohne Aufpreis weiter (Bedingungen, auf Englisch: itgrows.ai/terms#growth-guarantee).",
+      "Der 90-Tage-Sprint hat eine Ergebnisgarantie: Nennen KI-Assistenten Sie an Tag 90 nicht öfter als an Tag 0, übernehmen wir die nächsten 90 Tage Arbeit ohne Berechnung (Bedingungen, auf Englisch: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Was wir anbieten",
@@ -87,7 +87,7 @@ export default defineMessages(en, {
       "ItGrows est un service de visibilité dans l’IA (generative engine optimization, GEO) qui fait mentionner les entreprises quand leurs clients interrogent ChatGPT, Claude, Gemini et Perplexity : il publie des pages de réponse sur le propre site de l’entreprise, rend le site lisible pour les robots d’IA et les index de recherche, et repose les questions des clients aux quatre assistants toutes les deux semaines.",
     paragraphs: [
       "ItGrows fait mentionner une entreprise quand ses clients interrogent un assistant IA. Nous posons à ChatGPT, Claude, Gemini et Perplexity les questions que posent ces clients, plusieurs fois chacune, et voyons qui est mentionné à sa place et quels sites sont cités. Puis nous faisons le travail : nous ouvrons le site aux robots d’IA et aux index de recherche, publions sur le propre domaine de l’entreprise des pages qui répondent à ces questions, et préparons ses profils sur les sites que citent les assistants. Toutes les deux semaines, nous reposons les questions et poussons partout où l’entreprise manque encore.",
-      "Chaque abonnement payant est assorti d’une garantie de croissance : dans 90 jours, les assistants IA vous mentionneront plus souvent qu’au lancement, ou nous continuons sans frais supplémentaires (conditions, en anglais : itgrows.ai/terms#growth-guarantee).",
+      "Le sprint de 90 jours est assorti d’une garantie de résultat : si au jour 90 les assistants IA ne vous citent pas plus souvent qu’au jour 0, les 90 jours de travail suivants sont pour nous (conditions, en anglais : itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Ce que nous proposons",
@@ -115,7 +115,7 @@ export default defineMessages(en, {
       "ItGrows es un servicio de visibilidad en IA (generative engine optimization, GEO) que consigue que mencionen a las empresas cuando sus clientes preguntan a ChatGPT, Claude, Gemini y Perplexity: publica páginas de respuesta en el propio sitio web de la empresa, hace que el sitio sea legible para los rastreadores de IA y los índices de búsqueda, y vuelve a plantear las preguntas de los clientes a los cuatro asistentes cada dos semanas.",
     paragraphs: [
       "ItGrows consigue que mencionen a una empresa cuando sus clientes preguntan a un asistente de IA. Planteamos a ChatGPT, Claude, Gemini y Perplexity las preguntas que hacen esos clientes, varias veces cada una, y vemos a quién mencionan en su lugar y qué sitios citan. Después hacemos el trabajo: abrimos el sitio a los rastreadores de IA y a los índices de búsqueda, publicamos en el propio dominio de la empresa páginas que responden a esas preguntas y preparamos sus perfiles en los sitios que citan los asistentes. Cada dos semanas volvemos a preguntar y empujamos allí donde la empresa aún no aparece.",
-      "Cada plan de pago incluye una garantía de crecimiento: en 90 días, los asistentes de IA le mencionarán más veces que el día del lanzamiento, o seguimos trabajando sin coste adicional (condiciones, en inglés: itgrows.ai/terms#growth-guarantee).",
+      "El sprint de 90 días incluye una garantía de resultado: si el día 90 los asistentes de IA no le nombran más veces que el día 0, los siguientes 90 días de trabajo corren de nuestra cuenta (condiciones, en inglés: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Qué ofrecemos",
@@ -143,7 +143,7 @@ export default defineMessages(en, {
       "ItGrows — сервис видимости в ИИ (generative engine optimization, GEO), который добивается, чтобы бизнес называли, когда его клиенты спрашивают ChatGPT, Claude, Gemini и Perplexity: публикует страницы-ответы на собственном сайте компании, делает сайт доступным для ИИ-краулеров и поисковых индексов и раз в две недели заново задаёт вопросы клиентов всем четырём ассистентам.",
     paragraphs: [
       "ItGrows добивается, чтобы компанию называли, когда её клиенты спрашивают ИИ-ассистента. Мы задаём ChatGPT, Claude, Gemini и Perplexity вопросы, которые задают эти клиенты, по нескольку раз каждый, и видим, кого называют вместо неё и какие сайты цитируют. Затем делаем работу: открываем сайт для ИИ-краулеров и поисковых индексов, публикуем на собственном домене компании страницы, отвечающие на эти вопросы, и готовим её профили на сайтах, которые цитируют ассистенты. Раз в две недели спрашиваем снова и дожимаем везде, где компании ещё нет.",
-      "Каждая платная подписка идёт с гарантией роста: через 90 дней ИИ-ассистенты будут называть вас чаще, чем в день запуска, — или продолжаем работать без доплаты (условия, на английском: itgrows.ai/terms#growth-guarantee).",
+      "На спринт в 90 дней действует гарантия результата: если на 90-й день ИИ-ассистенты называют вас не чаще, чем в день 0, следующие 90 дней работы за наш счёт (условия, на английском: itgrows.ai/terms#growth-guarantee).",
     ],
 
     offerTitle: "Что мы предлагаем",
