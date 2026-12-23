@@ -18,8 +18,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
-import { SECOND_BUTTON } from "@/components/geo/motion"
-import { SAMPLE_PATH } from "@/lib/geo-pricing"
+import { SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
 import { callUrl } from "@/lib/booking"
 import { PROMO_WHEEL } from "@/lib/geo-promo"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
@@ -437,7 +436,7 @@ function ReportEmailForm({
           )}
         </p>
       )}
-      <button type="submit" disabled={busy} className={`${slim ? `${SECOND_BUTTON} mt-3` : CTA_BUTTON} disabled:opacity-60`}>
+      <button type="submit" disabled={busy} className={`${CTA_BUTTON} disabled:opacity-60`}>
         {busy ? m.sending : (submitLabel ?? m.sendReport)}
       </button>
       <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
@@ -532,6 +531,8 @@ function Result({
   const total = open.length + ready
   const top = headlineName(s.namedInstead)
   const moreNamed = s.namedInsteadMore ?? 0
+  // Businesses this check named beyond the three rows: only their number reaches the page, never the names.
+  const hidden = moreNamed + Math.max(0, s.namedInstead.length - 3)
   const loginHref = localePath(locale, `/login?callbackUrl=${encodeURIComponent(`/business/dashboard/visibility?site=${domain}`)}`)
   // 09.12.2026 site storm (Kiryl «отчёт можно улучшить», decision №81; itgrows-sprint data: people leave the bare count
   // within a second, they stay on competitors' names and the plan): when AI names others and never this site, the
@@ -549,6 +550,85 @@ function Result({
   // With no answers ready there is no form on the card: these links go to sign-up, as the report card does.
   const toOffer = (where: string) => (ready > 0 ? { href: sent ? loginHref : `#${REPORT_FORM_ID}`, onClick: sent ? undefined : toForm(where) } : { href: signupHref, onClick: () => onCta(where) })
 
+  // After the check, a call with Kiryl (decision №93, 09.12.2026): last on the list screen, under the form on the other.
+  const callLine = (
+    <p className="mt-4 pt-4 border-t border-black/[0.07] text-sm text-slate-700">
+      {v.callLead}{" "}
+      <a href={callUrl(namesFirst ? "result-call" : "result")} target="_blank" rel="noopener" onClick={() => onCta("call")} className="font-semibold text-violet-700 hover:underline">
+        {v.callLink}
+      </a>
+    </p>
+  )
+  // 23.12.2026: on the list screen the form stands right under the names (spec ~/Downloads/itgrows_funnel/result_screen_spec_2312.md).
+  const reportForm = ready > 0 && (
+      <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className={`${listMode ? "mt-4 border-2 border-violet-600" : "mt-6 border border-black/10"} scroll-mt-24 rounded-2xl bg-white shadow-sm p-5`}>
+        {sent ? (
+          <div role="status">
+            <p className="font-extrabold text-lg leading-snug break-words">{m.sentTitle(sent)}</p>
+            <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{m.sentBody}</p>
+            <a href={loginHref} className="mt-2.5 inline-block text-sm font-semibold text-violet-700 hover:underline">
+              {m.sentLogin}
+            </a>
+          </div>
+        ) : (
+          <>
+            {listMode ? (
+              <>
+                <p className="text-xl font-bold leading-snug break-words">{hidden > 0 ? v.shortMore(hidden) : v.shortFixes}</p>
+                <ul className="mt-2.5 space-y-1.5 text-[15px] text-slate-700">
+                  {[...(hidden > 0 ? [v.shortNames] : []), v.shortAnswers, v.shortSites, v.shortThree].map((x) => (
+                    <li key={x} className="flex gap-2">
+                      <span aria-hidden className="font-bold text-violet-700">✓</span>
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
+                <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
+              </>
+            )}
+            <ReportEmailForm
+              slim={listMode}
+              submitLabel={listMode ? v.shortSend : undefined}
+              perk={listMode ? v.shortWhen : undefined}
+              domain={domain}
+              signupHref={signupHref}
+              loginHref={loginHref}
+              onCta={onCta}
+              onEmailResult={onEmailResult}
+              onSent={(email) => {
+                setSent(email)
+                onLeadSent?.()
+              }}
+            />
+            {!listMode && <GuestRewardNote where="gate" onTint className="mt-3" />}
+            {listMode && (
+              <p className="mt-3 text-sm text-slate-700">
+                {rich(v.shortAudit(ladderLabels(locale).audit), {
+                  link: (c) => (
+                    <a href={localePath(locale, "/#geo-pricing")} onClick={(e) => {
+                          onTrack?.("result-audit")
+                          // Pricing on this same page: scroll to it, so the result is not lost to a page load.
+                          const block = document.getElementById("geo-pricing")
+                          if (!block) return
+                          e.preventDefault()
+                          block.scrollIntoView({ behavior: "smooth" })
+                        }} className="font-semibold text-violet-700 hover:underline">
+                      {c}
+                    </a>
+                  ),
+                })}
+              </p>
+            )}
+          </>
+        )}
+        {!listMode && callLine}
+      </div>
+  )
+
   return (
     <div>
       <div className="px-5 sm:px-6 pt-5 pb-4">
@@ -558,7 +638,7 @@ function Result({
         {listMode ? (
           <div data-attention="result-names-first">
             <h3 className="text-[28px] leading-[34px] font-extrabold tracking-tight break-words">
-              {zero && top ? v.resultZero(top) : v.resultSome}
+              {zero && top ? v.resultZero(top) : s.namedInstead.length > 0 ? v.resultBeside : v.resultSome}
             </h3>
             <ul className="mt-4 divide-y divide-black/[0.06]">
               {s.namedInstead.slice(0, 3).map((r) => (
@@ -572,12 +652,15 @@ function Result({
                 <span className="text-base font-bold tabular-nums whitespace-nowrap">{v.ofN(s.named, withNames)}</span>
               </li>
             </ul>
-            {moreNamed + Math.max(0, s.namedInstead.length - 3) > 0 && (
-              <p className="mt-1 text-sm font-semibold text-violet-700">
-                <a {...toOffer("more-named")} className="hover:underline">
-                  {v.moreNames(moreNamed + Math.max(0, s.namedInstead.length - 3))}
-                </a>
-              </p>
+            {hidden > 0 && ready > 0 && (
+              <div aria-hidden className="border-t border-black/[0.06] divide-y divide-black/[0.06]">
+                {Array.from({ length: Math.min(hidden, 2) }, (_, i) => (
+                  <div key={i} className="flex items-center justify-between py-3.5">
+                    <div className="h-3.5 w-1/2 rounded-full bg-slate-200" />
+                    <div className="h-3 w-11 rounded-full bg-slate-100" />
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         ) : (
@@ -593,6 +676,8 @@ function Result({
         )}
         {!listMode && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>}
 
+        {listMode && reportForm}
+
         {lead && (
           <figure data-attention="result-quote" className="mt-5 border-l-4 border-l-violet-600 pl-4">
             <figcaption className="text-sm font-semibold text-slate-700 leading-relaxed">“{lead.q}”</figcaption>
@@ -606,17 +691,6 @@ function Result({
           <p data-attention="result-cited" className="mt-4 text-sm text-slate-600 break-words">
             {v.sourcesUsed} <span className="font-semibold text-slate-800">{cited.join(" · ")}</span>
           </p>
-        )}
-
-        {namesFirst && (
-          <div className="mt-5">
-            <p className="text-lg font-bold">{v.found}</p>
-            <ul className="mt-1.5 space-y-1 text-base text-slate-700 list-disc pl-5">
-              <li>{s.linked === 0 ? v.foundNoCite : v.foundSomeCite(s.linked, s.of)}</li>
-              <li>{v.foundPages}</li>
-            </ul>
-            <p className="mt-2 text-base font-semibold">{v.goal}</p>
-          </div>
         )}
 
         {!listMode && (
@@ -641,54 +715,8 @@ function Result({
         )}
         {!listMode && s.linked > 0 && <p className="text-xs text-slate-600 mt-2.5">{m.linkedAsSource(s.linked, s.of)}</p>}
 
-
-        {ready > 0 && (
-          <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className="mt-6 scroll-mt-24 rounded-2xl border border-black/10 bg-white shadow-sm p-5">
-            {sent ? (
-              <div role="status">
-                <p className="font-extrabold text-lg leading-snug break-words">{m.sentTitle(sent)}</p>
-                <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{m.sentBody}</p>
-                <a href={loginHref} className="mt-2.5 inline-block text-sm font-semibold text-violet-700 hover:underline">
-                  {m.sentLogin}
-                </a>
-              </div>
-            ) : (
-              <>
-                {listMode ? (
-                  <p className="text-xl font-bold leading-snug break-words">{v.fixesTitle(domain)}</p>
-                ) : (
-                  <>
-                    <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
-                    <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
-                  </>
-                )}
-                <ReportEmailForm
-                  slim={listMode}
-                  submitLabel={listMode ? v.emailThem : undefined}
-                  perk={listMode ? v.fromKiryl : undefined}
-                  domain={domain}
-                  signupHref={signupHref}
-                  loginHref={loginHref}
-                  onCta={onCta}
-                  onEmailResult={onEmailResult}
-                  onSent={(email) => {
-                    setSent(email)
-                    onLeadSent?.()
-                  }}
-                />
-                {!listMode && <GuestRewardNote where="gate" onTint className="mt-3" />}
-              </>
-            )}
-            {/* Kiryl 09.12.2026 (decision №93): after the check, a call with him (Calendly), under the email form
-                and after it is sent. The 8_copy_design pass had taken it off this screen. */}
-            <p className="mt-4 pt-4 border-t border-black/[0.07] text-sm text-slate-700">
-              {v.callLead}{" "}
-              <a href={callUrl(namesFirst ? "result-call" : "result")} target="_blank" rel="noopener" onClick={() => onCta("call")} className="font-semibold text-violet-700 hover:underline">
-                {v.callLink}
-              </a>
-            </p>
-          </div>
-        )}
+        {!listMode && reportForm}
+        {listMode && ready > 0 && callLine}
       </div>
 
       <div className="px-5 sm:px-6 border-t border-black/[0.07] pt-5">
