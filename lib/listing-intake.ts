@@ -1,5 +1,5 @@
 // Rankings and comparisons that name other companies (VOS 320, 22 Dec 2026). Each one carries the intake line
-// (components/ListingIntake.tsx): a missing company or a wrong fact is fixed within 48 hours, and sponsored
+// (components/ListingIntake.tsx): a wrong fact is fixed within 48 hours (companies are not added on request), and sponsored
 // listings have their own terms (/sponsored). A new ranking or comparison is added here.
 export const INTAKE_EMAIL = "kiryl@itgrows.ai"
 export const SPONSORED_PATH = "/sponsored"

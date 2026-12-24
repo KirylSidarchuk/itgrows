@@ -24,7 +24,7 @@ const PAGE_LASTMOD = {
   "/reddit": "2026-10-14",
   "/privacy": "2026-10-29",
   "/terms": "2026-10-30",
-  "/sponsored": "2026-12-22",
+  "/sponsored": "2026-12-25",
   // English-only pages of 26 Nov 2026 (ChatGPT visibility plan): the pricing page, our method, GEO for apps.
   "/pricing": "2026-11-26",
   "/business/how-we-measure-ai-visibility": "2026-11-26",

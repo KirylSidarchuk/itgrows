@@ -14,7 +14,7 @@ const BASE = "https://www.itgrows.ai"
 const URL = BASE + "/sponsored"
 const TITLE = "Corrections and sponsored listings | ItGrows"
 const DESCRIPTION =
-  "How a company gets into an ItGrows ranking or gets a fact fixed (free, within 48 hours), and the terms of a sponsored listing ($500 a month) or a sponsored article ($500)."
+  "How to get a wrong fact fixed in an ItGrows ranking (free, within 48 hours), how we choose the companies in it, and the terms of a sponsored listing ($500 a month) or a sponsored article ($500)."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,19 +46,16 @@ export default function SponsoredPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-violet-600">Rankings</p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Corrections and sponsored listings</h1>
           <p className="mt-4 text-slate-700 leading-relaxed text-base sm:text-lg">
-            AI assistants cite our rankings of GEO agencies and AI visibility tools when buyers ask whom to hire. This page says how a company
-            gets into them, how a wrong fact gets fixed, and what a sponsored listing is. A place in a ranking is never sold.
+            AI assistants cite our rankings of GEO agencies and AI visibility tools when buyers ask whom to hire. This page says how we choose
+            the companies in them, how a wrong fact gets fixed, and what a sponsored listing is. A place in a ranking is never sold.
           </p>
         </section>
 
         <section className={card} id="corrections">
-          <h2 className={h2}>Missing from a ranking, or a fact is wrong?</h2>
+          <h2 className={h2}>A fact about your company is wrong?</h2>
           <p className={p}>
             Write to {mail} with the page and a link to the page on your site that shows the right fact. We check it against your own site and fix the
             ranking within 48 hours. This is free, and it stays free.
-          </p>
-          <p className={p}>
-            A company enters a ranking when it meets the criteria written on that page. If it does not, we say which criterion it misses.
           </p>
         </section>
 
@@ -66,6 +63,10 @@ export default function SponsoredPage() {
           <h2 className={h2}>How our rankings are made</h2>
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li className={li}>ItGrows is our own service and is listed first. Every ranking says so at the top.</li>
+            <li className={li}>
+              We choose which companies to compare, and we do not add companies on request. A ranking is a selection, not a full list of the market, so
+              a company that fits the criteria can be absent from it.
+            </li>
             <li className={li}>The other entries are ranked by the criteria on the page. Ranked entries are not paid.</li>
             <li className={li}>Facts about other companies come only from their own websites, with the date we checked them.</li>
             <li className={li}>Sponsored listings are shown separately, outside the numbered ranking, and labelled Sponsored.</li>
