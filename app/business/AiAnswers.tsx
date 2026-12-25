@@ -513,6 +513,8 @@ function Result({
   const namers = answered.filter((e) => (s.engines[e].withNames ?? s.engines[e].of) > 0)
   const others = answered.filter((e) => (s.engines[e].withNames ?? s.engines[e].of) > s.engines[e].named)
   const names = (list: string[]) => m.joinAnd(list.map((e) => LABEL[e]))
+  // The assistants the short report can still ask when one gave no answer here (25.12.2026).
+  const rest = Object.keys(LABEL).filter((e) => !silent.includes(e)).map((e) => LABEL[e])
   const sub = noNames
     ? m.subNoNames(several, who)
     : zero
@@ -576,7 +578,7 @@ function Result({
               <>
                 <p className="text-xl font-bold leading-snug break-words">{hidden > 0 ? v.shortMore(hidden) : v.shortFixes}</p>
                 <ul className="mt-2.5 space-y-1.5 text-[15px] text-slate-700">
-                  {[...(hidden > 0 ? [v.shortNames] : []), v.shortAnswers, v.shortSites, v.shortThree].map((x) => (
+                  {[...(hidden > 0 ? [v.shortNames] : []), silent.length > 0 ? v.shortAnswersFrom(m.joinAnd([rest.slice(0, -1).join(", "), ...rest.slice(-1)].filter(Boolean))) : v.shortAnswers, v.shortSites, v.shortThree].map((x) => (
                     <li key={x} className="flex gap-2">
                       <span aria-hidden className="font-bold text-violet-700">✓</span>
                       <span>{x}</span>

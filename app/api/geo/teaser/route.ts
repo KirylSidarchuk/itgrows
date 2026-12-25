@@ -111,6 +111,9 @@ function view(run: PublicRun) {
       questions: (run.questions ?? []).slice(0, 5),
     }
   }
+  // 25.12.2026: no assistant answered at all, so there is nothing to conclude: "the check didn't finish", never
+  // "AI named no business".
+  if (run.summary.of === 0) return { ...base, status: "failed", error: "check_failed" }
   const rows = run.results ?? []
   const open = pickOpen(rows)
   const linked = rows.reduce((n, r) => n + Object.values(r.engines).filter((a) => a.cited > 0).length, 0)
