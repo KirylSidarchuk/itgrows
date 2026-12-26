@@ -186,21 +186,23 @@ export default async function Home() {
         <PaidBanner />
         <ProductHuntBanner en={locale === "en"} />
 
-        <nav className="border-b border-black/10 px-4 sm:px-6 py-3 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
+        <nav className="group/nav border-b border-black/10 px-4 sm:px-6 py-3 sticky top-0 z-40" style={{ backgroundColor: "#f3f2f1" }}>
           <div className="max-w-[1040px] mx-auto flex items-center justify-between gap-4 h-10">
             <Link href={localePath(locale, "/")} className="flex items-center gap-2 text-lg font-bold text-[#1b1916] shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo.jpg" className="h-8 w-8 rounded-lg" alt="ItGrows" />
-              <span>ItGrows</span>
+              <span className="max-sm:group-has-[[data-past]]/nav:hidden">ItGrows</span>
             </Link>
-            <div className="flex items-center gap-4 sm:gap-6 text-sm text-slate-600 font-medium">
+            <div className="flex items-center gap-3 sm:gap-6 text-sm text-slate-600 font-medium">
               <a href="#geo-how" className="hidden md:inline whitespace-nowrap hover:text-[#1b1916]">{m.navHow}</a>
               <a href="#geo-pricing" className="hidden md:inline whitespace-nowrap hover:text-[#1b1916]">{m.navPricing}</a>
               {/* On a phone the language switcher sits in the footer (SiteFooter langSwitch). */}
               <div className="hidden sm:block">
                 <LanguageSwitcher />
               </div>
-              <SignIn />
+              <div className="max-[380px]:group-has-[[data-past]]/nav:hidden">
+                <SignIn />
+              </div>
               <HeaderCta href="#geo-check" label={v.cta} />
             </div>
           </div>

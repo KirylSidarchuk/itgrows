@@ -1,3 +1,4 @@
+import { firstStep } from "@/lib/geo-first-step"
 import { LADDER_USD } from "@/lib/geo-pricing"
 import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
@@ -58,12 +59,13 @@ function readyEmail(
   s: RunSummary,
   client: boolean,
   accountSource: string | null = null,
-  results: ResultRow[] = []
+  results: ResultRow[] = [],
+  site: SiteAudit | null = null
 ) {
   const who = esc(business || domain)
   const href = `${REPORT}?site=${encodeURIComponent(domain)}`
   const subject = `${domain}: named in ${s.named} of ${s.of} AI answers`
-  if (!client) return leadEmail(first, domain, who, questions, s, href, subject, accountSource, results)
+  if (!client) return leadEmail(first, domain, who, questions, s, href, subject, accountSource, results, site)
   const perEngine = ENGINE_ORDER.filter((e) => s.engines[e])
     .map((e) => `${ENGINE_LABEL[e]} ${s.engines[e].named}/${s.engines[e].of}`)
     .join(" &nbsp;·&nbsp; ")
@@ -83,9 +85,46 @@ ${button("See every answer →", href)}
   return { subject, html }
 }
 
+/** What the crawl of the site found (geo_audit, app/api/business/audit/route.ts), the newest one. */
+interface SiteAudit {
+  urlCount?: number
+  answerPages?: number
+  blocked?: string[]
+  read?: boolean
+  isFloor?: boolean
+  sitemapKind?: string
+  pageRead?: boolean
+  words?: number
+  /** The question the instant check showed as step 1. */
+  step?: string
+}
+
+/** Step 3: the first thing to change on this very site. Only what the crawl saw; when it saw nothing wrong, it says so. */
+function siteStep(a: SiteAudit | null): string {
+  const t = "<strong>Change this on your site first.</strong>"
+  const crawled = a?.urlCount !== undefined
+  const n = Number(a?.urlCount ?? 0)
+  const answers = Number(a?.answerPages ?? 0)
+  const words = Number(a?.words ?? NaN)
+  if (!a || !crawled) return `${t} Make sure every service and every town you work in has a page of its own. AI quotes pages, not menus.`
+  if (a.blocked?.length)
+    return `${t} Your robots.txt keeps ${a.blocked.slice(0, 3).map(esc).join(", ")} out, so ${a.blocked.length > 1 ? "they" : "it"} cannot read your pages. Ask whoever runs your site to remove that rule.`
+  if (a.pageRead && words < 150)
+    return `${t} The page we opened gives a robot only ${words} words to read. Put what you do, where and for whom in plain text on it.`
+  if (a.read && a.sitemapKind === "none")
+    return `${t} We found no sitemap. Add one, so search engines and AI find every page you have.`
+  if (a.read && n > 0 && answers === 0)
+    return `${t} We looked at ${a.isFloor ? "at least " : ""}${n} page addresses and none looks like an answer to a customer's question. Start with the one in step 1.`
+  if (a.read && n > 0 && answers / n < 0.2)
+    return `${t} Of ${a.isFloor ? "at least " : ""}${n} page addresses only ${answers} ${answers === 1 ? "looks like an answer" : "look like answers"} to a customer's question. Add more, one question to a page.`
+  return `${t} We saw nothing that keeps AI out of it. So put your time into steps 1 and 2.`
+}
+
 /** The one email after a new report. 09.12.2026 rebuild (7_funnel.md part 3): a short letter from Kiryl, no buttons and
- *  no START: who is named instead, three fixes for this site, the report link, and "reply yes". The reply goes to
- *  OWNER, the inbox agent-warm reads. Plain words, no dashes or colons in the sentences (decision №11). */
+ *  no START: who is named instead, three steps for this site, the report link, and "reply yes". The reply goes to
+ *  OWNER, the inbox agent-warm reads. Plain words, no dashes or colons in the sentences (decision №11).
+ *  26.12.2026: the check's screen shows step 1 and promises steps 2 and 3 for this very site, so both come from its own
+ *  data: the sites the answers quoted, and what the crawl of the site found (until then step 3 was the same for all). */
 function leadEmail(
   first: string,
   domain: string,
@@ -95,7 +134,8 @@ function leadEmail(
   href: string,
   subject: string,
   accountSource: string | null,
-  results: ResultRow[]
+  results: ResultRow[],
+  site: SiteAudit | null
 ) {
   // Real names from this report only: no blanks, no repeats, at most 3.
   const seen = new Set<string>()
@@ -108,41 +148,45 @@ function leadEmail(
       return true
     })
     .slice(0, 3)
-  // Sites to be on: the ones the answers quoted, not a competitor's own site, not the site itself or a search engine.
   const host = (d: string) => d.toLowerCase().replace(/^www\./, "")
   const own = host(domain)
+  const quoted = (s.sources ?? [])
+    .map((x) => ({ ...x, domain: host(x.domain) }))
+    .filter((x) => x.domain && x.domain !== own && !x.domain.endsWith("." + own) && !/(^|\.)google\.[a-z.]+$/.test(x.domain) && !/(^|\.)bing\.com$/.test(x.domain))
   // Only places a business can get onto: directories, marketplaces and review sites, best-of roundups, the press and
   // communities (an official body, an encyclopedia or a competitor's own site is not one).
-  const places = (s.sources ?? [])
-    .filter((x) => ["directory", "marketplace", "roundup", "news", "community"].includes(x.type))
-    .map((x) => host(x.domain))
-    .filter((d) => d && d !== own && !d.endsWith("." + own) && !/(^|\.)google\.[a-z.]+$/.test(d) && !/(^|\.)bing\.com$/.test(d))
-    .slice(0, 2)
-  // A question where the site was missing and someone else was named, else the first one.
-  const missing = results.find((r) => Object.values(r.engines).every((a) => !(a.named > 0)) && Object.values(r.engines).some((a) => a.named_instead.length > 0))
-  const q1 = (missing ?? results[0])?.q ?? ""
+  const places = quoted.filter((x) => ["directory", "marketplace", "roundup", "news", "community"].includes(x.type)).slice(0, 3)
+  // The question the check's screen gave as step 1; without one, a question of this report where someone else was named.
+  const q1 = site?.step ?? firstStep(results, domain)?.q ?? results[0]?.q ?? ""
   const zeroWithRival = s.named === 0 && rivals.length > 0
   // 09.12.2026 copy and design pass (8_copy_design.md block 9).
   const subj = zeroWithRival ? `${domain}: AI names ${rivals[0].name}, not you` : subject
-  const fixes = [
+  const and = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : (l[0] ?? ""))
+  const strong = (d: string) => `<strong>${esc(d)}</strong>`
+  const top = quoted.filter((x) => !places.includes(x)).slice(0, 2)
+  const steps = [
+    q1
+      ? `<strong>Answer this on your site.</strong> \u201c${esc(cut(q1, 140))}\u201d Give it a page of its own, with the answer in the first lines.`
+      : "<strong>Answer your customers\u2019 questions on your site.</strong> One page for each question, with the answer in the first lines.",
     places.length
-      ? `Get onto ${places.map((d) => `<strong>${esc(d)}</strong>`).join(" and ")}. AI quotes ${places.length > 1 ? "them" : "it"} for your field.`
-      : "Get mentioned on the directories and review sites your customers read.",
-    q1 ? `Add a page that answers \u201c${esc(cut(q1, 140))}\u201d.` : "Add pages that answer your customers\u2019 questions in plain words.",
-    "Let GPTBot, ClaudeBot and PerplexityBot read your site.",
+      ? `<strong>Get onto the sites AI reads in your field.</strong> It quoted ${and(places.map((x) => strong(x.domain)))}. Check that you are listed there and that your name, services and town are right.`
+      : `<strong>Get onto the sites AI reads in your field.</strong> For you we saw it quote no directory or review site to join.${
+          top.length ? ` It read sites like ${and(top.map((x) => strong(x.domain)))}.` : ""
+        } So your own pages matter most, and step 1 comes first.`,
+    siteStep(site),
   ]
   const names = rivals.map((r) => esc(r.name))
-  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "")
+  const list = and(names)
   void who
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1b1916;max-width:560px">
 <p>Hi ${esc(first)},</p>
 <p>I asked ChatGPT, Claude, Gemini and Perplexity ${questions} questions your customers ask. ${esc(domain)} came up in <strong>${s.named} of ${s.of}</strong> answers.${
     list ? ` They ${s.named === 0 ? "named" : "also named"} ${list}${s.named === 0 ? " instead" : ""}.` : ""
   }</p>
-<p style="margin-bottom:4px"><strong>Three fixes</strong></p>
-<ol style="margin-top:0;padding-left:20px">${fixes.map((f) => `<li>${f}</li>`).join("")}</ol>
+<p style="margin-bottom:4px">Three steps for your site</p>
+<ol style="margin-top:0;padding-left:20px">${steps.map((x) => `<li style="margin-bottom:8px">${x}</li>`).join("")}</ol>
 <p>Every answer is in your <a href="${href}" style="color:#7c3aed;font-weight:600">report</a>.</p>
-<p>Want to know which fix to do first? Just reply yes. The full 90-day plan, why AI names others and a 30-minute review come with our <a href="${APP}/pay/audit?utm_source=report-email&lang=en&site=${encodeURIComponent(domain)}" style="color:#7c3aed;font-weight:600">AI Visibility Audit</a> (${LADDER_USD.audit}).</p>
+<p>Want me to look at your site and say how to do step 1? Just reply yes. The full 90-day plan, why AI names others and a 30-minute review come with our <a href="${APP}/pay/audit?utm_source=report-email&lang=en&site=${encodeURIComponent(domain)}" style="color:#7c3aed;font-weight:600">AI Visibility Audit</a> (${LADDER_USD.audit}).</p>
 <p>Kiryl<br><span style="color:#888">Founder, ItGrows</span></p>
 ${accountSource === "meta_form" || accountSource === "site_email" ? `<p style="font-size:12px;color:#777">You asked for this report ${accountSource === "meta_form" ? "through our form on Facebook or Instagram" : "on our site"}, so we opened an account for this email. To open the report, enter this email on the next screen and we'll send you a one-time code.</p>` : ""}
 </div>`
@@ -210,6 +254,24 @@ export async function POST(req: NextRequest) {
                         WHERE e.event = 'geo_report_email' AND e.user_id = u.id AND e.props->>'run' = ${runId})`)
   )
 
+  // Steps 1 and 3 of the lead email: the question the check's screen showed, and what the crawl of the site found.
+  // Nothing on record (or an error) leaves the report's own question and the general advice.
+  const site = String(run.domain ?? "").toLowerCase().split("#")[0].replace(/^www\./, "")
+  const newest = async (q: ReturnType<typeof sql>) => (weekly ? null : await db.execute(q).then((r) => rows(r)[0] ?? null).catch(() => null))
+  const audit = (await newest(sql`
+    SELECT props FROM analytics_events
+    WHERE event = 'geo_audit' AND created_at > now() - interval '30 days' AND props->>'site' IN (${site}, ${"www." + site})
+      AND props->>'unreachable' IS NULL
+    ORDER BY created_at DESC LIMIT 1`)) as { props?: SiteAudit } | null
+  const teaser = (await newest(sql`
+    SELECT results FROM geo_runs
+    WHERE site_id = ${run.site_id} AND kind = 'teaser' AND status = 'done' AND created_at > now() - interval '7 days'
+    ORDER BY created_at DESC LIMIT 1`)) as { results?: ResultRow[] } | null
+  const crawled: SiteAudit = {
+    ...(audit?.props ?? {}),
+    step: Array.isArray(teaser?.results) ? firstStep(teaser.results, site)?.q : undefined,
+  }
+
   const resend = new Resend(process.env.RESEND_API_KEY)
   let sent = 0
   let failed = 0
@@ -228,7 +290,8 @@ export async function POST(req: NextRequest) {
           run.summary as RunSummary,
           p.client === true,
           (p.source as string | null) ?? null,
-          Array.isArray(run.results) ? (run.results as ResultRow[]) : []
+          Array.isArray(run.results) ? (run.results as ResultRow[]) : [],
+          crawled
         )
     try {
       // Resend answers an error instead of throwing it.

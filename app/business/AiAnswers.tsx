@@ -18,7 +18,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import GuestRewardNote from "@/components/geo/GuestRewardNote"
-import { SAMPLE_PATH, ladderLabels } from "@/lib/geo-pricing"
+import { SAMPLE_PATH } from "@/lib/geo-pricing"
 import { callUrl } from "@/lib/booking"
 import { PROMO_WHEEL } from "@/lib/geo-promo"
 import { useLocale, useT } from "@/components/i18n/LocaleProvider"
@@ -74,6 +74,9 @@ export interface TeaserView {
     /** The (up to) three sites the answers quoted most, the site itself and search engines left out (09.12.2026). */
     citedTop?: string[]
   }
+  /** 26.12.2026: the first step, shown before the email form: a question where someone else was named and this site
+   *  was not. null when no answer of the check missed it. */
+  step?: { q: string; engine: string | null; sites: string[]; rivals: string[] } | null
   open?: { n: number; q: string; engines: Record<string, TeaserEngine> }[]
   /** `answered`: the assistants that answered this question; missing from an older API response. */
   locked?: { n: number; q: string; answered?: string[] }[]
@@ -468,11 +471,52 @@ function ReportEmailForm({
   )
 }
 
+function StepNumber({ n, on = false }: { n: number; on?: boolean }) {
+  return (
+    <span aria-hidden className={`mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${on ? "bg-violet-600 text-white" : "bg-slate-200 text-slate-600"}`}>
+      {n}
+    </span>
+  )
+}
+
+/** 26.12.2026: one tap that tells why the visitor came (geo_why), our only way to hear it from those who leave no email. */
+function WhyHere({ domain, onWhy }: { domain: string; onWhy?: (why: string, domain: string) => void }) {
+  const v = useT(homeV2)
+  const [picked, setPicked] = useState(false)
+  return (
+    <div data-attention="result-why" className="mt-5 border-t border-black/[0.07] pt-4">
+      {picked ? (
+        <p role="status" className="text-sm font-semibold text-slate-700">{v.whyThanks}</p>
+      ) : (
+        <>
+          <p className="text-[15px] font-semibold">{v.whyAsk}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {([["into", v.whyInto], ["who", v.whyWho], ["other", v.whyOther]] as const).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => {
+                  setPicked(true)
+                  onWhy?.(k, domain)
+                }}
+                className="min-h-10 rounded-full border border-black/15 bg-white px-3.5 py-2 text-left text-sm hover:border-violet-400 hover:bg-violet-50"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 function Result({
   view,
   signupHref,
   onCta,
   onTrack,
+  onWhy,
   onEmailResult,
   onLeadSent,
   ctaRef,
@@ -485,6 +529,7 @@ function Result({
   onCta: (where: string) => void
   /** A click that only brings the visitor to the form: counted, nothing handed over. */
   onTrack?: (where: string) => void
+  onWhy?: (why: string, domain: string) => void
   onEmailResult?: (status: string) => void
   onLeadSent?: () => void
   ctaRef?: React.Ref<HTMLDivElement>
@@ -513,8 +558,6 @@ function Result({
   const namers = answered.filter((e) => (s.engines[e].withNames ?? s.engines[e].of) > 0)
   const others = answered.filter((e) => (s.engines[e].withNames ?? s.engines[e].of) > s.engines[e].named)
   const names = (list: string[]) => m.joinAnd(list.map((e) => LABEL[e]))
-  // The assistants the short report can still ask when one gave no answer here (25.12.2026).
-  const rest = Object.keys(LABEL).filter((e) => !silent.includes(e)).map((e) => LABEL[e])
   const sub = noNames
     ? m.subNoNames(several, who)
     : zero
@@ -532,9 +575,7 @@ function Result({
   const ready = locked.filter((r) => answeredBy(r).length > 0).length
   const total = open.length + ready
   const top = headlineName(s.namedInstead)
-  const moreNamed = s.namedInsteadMore ?? 0
-  // Businesses this check named beyond the three rows: only their number reaches the page, never the names.
-  const hidden = moreNamed + Math.max(0, s.namedInstead.length - 3)
+  const step = view.step ?? null
   const loginHref = localePath(locale, `/login?callbackUrl=${encodeURIComponent(`/business/dashboard/visibility?site=${domain}`)}`)
   // 09.12.2026 site storm (Kiryl «отчёт можно улучшить», decision №81; itgrows-sprint data: people leave the bare count
   // within a second, they stay on competitors' names and the plan): when AI names others and never this site, the
@@ -561,9 +602,39 @@ function Result({
       </a>
     </p>
   )
-  // 23.12.2026: on the list screen the form stands right under the names (spec ~/Downloads/itgrows_funnel/result_screen_spec_2312.md).
+  // 26.12.2026: the steps under the names. The first one whole, the other two by email: people come to get into ChatGPT,
+  // and a form that offered only more names got 0 emails of 11 phone visitors with that search.
+  const steps = (
+    <div data-attention="result-steps" className="mt-6">
+      <p className="text-xl font-bold leading-snug break-words">{zero ? v.stepsZero : step ? v.stepsMiss : v.stepsEvery}</p>
+      {step && (
+        <div className="mt-3 rounded-2xl border-2 border-violet-600 p-4">
+          <p className="flex items-start gap-2.5 text-[17px] font-bold leading-6">
+            <StepNumber n={1} on />
+            {v.step1}
+          </p>
+          <p className="mt-2 text-base leading-6 break-words">“{step.q}”</p>
+          <p className="mt-2 text-[15px] leading-6 text-slate-600 break-words">
+            {rich(
+              zero && step.sites.length > 0
+                ? v.stepQuoted(m.joinAnd(step.sites))
+                : v.stepNamed(step.engine ? (LABEL[step.engine] ?? step.engine) : v.ai, m.joinAnd(step.rivals)),
+              { b: (c) => <b className="font-semibold text-slate-800">{c}</b> }
+            )}
+          </p>
+        </div>
+      )}
+      {[v.step2, v.step3].map((x, i) => (
+        <p key={x} className="mt-2.5 flex items-start gap-2.5 rounded-2xl border border-black/10 bg-[#f8f7f6] p-4 text-base font-semibold leading-6 text-slate-600">
+          <StepNumber n={i + (step ? 2 : 1)} />
+          {x}
+        </p>
+      ))}
+    </div>
+  )
+  // On the list screen the form stands right under the steps.
   const reportForm = ready > 0 && (
-      <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className={`${listMode ? "mt-4 border-2 border-violet-600" : "mt-6 border border-black/10"} scroll-mt-24 rounded-2xl bg-white shadow-sm p-5`}>
+      <div ref={ctaRef} id={REPORT_FORM_ID} data-attention="result-form" className={`${listMode ? "" : "mt-6 border border-black/10 rounded-2xl bg-white shadow-sm p-5"} scroll-mt-24`}>
         {sent ? (
           <div role="status">
             <p className="font-extrabold text-lg leading-snug break-words">{m.sentTitle(sent)}</p>
@@ -574,19 +645,7 @@ function Result({
           </div>
         ) : (
           <>
-            {listMode ? (
-              <>
-                <p className="text-xl font-bold leading-snug break-words">{hidden > 0 ? v.shortMore(hidden) : v.shortFixes}</p>
-                <ul className="mt-2.5 space-y-1.5 text-[15px] text-slate-700">
-                  {[...(hidden > 0 ? [v.shortNames] : []), silent.length > 0 ? v.shortAnswersFrom(m.joinAnd([rest.slice(0, -1).join(", "), ...rest.slice(-1)].filter(Boolean))) : v.shortAnswers, v.shortSites, v.shortThree].map((x) => (
-                    <li key={x} className="flex gap-2">
-                      <span aria-hidden className="font-bold text-violet-700">✓</span>
-                      <span>{x}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
+            {!listMode && (
               <>
                 <p className="font-extrabold text-lg leading-snug break-words">{offerTitle}</p>
                 <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{all ? m.ctaBody(all, ready) : m.reportOffer}</p>
@@ -594,8 +653,8 @@ function Result({
             )}
             <ReportEmailForm
               slim={listMode}
-              submitLabel={listMode ? v.shortSend : undefined}
-              perk={listMode ? v.shortWhen : undefined}
+              submitLabel={listMode ? (step ? v.stepsSend : v.stepsSendBoth) : undefined}
+              perk={listMode ? v.stepsWhen : undefined}
               domain={domain}
               signupHref={signupHref}
               loginHref={loginHref}
@@ -607,24 +666,6 @@ function Result({
               }}
             />
             {!listMode && <GuestRewardNote where="gate" onTint className="mt-3" />}
-            {listMode && (
-              <p className="mt-3 text-sm text-slate-700">
-                {rich(v.shortAudit(ladderLabels(locale).audit), {
-                  link: (c) => (
-                    <a href={localePath(locale, "/#geo-pricing")} onClick={(e) => {
-                          onTrack?.("result-audit")
-                          // Pricing on this same page: scroll to it, so the result is not lost to a page load.
-                          const block = document.getElementById("geo-pricing")
-                          if (!block) return
-                          e.preventDefault()
-                          block.scrollIntoView({ behavior: "smooth" })
-                        }} className="font-semibold text-violet-700 hover:underline">
-                      {c}
-                    </a>
-                  ),
-                })}
-              </p>
-            )}
           </>
         )}
         {!listMode && callLine}
@@ -640,30 +681,18 @@ function Result({
         {listMode ? (
           <div data-attention="result-names-first">
             <h3 className="text-[28px] leading-[34px] font-extrabold tracking-tight break-words">
-              {zero && top ? v.resultZero(top) : s.namedInstead.length > 0 ? v.resultBeside : v.resultSome}
+              {zero && top ? v.resultZero(top) : zero ? v.resultSome : all ? v.resultEvery : v.resultMiss(s.named, withNames, withNames - s.named)}
             </h3>
             <ul className="mt-4 divide-y divide-black/[0.06]">
-              {s.namedInstead.slice(0, 3).map((r) => (
-                <li key={r.name} className="flex items-baseline justify-between gap-4 py-2">
-                  <span className="text-lg font-semibold break-words">{r.name}</span>
-                  <span className="text-base text-slate-600 tabular-nums whitespace-nowrap">{v.ofN(r.count, withNames)}</span>
-                </li>
-              ))}
-              <li className={`flex items-baseline justify-between gap-4 py-2 ${zero ? "text-red-700" : ""}`}>
-                <span className="text-lg font-bold">{v.you}</span>
-                <span className="text-base font-bold tabular-nums whitespace-nowrap">{v.ofN(s.named, withNames)}</span>
-              </li>
-            </ul>
-            {hidden > 0 && ready > 0 && (
-              <div aria-hidden className="border-t border-black/[0.06] divide-y divide-black/[0.06]">
-                {Array.from({ length: Math.min(hidden, 2) }, (_, i) => (
-                  <div key={i} className="flex items-center justify-between py-3.5">
-                    <div className="h-3.5 w-1/2 rounded-full bg-slate-200" />
-                    <div className="h-3 w-11 rounded-full bg-slate-100" />
-                  </div>
+              {[{ name: "", count: s.named }, ...s.namedInstead.slice(0, 3)]
+                .sort((a, b) => b.count - a.count)
+                .map((r) => (
+                  <li key={r.name || "you"} className={`flex items-baseline justify-between gap-4 py-2 ${r.name ? "" : zero ? "text-red-700" : "text-green-700"}`}>
+                    <span className={`text-lg break-words ${r.name ? "font-semibold" : "font-bold"}`}>{r.name || v.you}</span>
+                    <span className={`text-base tabular-nums whitespace-nowrap ${r.name ? "text-slate-600" : "font-bold"}`}>{v.ofN(r.count, withNames)}</span>
+                  </li>
                 ))}
-              </div>
-            )}
+            </ul>
           </div>
         ) : (
           <h3 data-attention="result-count" className="flex items-baseline gap-2 flex-wrap">
@@ -678,7 +707,9 @@ function Result({
         )}
         {!listMode && <p className="text-sm text-slate-600 mt-2 leading-relaxed">{sub}</p>}
 
+        {listMode && ready > 0 && steps}
         {listMode && reportForm}
+        {listMode && ready > 0 && <WhyHere domain={domain} onWhy={onWhy} />}
 
         {lead && (
           <figure data-attention="result-quote" className="mt-5 border-l-4 border-l-violet-600 pl-4">
@@ -931,6 +962,7 @@ export default function AiAnswers({
   signupHref,
   onCta,
   onTrack,
+  onWhy,
   onEmailResult,
   onLeadSent,
   onRetry,
@@ -945,6 +977,7 @@ export default function AiAnswers({
   signupHref: string
   onCta: (where: string) => void
   onTrack?: (where: string) => void
+  onWhy?: (why: string, domain: string) => void
   onEmailResult?: (status: string) => void
   onLeadSent?: () => void
   onRetry: () => void
@@ -965,7 +998,7 @@ export default function AiAnswers({
       </div>
       {waiting && <Waiting view={view} elapsed={elapsed} />}
       {view?.status === "done" && view.summary && (
-        <Result view={view} signupHref={signupHref} onCta={onCta} onTrack={onTrack} onEmailResult={onEmailResult} onLeadSent={onLeadSent} ctaRef={ctaRef} reportRef={reportRef} lockedRef={lockedRef} />
+        <Result view={view} signupHref={signupHref} onCta={onCta} onTrack={onTrack} onWhy={onWhy} onEmailResult={onEmailResult} onLeadSent={onLeadSent} ctaRef={ctaRef} reportRef={reportRef} lockedRef={lockedRef} />
       )}
       {view?.status === "failed" && (
         <Failed view={view} domain={shown} signupHref={signupHref} onCta={onCta} onRetry={onRetry} onOtherUrl={onOtherUrl} />

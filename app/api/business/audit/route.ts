@@ -87,7 +87,10 @@ function locsIn(xml: string): string[] {
 // A host whose own filter answers for the site, whatever the site's owner wants: WordPress.com (its CDN
 // signs "a8c-cdn") gives 403 to a crawler's name from our address and the page to any other name. That
 // is an answer to our test, not to the crawler, so it never reads as the site blocking the crawler.
-const HOST_FILTER = (status: number, headers: Headers) => status === 403 && /\ba8c-cdn\b/i.test(headers.get("server-timing") ?? "")
+// 26.12.2026: Cloudflare too. It answers a crawler's name coming from an address that is not that crawler's with a
+// challenge (cf-mitigated: challenge); the real, verified crawler is not asked. 6 of 66 checked sites read as "blocked".
+const HOST_FILTER = (status: number, headers: Headers) =>
+  (status === 403 && /\ba8c-cdn\b/i.test(headers.get("server-timing") ?? "")) || (headers.get("cf-mitigated") ?? "").toLowerCase() === "challenge"
 
 async function botAnswer(url: string, ua: string, ms = 9000) {
   const ctrl = new AbortController()
@@ -457,6 +460,12 @@ export async function POST(req: NextRequest) {
         answerPages: result.surface.answerPages,
         llmsTxt: result.llmsTxt,
         blocked: result.robots.bots.filter((b) => b.verdict === "blocked").map((b) => b.bot),
+        // 26.12.2026: what step 3 of the report email is chosen from (app/api/geo/notify/route.ts).
+        read: result.surface.read,
+        isFloor: result.surface.isFloor,
+        sitemapKind: result.surface.sitemapKind,
+        pageRead: result.pageRead,
+        words: result.serverRenderedWords,
       })}::jsonb)`)
     .catch(() => {})
 

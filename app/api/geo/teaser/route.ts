@@ -5,6 +5,7 @@ import { geoCheck, clientIp, type EngineAnswer, type PublicRun, type ResultRow }
 import { noteVisitorCheck } from "@/lib/geo-price-test"
 import { sendOwner } from "@/lib/telegram"
 import { visitSource } from "@/lib/visit-source"
+import { firstStep } from "@/lib/geo-first-step"
 import { findName, readsAsBusiness } from "@/lib/geo-names"
 import { withSustainCors, sustainPreflight } from "@/lib/cors-sustain"
 
@@ -135,6 +136,7 @@ function view(run: PublicRun) {
       namedInsteadMore: Math.max(0, run.summary.named_instead.length - 3),
       citedTop: citedTop(rows, run.domain ?? ""),
     },
+    step: firstStep(rows, run.domain ?? ""),
     open: open.map((i) => ({ n: i + 1, ...openRow(rows[i], run.domain ?? "") })),
     locked: rows
       .map((r, i) => ({ n: i + 1, q: r.q, answered: Object.keys(r.engines).filter((e) => r.engines[e].samples > 0) }))

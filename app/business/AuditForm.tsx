@@ -316,6 +316,11 @@ export default function AuditForm({ note }: { note?: string } = {}) {
     track("geo_cta_click", { where, domain: shownDomain, named: ai?.summary?.named, of: ai?.summary?.of })
   }
 
+  // 26.12.2026: the one-tap answer under the form. why: into (get into ChatGPT), who (see who AI names), other.
+  function onWhy(why: string, domain: string) {
+    track("geo_why", { why, domain, named: ai?.summary?.named, of: ai?.summary?.of })
+  }
+
   function onEmailResult(status: string) {
     track("geo_email_result", { status, domain: shownDomain, named: ai?.summary?.named, of: ai?.summary?.of })
   }
@@ -588,6 +593,7 @@ export default function AuditForm({ note }: { note?: string } = {}) {
             signupHref={signupHref}
             onCta={onCta}
             onTrack={onTrack}
+            onWhy={onWhy}
             onEmailResult={onEmailResult}
             onLeadSent={() => setLeadSent(true)}
             onRetry={() => void run()}
@@ -794,7 +800,7 @@ export default function AuditForm({ note }: { note?: string } = {}) {
       {aiDone && pillDone && barReady && hasLocked && !ctaInView && !cookieBannerUp && !leadSent && (
         <OpenAnswersBar
           href={`#${REPORT_FORM_ID}`}
-          label={v.emailThem}
+          label={v.stepsSend}
           onClick={(e) => {
             e.preventDefault()
             onTrack("sticky")
